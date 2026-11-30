@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-03a_content.py
+04-A_content.py
 Extracts clean article text from downloaded HTML files using BeautifulSoup.
 Strictly processes publishers identified via the AI semantic step (classified_by == "AI")
-where the HTML download was successful (webpage_download == "SUCCESS"). 
+where the HTML download was successful (webpage_download == "SUCCESS").
 Outputs to data/webcontent/{slug}/.
 Writes 'webpage_content_extraction': 'SUCCESS' to the state machine.
 """
@@ -103,7 +103,7 @@ def process_single_movie(json_path: str):
     os.makedirs(content_dir, exist_ok=True)
 
     movie_logs_dir = os.path.join(LOGS_DIR, f"logs_{movie_slug}")
-    script_log_path = os.path.join(movie_logs_dir, "03a_content.json")
+    script_log_path = os.path.join(movie_logs_dir, "04-A_content.json")
     os.makedirs(movie_logs_dir, exist_ok=True)
 
     publishers = data.get("publishers", [])
@@ -113,9 +113,7 @@ def process_single_movie(json_path: str):
     earlier_pending = 0
 
     for pub in publishers:
-        # Check against the NEW 'webpage_download' field
         if pub.get("classified_by") == "AI" and pub.get("webpage_download") == "SUCCESS":
-            # Rely on the state machine field rather than physical files
             if pub.get("webpage_content_extraction") == "SUCCESS":
                 earlier_completed += 1
             else:
@@ -140,8 +138,7 @@ def process_single_movie(json_path: str):
         pub_id = pub.get("publisher_id")
         pub_name = pub.get("publisher_name")
         classified_by = pub.get("classified_by")
-        
-        # Pull the NEW download field status
+
         download_status = pub.get("webpage_download", "PENDING")
         content_status = pub.get("webpage_content_extraction", "PENDING")
 
@@ -149,13 +146,13 @@ def process_single_movie(json_path: str):
         if classified_by != "AI" or download_status != "SUCCESS":
             continue
 
-        # Skip if already extracted
-        if content_status == "SUCCESS":
-            print(f"  [SKIP] {pub_name} already extracted.")
-            continue
-
         html_file = os.path.join(html_dir, f"webpage_{pub_id}_{movie_slug}.html")
         content_file = os.path.join(content_dir, f"content_{pub_id}_{movie_slug}.txt")
+
+        # Skip if already extracted and file exists on disk
+        if content_status == "SUCCESS" and os.path.exists(content_file):
+            print(f"  [SKIP] {pub_name} already extracted.")
+            continue
 
         if not os.path.exists(html_file):
             print(f"  [WARNING] HTML missing for {pub_name}, despite SUCCESS status. Skipping.")
@@ -170,11 +167,10 @@ def process_single_movie(json_path: str):
 
             raw_text = extract_article_text(html_content)
 
-            if len(raw_text) > 500: # Ensure we got actual article content, not just a broken page
+            if len(raw_text) > 500:  # Ensure we got actual article content, not just a broken page
                 with open(content_file, "w", encoding="utf-8") as f:
                     f.write(raw_text)
 
-                # INJECT NEW FIELD INTO JSON
                 pub["webpage_content_extraction"] = "SUCCESS"
                 data_changed = True
 
