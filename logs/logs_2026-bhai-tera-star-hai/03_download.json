@@ -180,5 +180,148 @@
                 "bytes": 445789
             }
         }
+    },
+    "2026-11-30T08:57:02.789726+00:00": {
+        "earlier_completed": 0,
+        "earlier_pending": 22,
+        "processed": 22,
+        "success": 22,
+        "failure": 0,
+        "new_completed": 22,
+        "new_pending": 0,
+        "publisher_details": {
+            "amar-ujala": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_amar-ujala_2026-bhai-tera-star-hai.html",
+                "bytes": 1007002
+            },
+            "bollywood-hungama": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_bollywood-hungama_2026-bhai-tera-star-hai.html",
+                "bytes": 299406
+            },
+            "cinema-express": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_cinema-express_2026-bhai-tera-star-hai.html",
+                "bytes": 2315752
+            },
+            "dainik-bhaskar": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_dainik-bhaskar_2026-bhai-tera-star-hai.html",
+                "bytes": 599287
+            },
+            "dainik-jagran": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_dainik-jagran_2026-bhai-tera-star-hai.html",
+                "bytes": 99244
+            },
+            "filmfare": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_filmfare_2026-bhai-tera-star-hai.html",
+                "bytes": 616397
+            },
+            "free-press-journal": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_free-press-journal_2026-bhai-tera-star-hai.html",
+                "bytes": 293685
+            },
+            "hindustan-times": {
+                "status": "SUCCESS",
+                "tier": "Tier 3 (Scrape.do)",
+                "file": "webpage_hindustan-times_2026-bhai-tera-star-hai.html",
+                "bytes": 540447
+            },
+            "india-today": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_india-today_2026-bhai-tera-star-hai.html",
+                "bytes": 854316
+            },
+            "koimoi": {
+                "status": "SUCCESS",
+                "tier": "Tier 3 (Scrape.do)",
+                "file": "webpage_koimoi_2026-bhai-tera-star-hai.html",
+                "bytes": 1054207
+            },
+            "mid-day": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_mid-day_2026-bhai-tera-star-hai.html",
+                "bytes": 195447
+            },
+            "moneycontrol": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_moneycontrol_2026-bhai-tera-star-hai.html",
+                "bytes": 1224447
+            },
+            "movie-talkies": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_movie-talkies_2026-bhai-tera-star-hai.html",
+                "bytes": 319782
+            },
+            "navbharat-times": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_navbharat-times_2026-bhai-tera-star-hai.html",
+                "bytes": 1016171
+            },
+            "ndtv": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_ndtv_2026-bhai-tera-star-hai.html",
+                "bytes": 737468
+            },
+            "news18-showsha": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_news18-showsha_2026-bhai-tera-star-hai.html",
+                "bytes": 839799
+            },
+            "rediff": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_rediff_2026-bhai-tera-star-hai.html",
+                "bytes": 182223
+            },
+            "scroll-in": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_scroll-in_2026-bhai-tera-star-hai.html",
+                "bytes": 180727
+            },
+            "the-federal": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_the-federal_2026-bhai-tera-star-hai.html",
+                "bytes": 965582
+            },
+            "the-indian-express": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_the-indian-express_2026-bhai-tera-star-hai.html",
+                "bytes": 1322915
+            },
+            "the-times-of-india": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_the-times-of-india_2026-bhai-tera-star-hai.html",
+                "bytes": 478115
+            },
+            "the-tribune": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_the-tribune_2026-bhai-tera-star-hai.html",
+                "bytes": 617891
+            }
+        }
     }
 }
