@@ -918,15 +918,15 @@
             "classified_by": "AI",
             "webpage_download": "SUCCESS",
             "webpage_content_extraction": "SUCCESS",
-            "webpage_content_adjudication": "PENDING",
+            "webpage_content_adjudication": "YES",
             "article_title": "PENDING",
             "clean_title": "PENDING",
             "highlighted_title": "PENDING",
             "jsonld_critic_name": "PENDING",
             "jsonld_star_rating": "PENDING",
             "ai_metadata_parsing_attempts": 0,
-            "ai_critic_name": "NOT_NEEDED",
-            "ai_star_rating": "NOT_NEEDED",
+            "ai_critic_name": "PENDING",
+            "ai_star_rating": "PENDING",
             "ai_sentiment_category": "PENDING"
         }
     ],
