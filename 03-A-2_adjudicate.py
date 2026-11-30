@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-03-A-2_adjudicate.py
-Semantically evaluates extracted article text using Gemma 4 31B (with 26B fallback) 
-via the Google Gemini API to verify if the content is a genuine movie review.
-Updates the publisher block with a YES 'webpage_content_adjudication' flag,
-marks 'is_review': 'Y' in the searches cache, or performs a precise rollback 
-and blacklists the title on a NO.
+04-B_adjudicate.py
+Semantically evaluates extracted article text via the Google Gemini API
+to verify if the content is a genuine movie review.
+Updates the publisher block with a YES 'webpage_content_adjudication' flag and
+preserves 'is_review': 'Y-AI' in searches_<slug>.json, or performs a precise
+rollback, flips 'is_review' to 'N', blacklists the title, and deletes the bad
+HTML/TXT files on a NO.
 """
 
 import os
@@ -30,6 +31,7 @@ except ImportError:
 BASE_DIR = os.getcwd()
 REVIEWS_DIR = os.path.join(BASE_DIR, "data", "reviews")
 WEBCONTENT_DIR = os.path.join(BASE_DIR, "data", "webcontent")
+WEBPAGES_DIR = os.path.join(BASE_DIR, "data", "webpages")
 SEARCHES_DIR = os.path.join(BASE_DIR, "data", "searches")
 LOGS_DIR = os.path.join(BASE_DIR, "logs")
 PROMPTS_DIR = os.path.join(BASE_DIR, "prompts")
@@ -42,6 +44,11 @@ if not GEMINI_API_KEY:
     sys.exit(1)
 
 client = genai.Client(api_key=GEMINI_API_KEY)
+
+MODEL_CONFIG = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+]
 
 # -----------------------------------------------------------------------------
 # Pipeline Metric Tracker
@@ -90,7 +97,7 @@ def clean_json_response(raw_text):
     return clean_text.strip()
 
 def call_gemini_api(model_name, prompt):
-    """Executes a single text generation call to the specified Gemma model."""
+    """Executes a single text generation call to the specified Gemini model."""
     try:
         response = client.models.generate_content(
             model=model_name,
@@ -100,7 +107,7 @@ def call_gemini_api(model_name, prompt):
                 response_mime_type="application/json"
             )
         )
-        
+
         if not getattr(response, "candidates", None) or not response.candidates:
             print(f"      [DEBUG ERROR] API call succeeded on {model_name}, but candidates payload is empty.")
             return None
@@ -119,6 +126,21 @@ def call_gemini_api(model_name, prompt):
         print(f"      [TRACEBACK]: {traceback.format_exc().strip().replace(chr(10), ' | ')}")
 
     return None
+
+def update_search_is_review(searches_data: dict, pub_id: str, target_url: str, new_status: str) -> bool:
+    """Updates is_review for a matching URL in searches_<slug>.json. Returns True if modified."""
+    if not target_url or target_url in ["PENDING", "NA", ""]:
+        return False
+    for spub in searches_data.get("publishers", []):
+        if spub.get("publisher_id") == pub_id:
+            for res in spub.get("results", []):
+                if str(res.get("url", "")).strip() == str(target_url).strip():
+                    if res.get("is_review") != new_status:
+                        res["is_review"] = new_status
+                        return True
+                    return False
+            break
+    return False
 
 def process_single_movie(json_path: str, prompt_template: str):
     """Processes adjudication for a single movie's JSON file."""
@@ -139,9 +161,10 @@ def process_single_movie(json_path: str, prompt_template: str):
         print(f"[ERROR] Missing 'slug' or 'name' in {json_path}. Skipping.")
         return
 
+    html_dir = os.path.join(WEBPAGES_DIR, movie_slug)
     content_dir = os.path.join(WEBCONTENT_DIR, movie_slug)
     movie_logs_dir = os.path.join(LOGS_DIR, f"logs_{movie_slug}")
-    script_log_path = os.path.join(movie_logs_dir, "03b_adjudicate.json")
+    script_log_path = os.path.join(movie_logs_dir, "04-B_adjudicate.json")
     os.makedirs(movie_logs_dir, exist_ok=True)
 
     # -------------------------------------------------------------------------
@@ -157,7 +180,7 @@ def process_single_movie(json_path: str, prompt_template: str):
             pass
 
     # -------------------------------------------------------------------------
-    # Load Main Searches Ledger (To mark 'is_review': 'Y')
+    # Load Main Searches Ledger (To maintain 'Y-AI' / 'N' state machine)
     # -------------------------------------------------------------------------
     searches_path = os.path.join(SEARCHES_DIR, f"searches_{movie_slug}.json")
     searches_data = {}
@@ -174,7 +197,6 @@ def process_single_movie(json_path: str, prompt_template: str):
     earlier_pending = 0
 
     for pub in publishers:
-        # Check against the new webpage_content_extraction field
         if pub.get("classified_by") == "AI" and pub.get("webpage_content_extraction") == "SUCCESS":
             adj_status = pub.get("webpage_content_adjudication", "PENDING")
             if adj_status in ["YES", "NO"]:
@@ -215,6 +237,8 @@ def process_single_movie(json_path: str, prompt_template: str):
             continue
 
         content_file = os.path.join(content_dir, f"content_{pub_id}_{movie_slug}.txt")
+        html_file = os.path.join(html_dir, f"webpage_{pub_id}_{movie_slug}.html")
+
         if not os.path.exists(content_file):
             print(f"  [WARNING] Content file missing for {pub_name}. Skipping.")
             continue
@@ -238,65 +262,49 @@ def process_single_movie(json_path: str, prompt_template: str):
             MAX_LOOPS = 3
 
             for attempt in range(1, MAX_LOOPS + 1):
-                # Attempt 1: Gemma 31B
-                print(f"      [Attempting Model: gemma-4-31b-it (Loop {attempt}/{MAX_LOOPS})]")
-                raw_response = call_gemini_api("gemma-4-31b-it", prompt)
-                if raw_response:
-                    used_model = "gemma-4-31b-it"
-                    break
-                
-                print("      [API FAILURE] gemma-4-31b-it failed. Waiting 10 seconds before 26B fallback...")
-                time.sleep(10)
+                for idx, model_name in enumerate(MODEL_CONFIG):
+                    print(f"      [Attempting Model: {model_name} (Loop {attempt}/{MAX_LOOPS})]")
+                    raw_response = call_gemini_api(model_name, prompt)
+                    if raw_response:
+                        used_model = model_name
+                        break
+                    if idx < len(MODEL_CONFIG) - 1:
+                        print(f"      [API FAILURE] {model_name} failed. Waiting 10 seconds before fallback...")
+                        time.sleep(10)
 
-                # Attempt 2: Gemma 26B Fallback
-                print(f"      [Attempting Model: gemma-4-26b-a4b-it (Loop {attempt}/{MAX_LOOPS})]")
-                raw_response = call_gemini_api("gemma-4-26b-a4b-it", prompt)
                 if raw_response:
-                    used_model = "gemma-4-26b-a4b-it"
                     break
-                
-                print("      [API FAILURE] gemma-4-26b-a4b-it fallback failed.")
+
                 if attempt < MAX_LOOPS:
-                    print("      [RETRYING] Waiting 10 seconds before restarting 31B/26B cascade loop...")
+                    print("      [RETRYING] Waiting 10 seconds before restarting model cascade loop...")
                     time.sleep(10)
 
             # Resolution & State Machine Updates
             if raw_response:
                 clean_response = clean_json_response(raw_response)
-                
+
                 try:
                     parsed_json = json.loads(clean_response)
                     is_review = str(parsed_json.get("is_movie_review", "")).strip().upper()
-                    
+                    current_url = pub.get("review_url")
+
                     if is_review == "YES":
                         print(f"  [SUCCESS] Adjudicated via {used_model}: YES")
-                        
-                        # INJECT THE NEW FIELD
+
                         pub["webpage_content_adjudication"] = "YES"
-                        pub.pop("content_adjudication", None) # Clean legacy field if it exists
-                        
+                        pub.pop("content_adjudication", None)
+
                         # Unlock Downstream Scripts
                         pub["ai_critic_name"] = "PENDING"
                         pub["ai_star_rating"] = "PENDING"
                         pub["ai_sentiment_category"] = "PENDING"
                         data_changed = True
-                        
-                        # -----------------------------------------------------------------
-                        # TAG SEARCH LEDGER: Mark 'is_review': 'Y' for future dataset labeling
-                        # -----------------------------------------------------------------
-                        current_url = pub.get("review_url")
-                        if current_url and current_url not in ["PENDING", "NA", ""]:
-                            for spub in searches_data.get("publishers", []):
-                                if spub.get("publisher_id") == pub_id:
-                                    for res in spub.get("results", []):
-                                        if res.get("url") == current_url:
-                                            res["is_review"] = "Y"
-                                            searches_data_changed = True
-                                            print(f"      [SEARCH CACHE] Marked URL as true review (Y) in searches_{movie_slug}.json")
-                                            break
-                                    break
-                        # -----------------------------------------------------------------
-                        
+
+                        # Preserve 'Y-AI' marker in searches_<slug>.json
+                        if update_search_is_review(searches_data, pub_id, current_url, "Y-AI"):
+                            searches_data_changed = True
+                            print(f"      [SEARCH CACHE] Confirmed URL as 'Y-AI' in searches_{movie_slug}.json")
+
                         tracker.add_success()
                         movie_log_entry["success"] += 1
                         movie_log_entry["publisher_details"][pub_id] = {
@@ -304,11 +312,16 @@ def process_single_movie(json_path: str, prompt_template: str):
                             "adjudication": "YES",
                             "model": used_model
                         }
-                        
+
                     elif is_review == "NO":
-                        print(f"  [SUCCESS] Adjudicated via {used_model}: NO (Not a review. Partial rollback initiated.)")
-                        
-                        # BLACKLIST THE BAD TITLE
+                        print(f"  [SUCCESS] Adjudicated via {used_model}: NO (Not a review. Rollback initiated.)")
+
+                        # 1. FLIP URL TO 'N' IN SEARCHES LEDGER
+                        if update_search_is_review(searches_data, pub_id, current_url, "N"):
+                            searches_data_changed = True
+                            print(f"      [SEARCH CACHE] Flipped rejected URL to 'N' in searches_{movie_slug}.json")
+
+                        # 2. BLACKLIST THE BAD TITLE
                         bad_title = pub.get("review_title")
                         if bad_title and bad_title not in ["PENDING", "NA", ""]:
                             if pub_id not in negative_data["publishers"]:
@@ -318,16 +331,27 @@ def process_single_movie(json_path: str, prompt_template: str):
                                 negative_data_changed = True
                                 print(f"      [NEGATIVE CACHE] Appended bad title to negative_searches_{movie_slug}.json")
 
-                        # PRECISE ROLLBACK: Keep first 4 fields untouched (id, name, search_status, search_count).
+                        # 3. DELETE PHYSICAL FILES
+                        if os.path.exists(content_file):
+                            os.remove(content_file)
+                            print(f"      [FILE SYSTEM] Deleted bad text file: {os.path.basename(content_file)}")
+
+                        if os.path.exists(html_file):
+                            os.remove(html_file)
+                            print(f"      [FILE SYSTEM] Deleted bad HTML file: {os.path.basename(html_file)}")
+
+                        # 4. PRECISE ROLLBACK OF STATE MACHINE
                         pub["review_url"] = "PENDING"
                         pub["review_title"] = "PENDING"
                         pub["review_source"] = "PENDING"
                         pub["classified_by"] = "PENDING"
-                        
-                        # Rollback both HTML download and Text Extraction states
-                        pub["webpage_extraction_successful"] = "PENDING"
+
+                        pub["webpage_download"] = "PENDING"
                         pub["webpage_content_extraction"] = "PENDING"
-                        
+                        pub["webpage_content_adjudication"] = "NOT_NEEDED"
+                        pub.pop("webpage_extraction_successful", None)
+                        pub.pop("content_adjudication", None)
+
                         pub["article_title"] = "PENDING"
                         pub["clean_title"] = "PENDING"
                         pub["highlighted_title"] = "PENDING"
@@ -337,19 +361,16 @@ def process_single_movie(json_path: str, prompt_template: str):
                         pub["ai_critic_name"] = "NOT_NEEDED"
                         pub["ai_star_rating"] = "NOT_NEEDED"
                         pub["ai_sentiment_category"] = "PENDING"
-                        
-                        pub.pop("webpage_content_adjudication", None)
-                        pub.pop("content_adjudication", None)
-                            
+
                         data_changed = True
-                        
+
                         tracker.add_success()
                         movie_log_entry["success"] += 1
                         movie_log_entry["publisher_details"][pub_id] = {
                             "status": "SUCCESS",
                             "adjudication": "NO",
                             "model": used_model,
-                            "action": "Partial Rollback & Blacklisted"
+                            "action": "Rollback, Flipped to N, Blacklisted, Files Deleted"
                         }
 
                     else:
@@ -360,7 +381,7 @@ def process_single_movie(json_path: str, prompt_template: str):
                             "status": "FAILED",
                             "reason": "Missing/Invalid Key in JSON"
                         }
-                        
+
                 except json.JSONDecodeError as e:
                     print(f"  [FAILED] JSON Decode Error on {used_model}: {e}. Raw model output was: {raw_response}")
                     tracker.add_failure()
@@ -369,13 +390,13 @@ def process_single_movie(json_path: str, prompt_template: str):
                         "status": "FAILED",
                         "reason": "JSON Decode Error"
                     }
-                
+
                 # Apply 60s TPM cool-off ONLY after a successful payload return
-                print("      [RATE LIMIT] Successful LLM return. Sleeping 60 seconds to clear 16k TPM buffer...")
+                print("      [RATE LIMIT] Successful LLM return. Sleeping 60 seconds to clear TPM buffer...")
                 time.sleep(60)
 
             else:
-                print(f"  [FAILED] Publisher exhausted all {MAX_LOOPS} loops of the 31B/26B cascade.")
+                print(f"  [FAILED] Publisher exhausted all {MAX_LOOPS} loops of the model cascade.")
                 tracker.add_failure()
                 movie_log_entry["failure"] += 1
                 movie_log_entry["publisher_details"][pub_id] = {
@@ -442,16 +463,16 @@ def process_single_movie(json_path: str, prompt_template: str):
 
 def main():
     print("=" * 80)
-    print(" 03B: GEMMA CONTENT ADJUDICATION")
+    print(" 04-B: AI CONTENT ADJUDICATION")
     print("=" * 80)
-    
+
     if not os.path.exists(PROMPT_FILE):
         print(f"[FATAL ERROR] Prompt file missing: {PROMPT_FILE}")
         sys.exit(1)
 
     with open(PROMPT_FILE, "r", encoding="utf-8") as f:
         prompt_template = f.read()
-        
+
     target_files = glob.glob(os.path.join(REVIEWS_DIR, "reviews_*.json"))
 
     if not target_files:
