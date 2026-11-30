@@ -1,4 +1,4 @@
-name: 03A Content Extractor
+name: 04-A. Content Extractor
 
 on:
   workflow_dispatch:  
@@ -25,8 +25,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install beautifulsoup4
 
-      - name: Run 03a - Article Text Extraction
-        run: python -u 03-A_content.py
+      - name: Run 04a - Article Text Extraction
+        run: python -u 04-A_content.py
 
       - name: Commit and Push Updated Data
         run: |
