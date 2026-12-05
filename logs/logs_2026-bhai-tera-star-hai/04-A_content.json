@@ -74,5 +74,21 @@
         "new_completed": 1,
         "new_pending": 0,
         "publisher_details": {}
+    },
+    "2026-12-05T19:08:01.616221+00:00": {
+        "earlier_completed": 0,
+        "earlier_pending": 1,
+        "processed": 1,
+        "success": 1,
+        "failure": 0,
+        "new_completed": 1,
+        "new_pending": 0,
+        "publisher_details": {
+            "the-tribune": {
+                "status": "SUCCESS",
+                "file": "content_the-tribune_2026-bhai-tera-star-hai.txt",
+                "characters": 8491
+            }
+        }
     }
 }

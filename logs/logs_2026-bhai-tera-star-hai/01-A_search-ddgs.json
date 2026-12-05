@@ -596,5 +596,224 @@
                 "total_results": 8
             }
         }
+    },
+    "2026-12-05T19:02:08.696455+00:00": {
+        "publishers_attempted": 42,
+        "publishers_succeeded": 1,
+        "publishers_failed": 41,
+        "publisher_details": {
+            "aaj-tak": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "abp": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "amar-ujala": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "bollywood-hungama": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_specific_added": 0,
+                "new_generic_added": 5,
+                "total_results": 5
+            },
+            "bollyspice": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "business-standard": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "cinema-express": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "cinetales": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "dainik-bhaskar": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "dainik-jagran": {
+                "status": "FAILED",
+                "reason": "DDGSException: No results found.",
+                "total_results": 0
+            },
+            "deccan-chronicle": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "deccan-herald": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "filmfare": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "firstpost": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "free-press-journal": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "hindustan": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "hindustan-times": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "ians-live": {
+                "status": "FAILED",
+                "reason": "DDGSException: No results found.",
+                "total_results": 0
+            },
+            "india-today": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "koimoi": {
+                "status": "FAILED",
+                "reason": "DDGSException: No results found.",
+                "total_results": 0
+            },
+            "lensmen-reviews": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "lokmat": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "mid-day": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "mint": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "moneycontrol": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "movie-talkies": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "navbharat-times": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "ndtv": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "news18-showsha": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "outlook": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "peepingmoon": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "rediff": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "scroll-in": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "south-asian-herald": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "the-economic-times": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "the-federal": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "the-hindu": {
+                "status": "FAILED",
+                "reason": "DDGSException: No results found.",
+                "total_results": 0
+            },
+            "the-indian-express": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "the-quint": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "the-telegraph": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "the-times-of-india": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "the-tribune": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            }
+        }
     }
 }

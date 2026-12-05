@@ -1305,5 +1305,749 @@
                 "total_results": 8
             }
         }
+    },
+    "2026-12-05T19:02:20.213726+00:00": {
+        "publishers_attempted": 42,
+        "publishers_succeeded": 21,
+        "publishers_failed": 21,
+        "chunks_executed": 3,
+        "raw_results_count": 60,
+        "chunk_errors": [],
+        "raw_results": [
+            {
+                "chunk": 1,
+                "rank": 1,
+                "title": "Bhai Tera Star Hai Movie Review: A nightmare of a comedy that drags on",
+                "url": "https://timesofindia.indiatimes.com/entertainment/hindi/bhai-tera-star-hai/movie-review/132726638.cms",
+                "matched_publisher": "the-times-of-india",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 2,
+                "title": "Bhai Tera Star Hai (2026) | Koimoi",
+                "url": "https://www.koimoi.com/movie/bhai-tera-star-hai",
+                "matched_publisher": "koimoi",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 3,
+                "title": "Bhai Tera Star Hai Movie: Showtimes, Review, Songs, Trailer, Posters, News & Videos | eTimes",
+                "url": "https://timesofindia.indiatimes.com/entertainment/hindi/movie-details/bhai-tera-star-hai/movieshow/132093624.cms",
+                "matched_publisher": "the-times-of-india",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 4,
+                "title": "Bhai Tera Star Hai Movie: Review | Release Date (2026) | Songs | Music | Images | Official Trailers | Videos | Photos | News - Bollywood Hungama",
+                "url": "https://www.bollywoodhungama.com/movie/bhai-tera-star-hai",
+                "matched_publisher": "bollywood-hungama",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 5,
+                "title": "Bhai Tera Star Hai Movie Review: Raghav Juyal's Film Is Unfunny, Aimless & Pointless!",
+                "url": "https://www.koimoi.com/bollywood-movies/movie-reviews/bhai-tera-star-hai-movie-review-raghav-juyals-film-is-unfunny-aimless-pointless",
+                "matched_publisher": "koimoi",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 6,
+                "title": "Bhai Tera Star Hai Movie Review: BHAI TERA STAR HAI is a chaotic and unfunny comedy",
+                "url": "https://www.bollywoodhungama.com/movie/bhai-tera-star-hai/critic-review/bhai-tera-star-hai-movie-review",
+                "matched_publisher": "bollywood-hungama",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 7,
+                "title": "Bhai Tera Star Hai Movie Review: Too wacky for its own good",
+                "url": "https://www.cinemaexpress.com/hindi/review/2026/Jul/30/bhai-tera-star-hai-movie-review-too-wacky-for-its-own-good",
+                "matched_publisher": "cinema-express",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 8,
+                "title": "Bhai Tera Star Hai Hindi Review Starring Raghav Juyal Sanjay Kapoor Nikki Walia To Niharika Nm - Entertainment News: Amar Ujala - Bhai Tera Star Hai Review:राघव जुयाल की कॉमेडी ने दिया सिरदर्द, दो घंटे तक दर्शकों के धैर्य की हुई परीक्षा",
+                "url": "https://www.amarujala.com/entertainment/movie-review/bhai-tera-star-hai-hindi-review-starring-raghav-juyal-sanjay-kapoor-nikki-walia-to-niharika-nm-2026-07-30",
+                "matched_publisher": "amar-ujala",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 9,
+                "title": "Raghav Juyal leads ensemble comedy ‘Bhai tera star hai’; Filming underway in London : Bollywood News - Bollywood Hungama",
+                "url": "https://www.bollywoodhungama.com?p=2101417",
+                "matched_publisher": "bollywood-hungama",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 10,
+                "title": "Bhai Tera Star Hai Movie Review: BHAI TERA STAR HAI is a ...",
+                "url": "https://www.bollywoodhungama.com/movie/bhai-tera-star-hai/critic-review/bhai-tera-star-hai-movie-review/bhai-tera-star-hai-is-a-chaotic-and-unfunny-comedy",
+                "matched_publisher": "bollywood-hungama",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 11,
+                "title": "Bhai Tera Star Hai",
+                "url": "https://www.cinemaexpress.com/topic/bhai-tera-star-hai",
+                "matched_publisher": "cinema-express",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 12,
+                "title": "Bhai Tera Star Hai: Raghav Juyal’s First Poster As Ajay Singh Out Now",
+                "url": "https://www.koimoi.com/bollywood-news/bhai-tera-star-hai-raghav-juyals-first-poster-as-ajay-singh-out-now",
+                "matched_publisher": "koimoi",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 13,
+                "title": "Bhai Tera Star Hai Movie Review: A nightmare of a comedy that drags on",
+                "url": "https://timesofindia.indiatimes.com/entertainment/hindi/bhai-tera-star-hai/amp_movie_review/132726638.cms",
+                "matched_publisher": "the-times-of-india",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 14,
+                "title": "Bhai Tera Star Hai Movie: Showtimes, Review, Songs, Trailer, Posters, News & Videos | eTimes",
+                "url": "https://timesofindia.indiatimes.com/entertainment/hindi/movie-details/bhai-tera-star-hai/amp_movieshow/132093624.cms",
+                "matched_publisher": "the-times-of-india",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 15,
+                "title": "Bhai Tera Star Hai News | Bhai Tera Star Hai Latest News - Bollywood Hungama",
+                "url": "https://www.bollywoodhungama.com/movie/bhai-tera-star-hai/articles",
+                "matched_publisher": "bollywood-hungama",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 16,
+                "title": "Bhai Tera Star Hai | Latest Bollywood News | Top News of Bollywood - Bollywood Hungama",
+                "url": "https://www.bollywoodhungama.com/tag/bhai-tera-star-hai",
+                "matched_publisher": "bollywood-hungama",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 17,
+                "title": "Bhai Tera Star Hai Box Office Collection | India | Day Wise | Box Office - Bollywood Hungama",
+                "url": "https://www.bollywoodhungama.com/movie/bhai-tera-star-hai/box-office",
+                "matched_publisher": "bollywood-hungama",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 18,
+                "title": "Bhai Tera Star Hai Photos, Poster, Images, Photos, Wallpapers, HD Images, Pictures - Bollywood Hungama",
+                "url": "https://www.bollywoodhungama.com/movie/bhai-tera-star-hai/photos",
+                "matched_publisher": "bollywood-hungama",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 19,
+                "title": "Bhai Tera Star Hai News | Bhai Tera Star Hai Latest News - Bollywood Hungama",
+                "url": "https://www.bollywoodhungama.com/movie/bhai-tera-star-hai/articles/page/2",
+                "matched_publisher": "bollywood-hungama",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 20,
+                "title": "Bhai Tera Star Hai - Official Trailer | Hindi Movie News - Bollywood - Times of India",
+                "url": "https://timesofindia.indiatimes.com/videos/entertainment/hindi/bhai-tera-star-hai-official-trailer/amp_videoshow/132286815.cms",
+                "matched_publisher": "the-times-of-india",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 1,
+                "title": "Bhai Tera Star Hai movie review: Raghav Juyal’s comic timing can’t save this film",
+                "url": "https://www.mid-day.com/entertainment/bollywood-news/article/bhai-tera-star-hai-movie-review-raghav-juyals-comic-timing-cant-save-this-film-23642325",
+                "matched_publisher": "mid-day",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 2,
+                "title": "'भाई तेरा स्‍टार है' रिव्यू: लाउड कॉमेडी और लचर स्‍क्रीनप्‍ले, 'स्टार' नहीं बन पाए राघव जुयाल - bhai tera star hai movie review in hindi starring raghav juyal sanjay kapoor niki walia niharika nm directed by vivek b agrawal - Navbharat Times",
+                "url": "https://navbharattimes.indiatimes.com/entertainment/movie-review/bhai-tera-star-hai-movie-review-in-hindi-starring-raghav-juyal-sanjay-kapoor-niki-walia-niharika-nm-directed-by-vivek-b-agrawal/moviereview/132732860.cms",
+                "matched_publisher": "navbharat-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 3,
+                "title": "Bhai Tera Star Hai Review: A Bumbling Comedy of Errors | Filmfare.com",
+                "url": "https://www.filmfare.com/reviews/bollywood-movies/bhai-tera-star-hai-review-a-bumbling-comedy-of-errors-85153.html",
+                "matched_publisher": "filmfare",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 4,
+                "title": "Bhai Tera Star Hai Review: Did Raghav Juyal’s Big Leap Into Solo Superstardom Just Turn Into Superstar-Doom?",
+                "url": "https://www.freepressjournal.in/entertainment/bhai-tera-star-hai-review-did-raghav-juyals-big-leap-into-solo-superstardom-just-turn-into-superstar-doom",
+                "matched_publisher": "free-press-journal",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 5,
+                "title": "Bhai Tera Star Hai Review: A painful blow to filmmaking standards –",
+                "url": "https://www.movietalkies.com/reviews/bhai-tera-star-hai-review-painful-blow-filmmaking-standards-12216142",
+                "matched_publisher": "movie-talkies",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 6,
+                "title": "Bhai Tera Star Hai Box Office Collection Day 1: Raghav Juyal's Film Takes Low Opening; Earns Approximately ₹25 Lakh",
+                "url": "https://www.freepressjournal.in/entertainment/bhai-tera-star-hai-box-office-collection-day-1-raghav-juyals-film-takes-low-opening-earns-approximately-25-lakh",
+                "matched_publisher": "free-press-journal",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 7,
+                "title": "Bhai Tera Star Hai Movie Review: Raghav Juyal leads a comedy where the jokes need their own rescue mission",
+                "url": "https://www.moneycontrol.com/entertainment/bhai-tera-star-hai-movie-review-raghav-juyal-leads-a-comedy-where-the-jokes-need-their-own-rescue-mission-article-13989199.html",
+                "matched_publisher": "moneycontrol",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 8,
+                "title": "Bhai Tera Star Hai Twitter review: Raghav Juyal delivers sincere performance; but the movie… | Mint",
+                "url": "https://www.livemint.com/entertainment/bhai-tera-star-hai-twitter-review-raghav-juyal-delivers-sincere-performance-but-the-movie-11785420710380.html",
+                "matched_publisher": "mint",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 9,
+                "title": "Bhai Tera Star Hai Box Office Collection Day 2: Raghav Juyal Starrer Stays Steady, Collects ₹25 Lakh On Friday",
+                "url": "https://www.freepressjournal.in/entertainment/bhai-tera-star-hai-box-office-collection-day-2-raghav-juyal-starrer-stays-steady-collects-25-lakh-on-friday",
+                "matched_publisher": "free-press-journal",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 10,
+                "title": "Bhai Tera Star Hai review: The only star was Vijay Deverakonda in ...",
+                "url": "https://www.indiatoday.in/movies/reviews/story/bhai-tera-star-hai-review-the-only-star-was-vijay-deverakonda-in-vijay-sales-ad-2959658-2026-07-30",
+                "matched_publisher": "india-today",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 11,
+                "title": "Bhai Tera Star Hai trailer: Raghav Juyal takes centre stage in a ...",
+                "url": "https://www.moneycontrol.com/entertainment/bhai-tera-star-hai-trailer-raghav-juyal-takes-centre-stage-in-a-madcap-family-comedy-article-13969871.html",
+                "matched_publisher": "moneycontrol",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 12,
+                "title": "Bhai Tera Star Hai review: This Raghav Juyal-Sanjay Kapoor comedy film leaves you asking... 'Why?' | Bollywood",
+                "url": "https://www.hindustantimes.com/entertainment/bollywood/bhai-tera-star-hai-review-this-raghav-juyal-sanjay-kapoor-comedy-film-leaves-you-asking-why-niharika-nm-101785499542811.html",
+                "matched_publisher": "hindustan-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 13,
+                "title": "Bhai Tera Star Hai - Movie Talkies",
+                "url": "https://www.movietalkies.com/tags/bhai-tera-star-hai",
+                "matched_publisher": "movie-talkies",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 14,
+                "title": "Bollywood Movie Reviews: Latest Hindi Film Reviews - Page 2",
+                "url": "https://www.filmfare.com/reviews/bollywood-movies/2",
+                "matched_publisher": "filmfare",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 15,
+                "title": "Bhai Tera Star Hai trailer: Raghav Juyal leads a madcap family ...",
+                "url": "https://www.indiatoday.in/movies/bollywood/story/bhai-tera-star-hai-trailer-raghav-juyal-leads-a-madcap-family-entertainer-2943922-2026-07-09",
+                "matched_publisher": "india-today",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 16,
+                "title": "Bhai Tera Star Hai trailer: Raghav Juyal plays a delusional struggling actor hoping to land a role in Salman Khan movie | Bollywood",
+                "url": "https://www.hindustantimes.com/entertainment/bollywood/bhai-tera-star-hai-trailer-raghav-juyal-plays-a-delusional-struggling-actor-hoping-to-land-a-role-in-salman-khan-movie-101783580013543.html",
+                "matched_publisher": "hindustan-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 17,
+                "title": "Salman Khan personally called Raghav Juyal to praise Bhai Tera ...",
+                "url": "https://www.moneycontrol.com/entertainment/salman-khan-personally-called-raghav-juyal-to-praise-bhai-tera-star-hai-trailer-fresh-and-young-people-are-not-doing-it-article-13980575.html",
+                "matched_publisher": "moneycontrol",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 18,
+                "title": "Raghav Juyal on his journey from a dancer to lead actor - Mid-Day",
+                "url": "https://www.mid-day.com/entertainment/bollywood-news/article/bhai-tera-star-hai-raghav-juyal-journey-dancer-to-actor-23640318",
+                "matched_publisher": "mid-day",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 19,
+                "title": "Bhai Tera Star Hai's Niharika NM on quitting well-paying content ...",
+                "url": "https://www.hindustantimes.com/entertainment/web-series/bhai-tera-star-hai-niharika-nm-walked-away-from-content-creation-at-the-peak-of-her-career-for-acting-raghav-juyal-101785074643427.html",
+                "matched_publisher": "hindustan-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 20,
+                "title": "Mumbai News",
+                "url": "https://www.mid-day.com/entertainment/bollywood-news/article/bhai-tera-star-hai-movie-review-raghav-juyal-niharika-nm-dull-done-23642427",
+                "matched_publisher": "mid-day",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 1,
+                "title": "Bhai Tera Star Hai Box Office Day 1: Raghav Juyal's Solo Lead Debut Struggles With Rs 25 Lakh Opening | Bollywood News - News18",
+                "url": "https://www.news18.com/movies/bollywood/bhai-tera-star-hai-box-office-day-1-raghav-juyals-solo-lead-debut-struggles-with-rs-25-lakh-opening-ws-l-10245058.html",
+                "matched_publisher": "news18-showsha",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 2,
+                "title": "Bhai Tera Star Hai Movie Review And Rating: Raghav Juyal Is On Fire But This Slapstick Comedy Runs Out of Steam Too Soon | Bollywood News - News18",
+                "url": "https://www.news18.com/movies/bollywood/bhai-tera-star-hai-review-raghav-juyal-is-on-fire-but-this-slapstick-comedy-runs-out-of-steam-too-soon-ws-l-10241198.html",
+                "matched_publisher": "news18-showsha",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 3,
+                "title": "Movie Review - Page 5 - The Indian Express",
+                "url": "https://indianexpress.com/section/entertainment/movie-review/page/5?ctx_res_type=css",
+                "matched_publisher": "the-indian-express",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 4,
+                "title": "Raghav Juyal and Niharika NM promise chaos, comedy and a whole lot of laughs with 'Bhai Tera Star Hai' - The Tribune",
+                "url": "https://www.tribuneindia.com/news/entertainment/raghav-juyal-and-niharika-nm-promise-chaos-comedy-and-a-whole-lot-of-laughs-with-bhai-tera-star-hai",
+                "matched_publisher": "the-tribune",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 5,
+                "title": "Bhai Tera Star Hai Review: Raghav Juyal Shines, But The Comedy Falls Flat",
+                "url": "https://www.ndtv.com/entertainment/bhai-tera-star-hai-review-raghav-juyal-shines-but-the-comedy-falls-flat-11842704",
+                "matched_publisher": "ndtv",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 6,
+                "title": "Raghav Juyal Kicks Off Bhai Tera Star Hai Shooting In London, Film Eyes 2026 Release | Bollywood News - News18",
+                "url": "https://www.news18.com/movies/bollywood/raghav-juyal-kicks-off-bhai-tera-star-hai-shooting-in-london-film-eyes-2026-release-ws-l-9942379.html",
+                "matched_publisher": "news18-showsha",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 7,
+                "title": "Bhai Tera Star Hai Box Office Day 2: Raghav Juyal's Film Stays Flat, Earns Just Rs 50 Lakh | Bollywood News - News18",
+                "url": "https://www.news18.com/movies/bollywood/bhai-tera-star-hai-box-office-day-2-raghav-juyals-film-stays-flat-earns-just-rs-50-lakh-ws-l-10246556.html",
+                "matched_publisher": "news18-showsha",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 8,
+                "title": "Bhai Tera Star Hai movie review: Raghav Juyal film is a comedy with scant laughs | Movie-review News - The Indian Express",
+                "url": "https://indianexpress.com/article/entertainment/movie-review/bhai-tera-star-hai-movie-review-raghav-juyal-film-is-a-comedy-with-scant-laughs-10811541",
+                "matched_publisher": "the-indian-express",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 9,
+                "title": "Bhai Tera Star Hai Review: Raghav Juyal's Film Is Absurd - Rediff.com movies",
+                "url": "https://www.rediff.com/movies/review/bhai-tera-star-hai-review-raghav-juyal-film-is-absurd/20260730.htm",
+                "matched_publisher": "rediff",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 10,
+                "title": "Bhai Tera Star Hai Review: Raghav Juyal Shines In A Comedy That Runs Out Of Laughs Too Soon I WATCH - News18",
+                "url": "https://www.news18.com/videos/movies/bhai-tera-star-hai-review-raghav-juyal-shines-in-a-comedy-that-runs-out-of-laughs-too-soon-i-watch-10246206.html",
+                "matched_publisher": "news18-showsha",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 11,
+                "title": "Latest News on Raghav Juyal: Get Raghav Juyal News Updates along with Photos, Videos and Latest News Headlines | The Indian Express",
+                "url": "https://indianexpress.com/about/raghav-juyal",
+                "matched_publisher": "the-indian-express",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 12,
+                "title": "Raghav Juyal turns 35 with ‘Bhai Tera Star Hai’ trailer release, actor promises dose of comedy & chaos - The Tribune",
+                "url": "https://www.tribuneindia.com/news/lifestyle/raghav-juyal-turns-35-with-bhai-tera-star-hai-trailer-release-actor-promises-dose-of-comedy-chaos",
+                "matched_publisher": "the-tribune",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 13,
+                "title": "'Bhai Tera Star Hai' review: Pointless comedy strains patience levels",
+                "url": "https://scroll.in/reel/1094646/bhai-tera-star-hai-review-pointless-comedy-strains-patience-levels",
+                "matched_publisher": "scroll-in",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 14,
+                "title": "Bhai Tera Star Hai trailer: Raghav Juyal desperately wants to do a film with Salman Khan | Bollywood News - The Indian Express",
+                "url": "https://indianexpress.com/article/entertainment/bollywood/bhai-tera-star-hai-trailer-raghav-juyal-desperately-wants-a-film-with-salman-khan-watch-10778758",
+                "matched_publisher": "the-indian-express",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 15,
+                "title": "Bhai Tera Star Hai Review: Latest News, Photos and Videos | Rediff.com",
+                "url": "https://m.rediff.com/tags/Bhai%20Tera%20Star%20Hai%20Review",
+                "matched_publisher": "rediff",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 16,
+                "title": "Raghav Juyal, Sanjay Kapoor, Chandan Roy Sanyal Team Up For ...",
+                "url": "https://www.news18.com/movies/bollywood/raghav-juyal-sanjay-kapoor-chandan-roy-sanyal-team-up-for-comic-entertainer-bhai-tera-star-hai-ws-l-10195919.html",
+                "matched_publisher": "news18-showsha",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 17,
+                "title": "'Bhai Tera Star Hai': More madness than amusement - The Tribune",
+                "url": "https://www.tribuneindia.com/news/movie-review/bhai-tera-star-hai-more-madness-than-amusement",
+                "matched_publisher": "the-tribune",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 18,
+                "title": "Latest Movie Reviews and Ratings for Bollywood, Hollywood and South Indian Films",
+                "url": "https://www.rediff.com/movies/reviews",
+                "matched_publisher": "rediff",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 19,
+                "title": "Bhai Tera Star Hai trailer | ‘Bhai Tera Star Hai’ trailer- Raghav Juyal lands a chance to play Salman Khan’s brother - Telegraph India",
+                "url": "https://www.telegraphindia.com/entertainment/bhai-tera-star-hai-trailer-raghav-juyal-lands-a-chance-to-play-salman-khans-brother/cid/2169331",
+                "matched_publisher": "the-telegraph",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 20,
+                "title": "Bhai Tera Star Hai Trailer: Raghav Juyal Promises A Laugh Riot In ...",
+                "url": "https://www.ndtv.com/entertainment/bhai-tera-star-hai-trailer-out-raghav-juyal-brings-comedy-and-chaos-to-the-big-screen-11748337",
+                "matched_publisher": "ndtv",
+                "action": "ADDED"
+            }
+        ],
+        "publisher_details": {
+            "aaj-tak": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "abp": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "amar-ujala": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_tavily_added": 1,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 1
+            },
+            "bollywood-hungama": {
+                "status": "SUCCESS",
+                "prior_results": 5,
+                "new_tavily_added": 6,
+                "duplicate_tavily_skipped": 3,
+                "total_results": 11
+            },
+            "bollyspice": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "business-standard": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "cinema-express": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_tavily_added": 2,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 2
+            },
+            "cinetales": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "dainik-bhaskar": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "dainik-jagran": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "deccan-chronicle": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "deccan-herald": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "filmfare": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_tavily_added": 2,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 2
+            },
+            "firstpost": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "free-press-journal": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_tavily_added": 3,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 3
+            },
+            "hindustan": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "hindustan-times": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_tavily_added": 3,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 3
+            },
+            "ians-live": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "india-today": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_tavily_added": 2,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 2
+            },
+            "koimoi": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_tavily_added": 3,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 3
+            },
+            "lensmen-reviews": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "lokmat": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "mid-day": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_tavily_added": 3,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 3
+            },
+            "mint": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_tavily_added": 1,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 1
+            },
+            "moneycontrol": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_tavily_added": 3,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 3
+            },
+            "movie-talkies": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_tavily_added": 2,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 2
+            },
+            "navbharat-times": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_tavily_added": 1,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 1
+            },
+            "ndtv": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_tavily_added": 2,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 2
+            },
+            "news18-showsha": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_tavily_added": 6,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 6
+            },
+            "outlook": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "peepingmoon": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "rediff": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_tavily_added": 3,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 3
+            },
+            "scroll-in": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_tavily_added": 1,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 1
+            },
+            "south-asian-herald": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "the-economic-times": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "the-federal": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "the-hindu": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "the-indian-express": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_tavily_added": 4,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 4
+            },
+            "the-quint": {
+                "status": "FAILED",
+                "reason": "No Results",
+                "total_results": 0
+            },
+            "the-telegraph": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_tavily_added": 1,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 1
+            },
+            "the-times-of-india": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_tavily_added": 5,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 5
+            },
+            "the-tribune": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_tavily_added": 3,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 3
+            }
+        }
     }
 }

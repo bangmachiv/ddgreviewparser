@@ -208,7 +208,7 @@
     },
     "mint": {
         "02-B_identify-ai": "PENDING",
-        "02-B_classify-ai": "2026-11-26T18:09:25.685703+00:00",
+        "02-B_classify-ai": "2026-12-05T19:02:34.469682+00:00",
         "05-B_clean": "PENDING",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
@@ -352,7 +352,7 @@
     },
     "the-telegraph": {
         "02-B_identify-ai": "PENDING",
-        "02-B_classify-ai": "2026-11-26T09:03:37.551913+00:00",
+        "02-B_classify-ai": "2026-12-05T19:02:48.029931+00:00",
         "05-B_clean": "PENDING",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
@@ -370,7 +370,7 @@
     },
     "the-tribune": {
         "02-B_identify-ai": "PENDING",
-        "02-B_classify-ai": "2026-11-28T07:44:22.765821+00:00",
+        "02-B_classify-ai": "2026-12-05T19:03:01.565722+00:00",
         "05-B_clean": "PENDING",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
