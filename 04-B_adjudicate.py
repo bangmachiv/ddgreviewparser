@@ -50,6 +50,8 @@ MODEL_CONFIG = [
     "gemini-3.1-flash-lite"
 ]
 
+TPM_COOLDOWN_SECONDS = 60
+
 # -----------------------------------------------------------------------------
 # Pipeline Metric Tracker
 # -----------------------------------------------------------------------------
@@ -96,6 +98,21 @@ def clean_json_response(raw_text):
         clean_text = clean_text[:-3]
     return clean_text.strip()
 
+def save_json_atomic(file_path: str, payload: dict, label: str):
+    """Writes JSON safely via a temporary file + atomic replace."""
+    tmp_path = f"{file_path}.tmp"
+    try:
+        with open(tmp_path, "w", encoding="utf-8") as f:
+            json.dump(payload, f, indent=4, ensure_ascii=False)
+        os.replace(tmp_path, file_path)
+    except Exception as e:
+        print(f"[ERROR] Could not save {label} ({file_path}): {e}")
+        if os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
+
 def call_gemini_api(model_name, prompt):
     """Executes a single text generation call to the specified Gemini model."""
     try:
@@ -128,21 +145,22 @@ def call_gemini_api(model_name, prompt):
     return None
 
 def update_search_is_review(searches_data: dict, pub_id: str, target_url: str, new_status: str) -> bool:
-    """Updates is_review for a matching URL in searches_<slug>.json. Returns True if modified."""
+    """Updates is_review for ALL matching URL entries in searches_<slug>.json. Returns True if modified."""
     if not target_url or target_url in ["PENDING", "NA", ""]:
         return False
+    target_clean = str(target_url).strip()
+    modified = False
     for spub in searches_data.get("publishers", []):
         if spub.get("publisher_id") == pub_id:
             for res in spub.get("results", []):
-                if str(res.get("url", "")).strip() == str(target_url).strip():
+                if str(res.get("url", "")).strip() == target_clean:
                     if res.get("is_review") != new_status:
                         res["is_review"] = new_status
-                        return True
-                    return False
+                        modified = True
             break
-    return False
+    return modified
 
-def process_single_movie(json_path: str, prompt_template: str):
+def process_single_movie(json_path: str, prompt_template: str, rate_limit_state: dict):
     """Processes adjudication for a single movie's JSON file."""
     print("\n" + "=" * 80)
     print(f" CONTENT ADJUDICATION FOR: {json_path}")
@@ -217,10 +235,6 @@ def process_single_movie(json_path: str, prompt_template: str):
         "publisher_details": {}
     }
 
-    data_changed = False
-    negative_data_changed = False
-    searches_data_changed = False
-
     for pub in publishers:
         pub_id = pub.get("publisher_id")
         pub_name = pub.get("publisher_name")
@@ -240,8 +254,19 @@ def process_single_movie(json_path: str, prompt_template: str):
         html_file = os.path.join(html_dir, f"webpage_{pub_id}_{movie_slug}.html")
 
         if not os.path.exists(content_file):
-            print(f"  [WARNING] Content file missing for {pub_name}. Skipping.")
+            print(f"  [WARNING] Content file missing for {pub_name}. Resetting webpage_content_extraction to PENDING.")
+            pub["webpage_content_extraction"] = "PENDING"
+            save_json_atomic(json_path, data, "reviews file")
             continue
+
+        # Enforce TPM cool-off BEFORE the next API call (avoids trailing sleep after final publisher)
+        last_success = rate_limit_state.get("last_success_time")
+        if last_success is not None:
+            elapsed = time.time() - last_success
+            remaining = TPM_COOLDOWN_SECONDS - elapsed
+            if remaining > 0:
+                print(f"      [RATE LIMIT] Sleeping {remaining:.1f}s to respect {TPM_COOLDOWN_SECONDS}s TPM buffer...")
+                time.sleep(remaining)
 
         print(f"\n--- Adjudicating {pub_name} ---")
         movie_log_entry["processed"] += 1
@@ -281,6 +306,7 @@ def process_single_movie(json_path: str, prompt_template: str):
 
             # Resolution & State Machine Updates
             if raw_response:
+                rate_limit_state["last_success_time"] = time.time()
                 clean_response = clean_json_response(raw_response)
 
                 try:
@@ -298,11 +324,12 @@ def process_single_movie(json_path: str, prompt_template: str):
                         pub["ai_critic_name"] = "PENDING"
                         pub["ai_star_rating"] = "PENDING"
                         pub["ai_sentiment_category"] = "PENDING"
-                        data_changed = True
 
-                        # Preserve 'Y-AI' marker in searches_<slug>.json
+                        save_json_atomic(json_path, data, "reviews file")
+
+                        # Preserve 'Y-AI' marker across all matching entries in searches_<slug>.json
                         if update_search_is_review(searches_data, pub_id, current_url, "Y-AI"):
-                            searches_data_changed = True
+                            save_json_atomic(searches_path, searches_data, "searches ledger")
                             print(f"      [SEARCH CACHE] Confirmed URL as 'Y-AI' in searches_{movie_slug}.json")
 
                         tracker.add_success()
@@ -316,9 +343,9 @@ def process_single_movie(json_path: str, prompt_template: str):
                     elif is_review == "NO":
                         print(f"  [SUCCESS] Adjudicated via {used_model}: NO (Not a review. Rollback initiated.)")
 
-                        # 1. FLIP URL TO 'N' IN SEARCHES LEDGER
+                        # 1. FLIP ALL MATCHING URL ENTRIES TO 'N' IN SEARCHES LEDGER
                         if update_search_is_review(searches_data, pub_id, current_url, "N"):
-                            searches_data_changed = True
+                            save_json_atomic(searches_path, searches_data, "searches ledger")
                             print(f"      [SEARCH CACHE] Flipped rejected URL to 'N' in searches_{movie_slug}.json")
 
                         # 2. BLACKLIST THE BAD TITLE
@@ -328,19 +355,10 @@ def process_single_movie(json_path: str, prompt_template: str):
                                 negative_data["publishers"][pub_id] = []
                             if bad_title not in negative_data["publishers"][pub_id]:
                                 negative_data["publishers"][pub_id].append(bad_title)
-                                negative_data_changed = True
+                                save_json_atomic(negative_searches_path, negative_data, "negative searches ledger")
                                 print(f"      [NEGATIVE CACHE] Appended bad title to negative_searches_{movie_slug}.json")
 
-                        # 3. DELETE PHYSICAL FILES
-                        if os.path.exists(content_file):
-                            os.remove(content_file)
-                            print(f"      [FILE SYSTEM] Deleted bad text file: {os.path.basename(content_file)}")
-
-                        if os.path.exists(html_file):
-                            os.remove(html_file)
-                            print(f"      [FILE SYSTEM] Deleted bad HTML file: {os.path.basename(html_file)}")
-
-                        # 4. PRECISE ROLLBACK OF STATE MACHINE
+                        # 3. PRECISE ROLLBACK OF STATE MACHINE (Flush BEFORE deleting files)
                         pub["review_url"] = "PENDING"
                         pub["review_title"] = "PENDING"
                         pub["review_source"] = "PENDING"
@@ -360,9 +378,18 @@ def process_single_movie(json_path: str, prompt_template: str):
                         pub["ai_metadata_parsing_attempts"] = 0
                         pub["ai_critic_name"] = "NOT_NEEDED"
                         pub["ai_star_rating"] = "NOT_NEEDED"
-                        pub["ai_sentiment_category"] = "PENDING"
+                        pub["ai_sentiment_category"] = "NOT_NEEDED"
 
-                        data_changed = True
+                        save_json_atomic(json_path, data, "reviews file")
+
+                        # 4. DELETE PHYSICAL FILES AFTER STATE IS SAFELY PERSISTED
+                        if os.path.exists(content_file):
+                            os.remove(content_file)
+                            print(f"      [FILE SYSTEM] Deleted bad text file: {os.path.basename(content_file)}")
+
+                        if os.path.exists(html_file):
+                            os.remove(html_file)
+                            print(f"      [FILE SYSTEM] Deleted bad HTML file: {os.path.basename(html_file)}")
 
                         tracker.add_success()
                         movie_log_entry["success"] += 1
@@ -391,10 +418,6 @@ def process_single_movie(json_path: str, prompt_template: str):
                         "reason": "JSON Decode Error"
                     }
 
-                # Apply 60s TPM cool-off ONLY after a successful payload return
-                print("      [RATE LIMIT] Successful LLM return. Sleeping 60 seconds to clear TPM buffer...")
-                time.sleep(60)
-
             else:
                 print(f"  [FAILED] Publisher exhausted all {MAX_LOOPS} loops of the model cascade.")
                 tracker.add_failure()
@@ -413,30 +436,6 @@ def process_single_movie(json_path: str, prompt_template: str):
                 "reason": str(e)
             }
 
-    # Save State Machine
-    if data_changed:
-        try:
-            with open(json_path, "w", encoding="utf-8") as f:
-                json.dump(data, f, indent=4, ensure_ascii=False)
-        except Exception as e:
-            print(f"[ERROR] Could not save updated review file: {e}")
-
-    # Save Negative Cache
-    if negative_data_changed:
-        try:
-            with open(negative_searches_path, "w", encoding="utf-8") as nf:
-                json.dump(negative_data, nf, indent=4, ensure_ascii=False)
-        except Exception as e:
-            print(f"[ERROR] Could not save negative searches ledger: {e}")
-
-    # Save Main Searches Ledger
-    if searches_data_changed:
-        try:
-            with open(searches_path, "w", encoding="utf-8") as sf:
-                json.dump(searches_data, sf, indent=4, ensure_ascii=False)
-        except Exception as e:
-            print(f"[ERROR] Could not save searches ledger: {e}")
-
     # Finalize Log
     movie_log_entry["new_completed"] = earlier_completed + movie_log_entry["success"]
     movie_log_entry["new_pending"] = earlier_pending - movie_log_entry["success"]
@@ -451,12 +450,7 @@ def process_single_movie(json_path: str, prompt_template: str):
 
     timestamp = datetime.now().astimezone().isoformat()
     script_log_data[timestamp] = movie_log_entry
-
-    try:
-        with open(script_log_path, "w", encoding="utf-8") as lf:
-            json.dump(script_log_data, lf, ensure_ascii=False, indent=4)
-    except Exception as e:
-        print(f"[ERROR] Could not write to log file: {e}")
+    save_json_atomic(script_log_path, script_log_data, "script log")
 
     tracker.print_summary()
 
@@ -481,8 +475,10 @@ def main():
 
     print(f"[INFO] Found {len(target_files)} movie review file(s) for adjudication.")
 
+    rate_limit_state = {"last_success_time": None}
+
     for json_path in target_files:
-        process_single_movie(json_path, prompt_template)
+        process_single_movie(json_path, prompt_template, rate_limit_state)
 
     print("\n" + "=" * 40)
     print(" ALL ADJUDICATIONS COMPLETED")
