@@ -1,0 +1,108 @@
+name: Part 1 - Explorer Pipeline (00 to 04-B)
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: '0 2 * * *'
+
+concurrency:
+  group: "review-automation-pipeline"
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  execute-explorer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    env:
+      PYTHONUNBUFFERED: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f "requirements.txt" ]; then pip install -r requirements.txt; fi
+          pip install requests playwright playwright-stealth curl_cffi duckduckgo-search ddgs tavily-python google-genai beautifulsoup4 lxml
+          playwright install --with-deps chromium
+
+      # ----------------------------------------------------
+      # 0. INITIALIZATION
+      # ----------------------------------------------------
+      - name: 00 - Initialize Pipeline Architecture
+        run: python -u 00_initialize.py
+
+      # ----------------------------------------------------
+      # 1. SEARCH & DISCOVERY
+      # ----------------------------------------------------
+      - name: 01-A - Search Reviews (DDGS)
+        run: python -u 01-A_search-ddgs.py
+
+      - name: 01-B - Search Reviews (Tavily)
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: python -u 01-B_search-travily.py
+
+      # ----------------------------------------------------
+      # 2. IDENTIFICATION (DETERMINISTIC + AI)
+      # ----------------------------------------------------
+      - name: 02-A - Deterministic Identification
+        run: python -u 02-A_identify-deterministic.py
+
+      - name: 02-B - Semantic AI Identification (Gemini)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -u 02-B_identify-ai.py
+
+      # ----------------------------------------------------
+      # 3. WEBPAGE DOWNLOAD
+      # ----------------------------------------------------
+      - name: 03 - Download HTML Webpages
+        env:
+          SCRAPE_DO_TOKEN: ${{ secrets.SCRAPE_DO_TOKEN }}
+        run: python -u 03_download.py
+
+      # ----------------------------------------------------
+      # 4. CONTENT EXTRACTION & AI ADJUDICATION
+      # ----------------------------------------------------
+      - name: 04-A - Extract Article Content
+        run: python -u 04-A_content.py
+
+      - name: 04-B - AI Content Adjudication (Gemini)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -u 04-B_adjudicate.py
+
+      # ----------------------------------------------------
+      # COMMIT & PUSH
+      # ----------------------------------------------------
+      - name: Commit and push changes
+        if: always()
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          git add data/ logs/
+          git status
+
+          if git diff --cached --quiet; then
+            echo "No data or log modifications to commit."
+            exit 0
+          fi
+
+          git commit -m "Explorer Pipeline (00 to 04-B): Updated searches, reviews, webpages, content, and logs"
+          git pull origin ${{ github.ref_name }} --rebase --autostash || true
+          git push origin HEAD:${{ github.ref }}
