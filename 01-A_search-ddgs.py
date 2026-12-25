@@ -46,6 +46,11 @@ MAX_RETRIES = 3
 RETRY_DELAY = 4.0
 QUERY_COOLDOWN = 2.0
 
+# Specific regional/unwanted subdomains to exclude
+BLOCKED_DOMAINS = {
+    "divyamarathi.bhaskar.com"
+}
+
 # Generic non-article URL path segments to exclude
 BLOCKED_PATH_SEGMENTS = {
     "tag", "tags", "topic", "topics", "search",
@@ -118,8 +123,8 @@ def normalize_url(url: str) -> str:
 def is_valid_article_url(url: str, target_domain: str) -> bool:
     """
     Validates a candidate result strictly by URL domain, path, and extension (never by title length).
-    Rejects cross-domain links, non-article file extensions, bare homepages,
-    and generic tag/search/video/gallery hubs.
+    Rejects cross-domain links, blocked subdomains (e.g., Bhaskar Marathi),
+    non-article file extensions, bare homepages, and generic tag/search/video/gallery hubs.
     """
     if not url or not target_domain:
         return False
@@ -127,6 +132,9 @@ def is_valid_article_url(url: str, target_domain: str) -> bool:
         parsed = urlparse(url.strip())
         item_domain = parsed.netloc.lower().replace("www.", "")
         if not item_domain or not (item_domain == target_domain or item_domain.endswith("." + target_domain)):
+            return False
+
+        if any(item_domain == bd or item_domain.endswith("." + bd) for bd in BLOCKED_DOMAINS):
             return False
 
         if parsed.path.lower().endswith(BLOCKED_EXTENSIONS):
@@ -368,7 +376,7 @@ def main():
                     for idx, r in enumerate(results_list, start=1):
                         if not isinstance(r, dict):
                             continue
-                        url = str(r.get("href") or "").strip()
+                        url = str(r.get("href") or r.get("url") or "").strip()
                         norm_url = normalize_url(url)
                         if not url or not norm_url or norm_url in seen_urls:
                             continue
