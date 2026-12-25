@@ -570,5 +570,21 @@
         "new_completed": 1,
         "new_pending": 0,
         "publisher_details": {}
+    },
+    "2026-12-25T08:42:30.231340+00:00": {
+        "earlier_completed": 0,
+        "earlier_pending": 1,
+        "processed": 1,
+        "success": 1,
+        "failure": 0,
+        "new_completed": 1,
+        "new_pending": 0,
+        "publisher_details": {
+            "the-tribune": {
+                "status": "SUCCESS",
+                "adjudication": "YES",
+                "model": "gemini-3.5-flash-lite"
+            }
+        }
     }
 }

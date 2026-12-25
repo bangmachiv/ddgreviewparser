@@ -18,5 +18,10 @@
         "publishers_evaluated": 3,
         "matches_found": 1,
         "no_matches_found": 2
+    },
+    "2026-12-25T08:36:50.985252+00:00": {
+        "publishers_evaluated": 10,
+        "matches_found": 1,
+        "no_matches_found": 9
     }
 }
