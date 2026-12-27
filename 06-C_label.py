@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-04-B-3_label.py
+06-C_label.py
 Classifies sentiment for UNRATED titles using Groq OSS models.
 Reads new schema fields to verify gaps, and writes to `ai_sentiment_category`.
 Uses (OSS1 -> OSS2) x 3 fallback loops with strict 15s TPM pacing.
@@ -174,7 +174,7 @@ def process_movie_file(json_path, prompt_template):
     publishers = data.get("publishers", [])
 
     movie_logs_dir = os.path.join(LOGS_DIR, f"logs_{movie_slug}")
-    script_log_path = os.path.join(movie_logs_dir, "04-B-3_label.json")
+    script_log_path = os.path.join(movie_logs_dir, "06-C_label.json")
     os.makedirs(movie_logs_dir, exist_ok=True)
 
     earlier_completed = 0
