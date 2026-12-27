@@ -20,18 +20,18 @@ MOVIES_FILE = os.path.join(BASE_DIR, "data", "movies", "movies-live-today.json")
 # Sequence of pipeline scripts that log metrics
 PIPELINE_STAGES = [
     ("01-A_search-ddgs", "01-A_search-ddgs.json"),
-    ("01-B_search-tavily", "01-B_search-tavily.json"),
-    ("02-A_identify", "02-A_identify.json"),
+    ("01-B_search-travily", "01-B_search-tavily.json"),
+    ("02-A_identify-deterministic", "02-A_identify.json"),
     ("02-B_identify-ai", "02-B_identify-ai.json"),
     ("03_download", "03_download.json"),
     ("04-A_content", "04-A_content.json"),
     ("04-B_adjudicate", "04-B_adjudicate.json"),
-    ("04-A-1_titles", "04-A-1_titles.json"),
-    ("04-A-2_clean", "04-A-2_clean.json"),
-    ("04-A-3_highlight", "04-A-3_highlight.json"),
-    ("04-B-1_metadata-jsonld", "04-B-1_metadata-jsonld.json"),
-    ("04-B-2_metadata-ai", "04-B-2_metadata-ai.json"),
-    ("04-B-3_label", "04-B-3_label.json"),
+    ("05-A_titles", "05-A_titles.json"),
+    ("05-B_clean", "05-B_clean.json"),
+    ("05-C_highlight", "05-C_highlight.json"),
+    ("06-A_metadata-jsonld", "06-A_metadata-jsonld.json"),
+    ("06-B_metadata-ai", "06-B_metadata-ai.json"),
+    ("06-C_label", "06-C_label.json"),
     ("07-A_wsap", "07-A_output-wsap.json")
 ]
 
@@ -87,7 +87,7 @@ def extract_latest_log_metrics(log_path, total_pubs=0, rdata=None, stage_name=""
         failure = processed - success
         return had_to_do, processed, failure, success
 
-    # 2. Greedy Alias Parsing for 01-04
+    # 2. Greedy Alias Parsing for 01-06
     def get_first(keys):
         for k in keys:
             if k in run:
