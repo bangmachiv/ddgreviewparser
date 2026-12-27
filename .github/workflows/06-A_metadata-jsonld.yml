@@ -1,7 +1,11 @@
-name: 04-B-1. Extract Metadata (JSON-LD)
+name: 06-A. Extract Metadata (JSON-LD)
 
 on:
   workflow_dispatch:
+
+concurrency:
+  group: "review-automation-pipeline"
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -9,6 +13,9 @@ permissions:
 jobs:
   parse-jsonld:
     runs-on: ubuntu-latest
+
+    env:
+      PYTHONUNBUFFERED: "1"
 
     steps:
       - name: Checkout repository
@@ -26,27 +33,25 @@ jobs:
           python -m pip install --upgrade pip
           pip install playwright
           playwright install --with-deps chromium
-          
+
       - name: Run JSON-LD parsing script
-        env:
-          PYTHONUNBUFFERED: "1"  # Forces Python to stream stdout and stderr
         run: |
-          # The -u flag forces the binary to operate unbuffered
-          python -u 04-B-1_metadata-jsonld.py
+          python -u 06-A_metadata-jsonld.py
 
       - name: Commit and push changes
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          
+
           # Stage the JSON data and the strictly named log file
           git add data/reviews/ logs/
           git status
-          
+
           if git diff --cached --quiet; then
             echo "No changes to commit. All metadata is already extracted."
             exit 0
           fi
-          
-          git commit -m "Pipeline [04-B-1]: Extract JSON-LD critic names and star ratings"
+
+          git commit -m "Pipeline [06-A]: Extract JSON-LD critic names and star ratings"
+          git pull origin ${{ github.ref_name }} --rebase --autostash || true
           git push origin HEAD:${{ github.ref }}
