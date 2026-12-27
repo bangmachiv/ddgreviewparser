@@ -1,4 +1,4 @@
-name: 00-06. Master Review Pipeline
+name: 08. Master Review Pipeline
 
 on:
   workflow_dispatch:
@@ -36,7 +36,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           if [ -f "requirements.txt" ]; then pip install -r requirements.txt; fi
-          pip install requests playwright playwright-stealth curl_cffi duckduckgo-search ddgs google-genai groq beautifulsoup4 lxml
+          pip install requests playwright playwright-stealth curl_cffi duckduckgo-search ddgs tavily-python google-genai groq beautifulsoup4 lxml
           playwright install --with-deps chromium
 
       # ----------------------------------------------------
@@ -45,16 +45,21 @@ jobs:
       - name: 00 - Initialize Pipeline Architecture
         run: python -u 00_initialize.py
 
-      - name: 01 - Search Reviews
-        run: python -u 01_search.py
+      - name: 01-A - DuckDuckGo Search
+        run: python -u 01-A_search-ddgs.py
 
-      - name: 02 - Identify Reviews
-        run: python -u 02_identify.py
+      - name: 01-B - Tavily Search
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: python -u 01-B_search-travily.py
 
-      - name: 02-C - Semantic AI Identification (Gemini)
+      - name: 02-A - Identify Reviews Deterministically
+        run: python -u 02-A_identify-deterministic.py
+
+      - name: 02-B - Semantic AI Identification (Gemini)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python -u 02-C_identify-ai.py
+        run: python -u 02-B_identify-ai.py
 
       - name: 03 - Download HTML Webpages
         env:
@@ -62,61 +67,71 @@ jobs:
         run: python -u 03_download.py
 
       # ----------------------------------------------------
-      # 2. TITLE EXTRACTION & REFINEMENT
+      # 2. CONTENT EXTRACTION & ADJUDICATION
       # ----------------------------------------------------
-      - name: 04-A-1 - Extract Titles
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python -u 04-A-1_titles.py
+      - name: 04-A - Content Extractor
+        run: python -u 04-A_content.py
 
-      - name: 04-A-2 - Clean Titles (Gemini)
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python -u 04-A-2_clean.py
-
-      - name: 04-A-3 - Highlight Titles
+      - name: 04-B - Content Adjudicator
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: python -u 04-A-3_highlight.py
+        run: python -u 04-B_adjudicate.py
 
       # ----------------------------------------------------
-      # 3. METADATA & SENTIMENT PROCESSING
+      # 3. TITLE EXTRACTION & REFINEMENT
       # ----------------------------------------------------
-      - name: 04-B-1 - Metadata JSON-LD Parsing
-        run: python -u 04-B-1_metadata-jsonld.py
+      - name: 05-A - Extract Titles
+        run: python -u 05-A_titles.py
 
-      - name: 04-B-2 - Metadata AI Fallback (Gemini)
+      - name: 05-B - Clean Titles (Gemini)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python -u 04-B-2_metadata-ai.py
+        run: python -u 05-B_clean.py
 
-      - name: 04-B-3 - Unrated Title Sentiment Labeling (Groq)
+      - name: 05-C - Highlight Titles
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python -u 05-C_highlight.py
+
+      # ----------------------------------------------------
+      # 4. METADATA & SENTIMENT PROCESSING
+      # ----------------------------------------------------
+      - name: 06-A - Metadata JSON-LD Parsing
+        run: python -u 06-A_metadata-jsonld.py
+
+      - name: 06-B - Metadata AI Fallback (Gemini)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -u 06-B_metadata-ai.py
+
+      - name: 06-C - Unrated Title Sentiment Labeling (Groq)
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: python -u 04-B-3_label.py
+        run: python -u 06-C_label.py
 
       # ----------------------------------------------------
-      # 4. OUTPUT GENERATION
+      # 5. OUTPUT GENERATION
       # ----------------------------------------------------
-      - name: 05-A - Generate WhatsApp Output
+      - name: 07-A - Generate WhatsApp Output
         run: |
           shopt -s nullglob
           for file in data/reviews/reviews_*.json; do
             echo "Generating WhatsApp output for $file"
-            python -u 05-A_wsap.py "$file"
+            python -u 07-A_wsap.py "$file"
           done
 
-      - name: 05-B - JSON Summary Output
+      - name: 07-B - JSON Summary Output
         if: always()
-        run: python -u 05-B_summary.py
+        run: python -u 07-B_summary.py
 
       # ----------------------------------------------------
-      # 5. PIPELINE SUMMARY REPORT
+      # 6. PIPELINE SUMMARY REPORT
       # ----------------------------------------------------
-      - name: 06 - Print & Save Pipeline Summary
+      - name: 08 - Print & Save Pipeline Summary
         if: always()
-        run: python -u 06_pipeline-live.py
+        run: python -u 08_pipeline-live.py
 
       # ----------------------------------------------------
       # COMMIT & PUSH
@@ -126,15 +141,15 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          
+
           git add data/ logs/
           git status
-          
+
           if git diff --cached --quiet; then
             echo "No data or log modifications to commit."
             exit 0
           fi
-          
+
           git commit -m "Pipeline Run: Processed reviews, generated outputs, and updated logs"
           git pull origin ${{ github.ref_name }} --rebase --autostash || true
           git push origin HEAD:${{ github.ref }}
