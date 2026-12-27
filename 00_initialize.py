@@ -4,23 +4,22 @@
 TASK: Initialize master pipeline ledgers, base files, and directory structures for all active movies.
 
 INPUT FILES READ:
-  - publishers.json (Root)
-  - data/movies/movies-live-today.json
+- publishers.json (Root)
+- data/movies/movies-live-today.json
 
 OUTPUT FOLDERS CREATED (Per Movie):
-  1. data/webpages/<slugname>/
-  2. data/webcontent/<slugname>/
-  3. logs/logs_<slugname>/
-  4. logs/logs_<slugname>/pipeline_<slugname>/
+1. data/webpages/<slugname>/
+2. data/webcontent/<slugname>/
+3. logs/logs_<slugname>/
+4. logs/logs_<slugname>/pipeline_<slugname>/
 
 OUTPUT FILES GENERATED/UPDATED (Per Movie):
-  1. data/searches/searches_<slugname>.json (Initialized for all active publishers)
-  2. data/searches/negative_searches_<slugname>.json (Initialized with publisher dict)
-  3. data/output/json/summary_<slugname>.json (Initialized with movie metadata + empty publishers list)
-  4. data/output/wsap/wsap_<slugname>.txt (Initialized as empty file if missing)
-  5. data/reviews/reviews_<slugname>.json
-  6. logs/logs_<slugname>/ai_processing_logs.json (Per-publisher AI tracking blocks)
-  7. 16 Empty Script Log Files based on new nomenclature in logs/logs_<slugname>/
+1. data/searches/searches_<slugname>.json (Initialized for all active publishers)
+2. data/output/json/summary_<slugname>.json (Initialized with movie metadata + empty publishers list)
+3. data/output/wsap/wsap_<slugname>.txt (Initialized as empty file if missing)
+4. data/reviews/reviews_<slugname>.json
+5. logs/logs_<slugname>/ai_processing_logs.json (Per-publisher AI tracking blocks)
+6. 16 Empty Script Log Files based on new nomenclature in logs/logs_<slugname>/
 
 OUTPUT FIELDS WRITTEN (Master Skeleton injected into reviews_<slugname>.json):
   publisher_id, publisher_name, search_status, search_count, review_url,
@@ -54,7 +53,7 @@ SCRIPT_LOGS = [
     "00_initialize.json",
     "01-A_search-ddgs.json",
     "01-B_search-tavily.json",
-    "02-A_identify.json",
+    "02-A_identify-deterministic.json",
     "02-B_identify-ai.json",
     "03_download.json",
     "04-A_content.json",
@@ -298,17 +297,7 @@ def main():
         else:
             print(f"  [INFO] searches_{movie_slug}.json already synced for all {len(active_publishers)} publishers.")
 
-        # B2. Initialize Negative Searches file if missing
-        negative_searches_path = os.path.join(SEARCHES_DIR, f"negative_searches_{movie_slug}.json")
-        if not os.path.exists(negative_searches_path):
-            try:
-                with open(negative_searches_path, "w", encoding="utf-8") as sf:
-                    json.dump({"movie": {"name": movie_name, "slug": movie_slug}, "publishers": {}}, sf, indent=4)
-                print(f"  [SUCCESS] Created empty negative_searches_{movie_slug}.json")
-            except Exception as e:
-                print(f"  [FAILED] Could not create negative searches file: {e}")
-
-        # B3. Initialize / Sync JSON Summary Output file (data/output/json/summary_<slug>.json)
+        # B2. Initialize / Sync JSON Summary Output file (data/output/json/summary_<slug>.json)
         summary_path = os.path.join(OUTPUT_JSON_DIR, f"summary_{movie_slug}.json")
         summary_skeleton = {
             "movie_name": str(movie_name).strip(),
@@ -334,7 +323,7 @@ def main():
         except Exception as e:
             print(f"  [FAILED] Could not initialize summary file: {e}")
 
-        # B4. Initialize Empty WhatsApp Output file (data/output/wsap/wsap_<slug>.txt)
+        # B3. Initialize Empty WhatsApp Output file (data/output/wsap/wsap_<slug>.txt)
         wsap_path = os.path.join(OUTPUT_WSAP_DIR, f"wsap_{movie_slug}.txt")
         try:
             if not os.path.exists(wsap_path):
