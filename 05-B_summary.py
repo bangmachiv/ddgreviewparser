@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-05-B_json_summary.py
+07-B_json_summary.py
 Extracts a clean, finalized JSON summary for each active movie.
 Filters out pending/failed publishers and cascades ratings and critic names.
 Outputs to: data/output/json/summary_<slug>.json
@@ -58,7 +58,7 @@ def get_live_movie_slugs():
 # -----------------------------------------------------------------------------
 def process_movie_summary(slug):
     review_path = os.path.join(REVIEWS_DIR, f"reviews_{slug}.json")
-    
+
     if not os.path.exists(review_path):
         print(f"[WARN] No review file found for {slug}. Skipping.")
         return
@@ -81,7 +81,7 @@ def process_movie_summary(slug):
         ld_rating = parse_rating(pub.get("jsonld_star_rating"))
         ai_rating = parse_rating(pub.get("ai_star_rating"))
         ai_cat = str(pub.get("ai_sentiment_category", "")).strip().upper()
-        
+
         valid_cat = ai_cat in VALID_CATEGORIES
 
         # 2. Skip if absolutely no rating data exists
@@ -124,25 +124,25 @@ def process_movie_summary(slug):
     # 7. Save the Output JSON
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     out_path = os.path.join(OUTPUT_DIR, f"summary_{slug}.json")
-    
+
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(summary_data, f, indent=4, ensure_ascii=False)
-        
+
     print(f"[SUCCESS] Saved JSON summary for {slug} with {len(summary_data['publishers'])} valid publishers.")
 
 def main():
     print("=" * 60)
-    print(" 05-B - GENERATING JSON SUMMARIES")
+    print(" 07-B - GENERATING JSON SUMMARIES")
     print("=" * 60)
-    
+
     slugs = get_live_movie_slugs()
     if not slugs:
         print("[ERROR] No movie slugs found to process.")
         return
-        
+
     for slug in slugs:
         process_movie_summary(slug)
-        
+
     print("=" * 60)
 
 if __name__ == "__main__":
