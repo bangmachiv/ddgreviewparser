@@ -36,6 +36,11 @@ REVIEWS_DIR = os.path.join(BASE_DIR, "data", "reviews")
 OUTPUT_DIR = os.path.join(BASE_DIR, "data", "searches")
 LOGS_DIR = os.path.join(BASE_DIR, "logs")
 
+# Specific regional/unwanted subdomains to exclude
+BLOCKED_DOMAINS = {
+    "divyamarathi.bhaskar.com"
+}
+
 # Non-article file extensions to exclude
 BLOCKED_EXTENSIONS = (
     ".webp", ".jpg", ".jpeg", ".png", ".gif", ".svg", ".pdf", ".mp4", ".mp3"
@@ -105,14 +110,22 @@ def normalize_url(url: str) -> str:
         return url.strip().rstrip("/")
 
 
+def is_blocked_domain(domain: str) -> bool:
+    if not domain:
+        return False
+    return any(domain == bd or domain.endswith("." + bd) for bd in BLOCKED_DOMAINS)
+
+
 def is_valid_url_for_domain(url: str, target_domain: str) -> bool:
-    """Validates strictly by target domain/subdomain and blocked non-article file extensions."""
+    """Validates strictly by target domain/subdomain, blocked subdomains, and blocked non-article file extensions."""
     if not url or not target_domain:
         return False
     try:
         parsed = urlparse(url.strip())
         item_domain = parsed.netloc.lower().replace("www.", "")
         if not item_domain or not (item_domain == target_domain or item_domain.endswith("." + target_domain)):
+            return False
+        if is_blocked_domain(item_domain):
             return False
         if parsed.path.lower().endswith(BLOCKED_EXTENSIONS):
             return False
@@ -407,6 +420,11 @@ def main():
                     continue
 
                 item_domain = extract_domain(item_url)
+                if is_blocked_domain(item_domain):
+                    log_row["action"] = "BLOCKED_DOMAIN"
+                    movie_log_entry["raw_results"].append(log_row)
+                    continue
+
                 matched_pub = None
                 if item_domain:
                     for pub_domain, pub_data in publisher_map.items():
