@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-04-A-3_highlight.py
+05-C_highlight.py
 3-Tier Cascading Pipeline:
 1. Primary: Qwen 3.8 (Full Prompt, Reasoning ON)
 2. Mid-Fallback: Gemini 3.5 Flash-Lite & 3.1 Flash-Lite (Full Prompt, using google-genai SDK)
-3. Ultimate Fallback: Qwen 3.6 (Lite Index Prompt, Reasoning OFF). 
+3. Ultimate Fallback: Qwen 3.6 (Lite Index Prompt, Reasoning OFF).
    *Only triggers if Gemini fails VALIDATION, not if Gemini times out or 404s.*
 """
 
@@ -144,7 +144,7 @@ def process_and_validate_primary(clean_title, raw_response_text):
 
     clean_title_clean = html.unescape(clean_title)
     clean_title_lower = clean_title_clean.lower()
-    
+
     valid_keywords = []
     cumulative_word_count = 0
 
@@ -186,14 +186,14 @@ def generate_fallback_candidates(clean_title):
     words_raw = clean_title.split()
     candidates = {}
     idx = 1
-    
+
     for w in words_raw:
         clean_word = w.strip(".,!?:;'\"()[]{}")
         if clean_word:
             if clean_word not in candidates.values():
                 candidates[str(idx)] = clean_word
                 idx += 1
-                
+
     return candidates
 
 def process_and_validate_fallback(clean_title, raw_response_text, candidates_dict):
@@ -206,7 +206,7 @@ def process_and_validate_fallback(clean_title, raw_response_text, candidates_dic
     try:
         raw_json = strip_reasoning_and_markdown(raw_response_text)
         parsed = json.loads(raw_json)
-        
+
         if isinstance(parsed, list):
             if len(parsed) == 0:
                 print("      [INFO] Fallback explicitly returned []. No highlight selected.")
@@ -217,7 +217,7 @@ def process_and_validate_fallback(clean_title, raw_response_text, candidates_dic
         else:
             print(f"      [FAIL] Unexpected JSON structure: {parsed}")
             return None
-            
+
     except Exception as e:
         print(f"      [FAIL] Failed to parse JSON response: {e}")
         return None
@@ -232,7 +232,7 @@ def process_and_validate_fallback(clean_title, raw_response_text, candidates_dic
 
     chosen_phrase = candidates_dict[selected_index_str]
     clean_title_clean = html.unescape(clean_title)
-    
+
     pattern = re.compile(re.escape(chosen_phrase), re.IGNORECASE)
     highlighted_title = pattern.sub(f"*{chosen_phrase}*", clean_title_clean, count=1)
 
@@ -268,7 +268,7 @@ def get_live_movie_slugs():
 def fetch_highlight_for_review(movie_name, clean_title, primary_prompt_template, fallback_prompt_template):
     # Prepare Prompts
     primary_prompt = primary_prompt_template.replace("{movie_name}", movie_name).replace("{clean_title}", clean_title)
-    
+
     candidates = generate_fallback_candidates(clean_title)
     candidates_json = json.dumps(candidates, ensure_ascii=False)
     fallback_prompt = (fallback_prompt_template
@@ -277,11 +277,11 @@ def fetch_highlight_for_review(movie_name, clean_title, primary_prompt_template,
                        .replace("{candidates_json}", candidates_json))
 
     primary_model = "qwen/qwen3.8-27b"
-    # CORRECTED: Using the live Gemini 3.x Flash-Lite strings from your 04-A-2 script.
+    # Using the live Gemini 3.x Flash-Lite strings from 05-B_clean.py.
     gemini_lite_models = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
     ultimate_fallback_model = "qwen/qwen3.6-27b"
     max_retries = 2
-    
+
     proceed_to_gemini = False
 
     # --- STEP 1: Exhaust the Primary Model (3.8) ---
@@ -292,20 +292,20 @@ def fetch_highlight_for_review(movie_name, clean_title, primary_prompt_template,
                 messages=[{"role": "user", "content": primary_prompt}],
                 model=primary_model,
                 temperature=0.0,
-                max_tokens=250 
+                max_tokens=250
             )
 
             raw_text = chat_completion.choices[0].message.content
             if raw_text:
                 raw_text = raw_text.strip()
                 highlighted = process_and_validate_primary(clean_title, raw_text)
-                
+
                 if highlighted:
                     return highlighted, primary_model
                 else:
                     print("      [Validation Failed for Primary output. Routing to Mid-Tier Gemini.]")
                     proceed_to_gemini = True
-                    break 
+                    break
         except Exception as e:
             error_msg = str(e)
             print(f"      [API Error on {primary_model}] (Attempt {attempt+1}/{max_retries+1}): {error_msg}")
@@ -316,7 +316,7 @@ def fetch_highlight_for_review(movie_name, clean_title, primary_prompt_template,
                     print(f"      [Rate Limit Hit] Buffering and waiting {wait_time}s before retry...")
                     time.sleep(wait_time)
             else:
-                break 
+                break
 
     # --- STEP 2: Mid-Tier Gemini Fallback ---
     proceed_to_ultimate_fallback = False
@@ -326,7 +326,7 @@ def fetch_highlight_for_review(movie_name, clean_title, primary_prompt_template,
             print(f"      [Mid-Tier Active] Attempting Gemini Model: {gemini_model}...")
             validation_failed = False
             api_failed = False
-            
+
             for attempt in range(max_retries + 1):
                 try:
                     if not gemini_client:
@@ -340,22 +340,22 @@ def fetch_highlight_for_review(movie_name, clean_title, primary_prompt_template,
                             max_output_tokens=250,
                         )
                     )
-                    
+
                     try:
                         raw_text = response.text
                     except ValueError:
-                        raw_text = "" 
-                        
+                        raw_text = ""
+
                     if raw_text:
                         raw_text = raw_text.strip()
                         highlighted = process_and_validate_primary(clean_title, raw_text)
-                        
+
                         if highlighted:
                             return highlighted, gemini_model
                         else:
                             print(f"      [Validation Failed for {gemini_model}.]")
                             validation_failed = True
-                            break 
+                            break
                     else:
                         print(f"      [Validation Failed for {gemini_model}] (Empty/Blocked response).")
                         validation_failed = True
@@ -364,7 +364,7 @@ def fetch_highlight_for_review(movie_name, clean_title, primary_prompt_template,
                 except errors.APIError as e:
                     error_msg = str(e)
                     print(f"      [API Error on {gemini_model}] (Attempt {attempt+1}/{max_retries+1}): {error_msg}")
-                    
+
                     if "429" in error_msg or "quota" in error_msg.lower() or "timeout" in error_msg.lower() or "503" in error_msg:
                         if attempt < max_retries:
                             wait_time = (attempt + 1) * 10
@@ -380,15 +380,15 @@ def fetch_highlight_for_review(movie_name, clean_title, primary_prompt_template,
                     print(f"      [Unexpected Error on {gemini_model}]: {error_msg}")
                     api_failed = True
                     break
-            
+
             if validation_failed:
                 proceed_to_ultimate_fallback = True
-                continue 
-            
+                continue
+
             if api_failed:
                 print(f"      [API Error Exhausted on {gemini_model}]. Aborting sequence without routing to Ultimate Fallback.")
                 proceed_to_ultimate_fallback = False
-                break 
+                break
 
     # --- STEP 3: Ultimate Fallback (3.6) with 1-Word Index Selection ---
     if proceed_to_ultimate_fallback:
@@ -407,7 +407,7 @@ def fetch_highlight_for_review(movie_name, clean_title, primary_prompt_template,
                 if raw_text:
                     raw_text = raw_text.strip()
                     highlighted = process_and_validate_fallback(clean_title, raw_text, candidates)
-                    
+
                     if highlighted:
                         return highlighted, ultimate_fallback_model
                     else:
@@ -428,9 +428,9 @@ def fetch_highlight_for_review(movie_name, clean_title, primary_prompt_template,
     return None, None
 
 def process_movie_file(json_path, primary_prompt_template, fallback_prompt_template):
-    print("\n" + "="*80)
+    print("\n" + "=" * 80)
     print(f" HIGHLIGHTING TITLES FOR: {os.path.basename(json_path)}")
-    print("="*80)
+    print("=" * 80)
 
     with open(json_path, "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -440,7 +440,7 @@ def process_movie_file(json_path, primary_prompt_template, fallback_prompt_templ
     publishers = data.get("publishers", [])
 
     movie_logs_dir = os.path.join(LOGS_DIR, f"logs_{movie_slug}")
-    script_log_path = os.path.join(movie_logs_dir, "04-A-3_highlight.json")
+    script_log_path = os.path.join(movie_logs_dir, "05-C_highlight.json")
     os.makedirs(movie_logs_dir, exist_ok=True)
 
     earlier_completed = 0
@@ -547,7 +547,7 @@ def main():
     print(f"[*] Raw __file__ path : {__file__}")
     print(f"[*] Base Directory    : {BASE_DIR}")
     print(f"[*] Expected Prompts  : {PROMPT_FILE} & {FALLBACK_PROMPT_FILE}")
-    
+
     print("\n[STEP 1] Validating Environment...")
     if not os.path.exists(PROMPT_FILE):
         print(f"[FATAL] Primary prompt file missing: {PROMPT_FILE}")
