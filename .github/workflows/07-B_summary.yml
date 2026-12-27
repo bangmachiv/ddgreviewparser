@@ -1,4 +1,4 @@
-name: 05-B Summary Generator
+name: 07-B Summary Generator
 
 on:
   workflow_dispatch:
