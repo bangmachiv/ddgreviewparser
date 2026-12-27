@@ -1,7 +1,11 @@
-name: 04-A-2. Clean Article Titles
+name: 05-B. Clean Article Titles
 
 on:
   workflow_dispatch:
+
+concurrency:
+  group: "review-automation-pipeline"
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -9,6 +13,9 @@ permissions:
 jobs:
   clean-titles:
     runs-on: ubuntu-latest
+
+    env:
+      PYTHONUNBUFFERED: "1"
 
     steps:
       - name: Checkout repository
@@ -30,20 +37,22 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python 04-A-2_clean.py
+          python -u 05-B_clean.py
 
       - name: Commit updated JSON and Log files
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
           # Stage modified review JSONs and new extraction logs
           git add data/reviews/ logs/
-          
+          git status
+
           if git diff --cached --quiet; then
             echo "No changes to commit. All titles are already cleaned."
             exit 0
           fi
-          
-          git commit -m "Pipeline [04-A-2]: Clean titles via Gemini AI"
-          git push
+
+          git commit -m "Pipeline [05-B]: Clean titles via Gemini AI"
+          git pull origin ${{ github.ref_name }} --rebase --autostash || true
+          git push origin HEAD:${{ github.ref }}
