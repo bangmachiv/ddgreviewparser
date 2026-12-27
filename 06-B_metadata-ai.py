@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-04-B-2_metadata-ai.py
-AI Fallback: Reads gaps from `jsonld_` fields. 
+06-B_metadata-ai.py
+AI Fallback: Reads gaps from `jsonld_` fields.
 Strictly writes discovered metadata to `ai_critic_name` and `ai_star_rating`.
 Prints explicit, structured step-by-step logs and raw API responses.
 """
@@ -78,7 +78,10 @@ def clean_html(html_content):
     return re.sub(r'data:image\/[^;]+;base64,[^"\'\s]+', '', html_content)
 
 def is_downloaded_successfully(pub):
-    val = pub.get("webpage_extraction_successful", pub.get("is_downloaded"))
+    val = pub.get(
+        "webpage_download",
+        pub.get("webpage_extraction_successful", pub.get("is_downloaded"))
+    )
     if isinstance(val, bool):
         return val
     if isinstance(val, str):
@@ -165,9 +168,9 @@ def get_live_movie_slugs():
 # Main Logic
 # ---------------------------------------------------------------------------
 def process_movie_file(json_path, prompt_template):
-    print("\n" + "="*80)
+    print("\n" + "=" * 80)
     print(f" CHECKING MISSING METADATA: {os.path.basename(json_path)}")
-    print("="*80)
+    print("=" * 80)
 
     with open(json_path, "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -184,10 +187,10 @@ def process_movie_file(json_path, prompt_template):
     html_dir = next((d for d in possible_html_dirs if os.path.exists(d)), None)
 
     movie_logs_dir = os.path.join(LOGS_DIR, f"logs_{movie_slug}")
-    script_log_path = os.path.join(movie_logs_dir, "04-B-2_metadata-ai.json")
+    script_log_path = os.path.join(movie_logs_dir, "06-B_metadata-ai.json")
     os.makedirs(movie_logs_dir, exist_ok=True)
 
-    # Core skip flags. "failed" handles the string written by 04-B-1.
+    # Core skip flags. "failed" handles the string written by 06-A.
     bad_values = ["na", "could not find from jsonld", "none", "null", "", "failed", "pending"]
 
     # Calculate pre-run metric numbers
@@ -413,8 +416,8 @@ def main():
         prompt_template = pf.read()
 
     live_slugs = get_live_movie_slugs()
-    target_files = [os.path.join(BASE_DIR, "data", "reviews", f"reviews_{slug}.json") 
-                    for slug in live_slugs 
+    target_files = [os.path.join(BASE_DIR, "data", "reviews", f"reviews_{slug}.json")
+                    for slug in live_slugs
                     if os.path.exists(os.path.join(BASE_DIR, "data", "reviews", f"reviews_{slug}.json"))]
 
     if not target_files:
