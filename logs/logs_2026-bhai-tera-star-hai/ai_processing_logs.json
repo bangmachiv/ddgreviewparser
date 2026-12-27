@@ -1,0 +1,380 @@
+{
+    "aaj-tak": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "2026-12-27T18:46:30.545026+00:00",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "abp": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "2026-12-27T18:46:44.015136+00:00",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "amar-ujala": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "bollywood-hungama": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "bollyspice": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "2026-12-27T18:47:02.705042+00:00",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "business-standard": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "cinema-express": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "cinetales": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "dainik-bhaskar": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "dainik-jagran": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "deccan-chronicle": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "deccan-herald": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "filmfare": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "firstpost": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "free-press-journal": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "hindustan": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "hindustan-times": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "ians-live": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "2026-12-27T18:47:16.638275+00:00",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "india-today": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "koimoi": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "lensmen-reviews": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "lokmat": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "2026-12-27T18:47:33.684662+00:00",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "mid-day": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "mint": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "2026-12-27T18:47:47.343165+00:00",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "moneycontrol": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "movie-talkies": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "navbharat-times": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "ndtv": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "news18-showsha": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "outlook": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "2026-12-27T18:48:01.665413+00:00",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "peepingmoon": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "2026-12-27T18:48:17.107006+00:00",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "rediff": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "scroll-in": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "south-asian-herald": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "the-economic-times": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "the-federal": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "the-hindu": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "the-indian-express": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "the-quint": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "the-telegraph": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "2026-12-27T18:48:31.943632+00:00",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "the-times-of-india": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "PENDING",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    },
+    "the-tribune": {
+        "02-B_identify-ai": "PENDING",
+        "02-B_classify-ai": "2026-12-27T18:48:47.652817+00:00",
+        "04-B_adjudicate": "PENDING",
+        "05-B_clean": "PENDING",
+        "05-C_highlight": "PENDING",
+        "06-B_metadata-ai": "PENDING",
+        "06-C_label": "PENDING"
+    }
+}
