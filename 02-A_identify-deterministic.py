@@ -4,7 +4,8 @@
 Deterministic search result classifier utilizing strict string compression boundaries.
 Evaluates 'is_review': 'TBD' candidates from searches_<slug>.json based on video URL
 checks, negative phrase exclusions, and exact-match compressed permutations of the
-movie title and review identifiers. Marks confirmed matches as 'is_review': 'Y' and
+movie title and review identifiers. Deprioritizes AMP URLs whenever a canonical
+non-AMP match is available. Marks confirmed matches as 'is_review': 'Y' and
 updates reviews_<slug>.json without disturbing unresolved candidates for 02-B.
 """
 
@@ -74,6 +75,38 @@ def is_video_url(url: str) -> bool:
         return True
     if "video" in parse_qs(parsed.query).get("type", []):
         return True
+    return False
+
+def is_amp_url(url: str) -> bool:
+    """
+    Detects AMP URL variants across Indian news publishers:
+    - Subdomain: amp.*
+    - Path segments: /amp/, trailing /amp, /amp_*, /amp-*
+    - Filename suffix: -amp.html, -amp.htm, .amp.html, .amp.htm, -amp
+    - Query params: ?amp, ?amp=1, ?output=amp
+    """
+    if not url:
+        return False
+    parsed = urlparse(url.strip().lower())
+    netloc = parsed.netloc
+    path = parsed.path.rstrip("/")
+    segments = [seg for seg in path.split("/") if seg]
+
+    if netloc.startswith("amp."):
+        return True
+    if "amp" in segments:
+        return True
+    if any(seg.startswith(("amp_", "amp-")) for seg in segments):
+        return True
+    if path.endswith(("-amp.html", "-amp.htm", ".amp.html", ".amp.htm", "-amp")):
+        return True
+
+    query_params = parse_qs(parsed.query, keep_blank_values=True)
+    if "amp" in query_params:
+        return True
+    if any("amp" in v for v in query_params.get("output", [])):
+        return True
+
     return False
 
 def compress_string(text: str) -> str:
@@ -223,12 +256,17 @@ def main():
 
                 print(f"  [EVALUATING] {pub_name} ({len(tbd_results)} TBD candidates)...")
                 movie_log_entry["processed"] += 1
-                first = None
 
-                for result in tbd_results:
-                    if check_if_review(result.get("title", ""), result.get("url", ""), search_titles_array):
-                        first = result
-                        break
+                # Collect all deterministic matches and prefer non-AMP over AMP
+                matches = [
+                    result for result in tbd_results
+                    if check_if_review(result.get("title", ""), result.get("url", ""), search_titles_array)
+                ]
+
+                first = None
+                if matches:
+                    non_amp_matches = [m for m in matches if not is_amp_url(m.get("url", ""))]
+                    first = non_amp_matches[0] if non_amp_matches else matches[0]
 
                 if first:
                     rank = first.get("rank", "NA")
