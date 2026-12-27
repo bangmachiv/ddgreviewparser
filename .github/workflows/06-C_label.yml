@@ -1,7 +1,11 @@
-name: 04-B-3. Sentiment Label (Groq OSS)
+name: 06-C. Sentiment Label (Groq OSS)
 
 on:
   workflow_dispatch:
+
+concurrency:
+  group: "review-automation-pipeline"
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -9,6 +13,9 @@ permissions:
 jobs:
   label-sentiment:
     runs-on: ubuntu-latest
+
+    env:
+      PYTHONUNBUFFERED: "1"
 
     steps:
       - name: Checkout repository
@@ -29,22 +36,22 @@ jobs:
       - name: Run OSS Sentiment Labeler
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          PYTHONUNBUFFERED: "1"  
         run: |
-          python -u 04-B-3_label.py
+          python -u 06-C_label.py
 
       - name: Commit and push changes
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          
+
           git add data/reviews/ logs/
           git status
-          
+
           if git diff --cached --quiet; then
             echo "No changes to commit. All sentiment labels completed."
             exit 0
           fi
-          
-          git commit -m "Pipeline [04-B-3]: Groq OSS sentiment classification applied"
+
+          git commit -m "Pipeline [06-C]: Groq OSS sentiment classification applied"
+          git pull origin ${{ github.ref_name }} --rebase --autostash || true
           git push origin HEAD:${{ github.ref }}
