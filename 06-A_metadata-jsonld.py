@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-04-B-1_metadata-jsonld.py
+06-A_metadata-jsonld.py
 Locally parses downloaded HTML files using Playwright to extract JSON-LD data.
 Strictly writes to `jsonld_critic_name` and `jsonld_star_rating` fields.
 Uses "FAILED" when data is missing to keep the schema clean.
@@ -68,8 +68,8 @@ JS_EXTRACTOR = """
 
         // 2. STRICT Parent-Child Check: reviewRating -> ratingValue
         if (
-            obj.reviewRating && 
-            typeof obj.reviewRating === "object" && 
+            obj.reviewRating &&
+            typeof obj.reviewRating === "object" &&
             obj.reviewRating.ratingValue !== undefined
         ) {
             results.star_ratings.push(String(obj.reviewRating.ratingValue));
@@ -147,7 +147,7 @@ def get_live_movie_slugs():
                     slug = data.get("slug") or data.get("movie", {}).get("slug")
                     if slug:
                         slugs.append(slug)
-                except Exception as e:
+                except Exception:
                     pass
 
     return list(set(slugs))
@@ -155,7 +155,10 @@ def get_live_movie_slugs():
 
 def is_downloaded_successfully(pub_dict):
     """Helper to permissively check if the webpage was recorded as downloaded in the JSON."""
-    val = pub_dict.get("webpage_extraction_successful", pub_dict.get("is_downloaded"))
+    val = pub_dict.get(
+        "webpage_download",
+        pub_dict.get("webpage_extraction_successful", pub_dict.get("is_downloaded"))
+    )
     if isinstance(val, bool):
         return val
     if isinstance(val, str):
@@ -164,9 +167,9 @@ def is_downloaded_successfully(pub_dict):
 
 
 def process_single_movie_json(json_path, context):
-    print("\n" + "="*80)
+    print("\n" + "=" * 80)
     print(f" PROCESSING LIVE MOVIE FILE: {os.path.basename(json_path)}")
-    print("="*80)
+    print("=" * 80)
 
     with open(json_path, "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -198,7 +201,7 @@ def process_single_movie_json(json_path, context):
 
     # Structured Logging Setup
     movie_logs_dir = os.path.join(LOGS_DIR, f"logs_{movie_slug}")
-    script_log_path = os.path.join(movie_logs_dir, "04-B-1_metadata-jsonld.json")
+    script_log_path = os.path.join(movie_logs_dir, "06-A_metadata-jsonld.json")
     os.makedirs(movie_logs_dir, exist_ok=True)
 
     # Pre-calculate tracker metrics strictly based on JSON-LD fields
@@ -211,7 +214,7 @@ def process_single_movie_json(json_path, context):
         if review_url and review_url != "NA" and is_downloaded_successfully(pub):
             c_val = str(pub.get("jsonld_critic_name", "")).strip().upper()
             s_val = str(pub.get("jsonld_star_rating", "")).strip().upper()
-            
+
             if c_val != "PENDING" and s_val != "PENDING":
                 earlier_completed += 1
             else:
@@ -233,7 +236,7 @@ def process_single_movie_json(json_path, context):
     for index, pub in enumerate(publishers, start=1):
         pub_id = pub.get("publisher_id")
         review_url = pub.get("review_url")
-        
+
         c_val = str(pub.get("jsonld_critic_name", "")).strip().upper()
         s_val = str(pub.get("jsonld_star_rating", "")).strip().upper()
 
@@ -251,7 +254,10 @@ def process_single_movie_json(json_path, context):
 
         # 3. SKIP CHECK: JSON says Webpage not downloaded
         if not is_downloaded_successfully(pub):
-            status_val = pub.get("webpage_extraction_successful", pub.get("is_downloaded", "Missing Key"))
+            status_val = pub.get(
+                "webpage_download",
+                pub.get("webpage_extraction_successful", pub.get("is_downloaded", "Missing Key"))
+            )
             print(f"      [SKIP] Webpage missing according to JSON (Value: '{status_val}')")
             continue
 
@@ -389,9 +395,9 @@ def parse_all_live_movies():
 
         browser.close()
 
-    print("\n" + "="*40)
+    print("\n" + "=" * 40)
     print("ALL LIVE MOVIES JSON-LD PARSING COMPLETE")
-    print("="*40)
+    print("=" * 40)
 
 
 if __name__ == "__main__":
