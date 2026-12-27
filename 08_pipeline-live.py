@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-06_pipeline-live.py
+08_pipeline-live.py
 Collects metrics from logs and reviews data to produce:
-  1. A tabular per-script execution table split across two lines to prevent wrapping.
-  2. The Final News Status count breakdown.
+1. A tabular per-script execution table split across two lines to prevent wrapping.
+2. The Final News Status count breakdown.
 Outputs to console and saves to logs/logs_<slug>/pipeline_<slug>/run_<timestamp>.txt.
 """
 
@@ -19,17 +19,20 @@ MOVIES_FILE = os.path.join(BASE_DIR, "data", "movies", "movies-live-today.json")
 
 # Sequence of pipeline scripts that log metrics
 PIPELINE_STAGES = [
-    ("01_search", "01_search.json"),
-    ("02_identify", "02_identify.json"),
-    ("02-C_identify-ai", "02-C_identify-ai.json"),
+    ("01-A_search-ddgs", "01-A_search-ddgs.json"),
+    ("01-B_search-tavily", "01-B_search-tavily.json"),
+    ("02-A_identify", "02-A_identify.json"),
+    ("02-B_identify-ai", "02-B_identify-ai.json"),
     ("03_download", "03_download.json"),
+    ("04-A_content", "04-A_content.json"),
+    ("04-B_adjudicate", "04-B_adjudicate.json"),
     ("04-A-1_titles", "04-A-1_titles.json"),
     ("04-A-2_clean", "04-A-2_clean.json"),
     ("04-A-3_highlight", "04-A-3_highlight.json"),
     ("04-B-1_metadata-jsonld", "04-B-1_metadata-jsonld.json"),
     ("04-B-2_metadata-ai", "04-B-2_metadata-ai.json"),
     ("04-B-3_label", "04-B-3_label.json"),
-    ("05-A_wsap", "05-A_output-wsap.json")
+    ("07-A_wsap", "07-A_output-wsap.json")
 ]
 
 VALID_CATEGORIES = ["GOOD", "NEUTRAL", "BAD", "POSITIVE", "MIXED", "NEGATIVE"]
@@ -76,7 +79,7 @@ def extract_latest_log_metrics(log_path, total_pubs=0, rdata=None, stage_name=""
         except Exception:
             pass
 
-    # 1. 05-A Custom Parsing
+    # 1. 07-A Custom Parsing
     if "total_reviews_formatted" in run:
         success = run.get("total_reviews_formatted", 0)
         processed = total_pubs
@@ -87,15 +90,16 @@ def extract_latest_log_metrics(log_path, total_pubs=0, rdata=None, stage_name=""
     # 2. Greedy Alias Parsing for 01-04
     def get_first(keys):
         for k in keys:
-            if k in run: return run[k]
+            if k in run:
+                return run[k]
         return 0
 
-    had_to_do = get_first(["earlier_pending", "pending", "targets", "target_publishers", "publishers_evaluated"])
-    processed = get_first(["processed", "attempted", "searches", "searches_performed", "publishers_evaluated"])
-    success = get_first(["success", "succeeded", "found", "results", "matches_found"])
-    failure = get_first(["failure", "failed", "errors", "no_matches_found"])
+    had_to_do = get_first(["earlier_pending", "pending", "targets", "target_publishers", "publishers_attempted", "publishers_evaluated"])
+    processed = get_first(["processed", "attempted", "publishers_attempted", "searches", "searches_performed", "publishers_evaluated"])
+    success = get_first(["success", "succeeded", "publishers_succeeded", "found", "results", "matches_found"])
+    failure = get_first(["failure", "failed", "publishers_failed", "errors", "no_matches_found"])
 
-    # 3. 01_search JSON Overwrite (Fixes the 00|00|00|00 logic issue)
+    # 3. Legacy 01_search fallback
     if "01_search" in stage_name and processed == 0 and success == 0 and rdata:
         search_results = rdata.get("Search results")
         if search_results is not None:
@@ -134,10 +138,9 @@ def process_slug(slug):
 
         if metrics:
             had, proc, fail, succ = metrics
-            # Stripped out the >7 and >9 padding, relying only on pad_num and spaces
             stage_rows.append(f"{pad_num(had)} | {pad_num(proc)} | {pad_num(fail)} | {pad_num(succ)}")
         else:
-            stage_rows.append(f"-- | -- | -- | --")
+            stage_rows.append("-- | -- | -- | --")
 
     # --- 2. Final News Status Counts ---
     status_counts = {
@@ -156,7 +159,7 @@ def process_slug(slug):
             if is_valid(pub.get("review_url")):
                 status_counts["Urls identified"] += 1
 
-            dl_ok = pub.get("webpage_extraction_successful")
+            dl_ok = pub.get("webpage_download", pub.get("webpage_extraction_successful"))
             if dl_ok is True or str(dl_ok).strip().upper() in ["SUCCESS", "Y", "YES", "TRUE"]:
                 status_counts["Html Downloaded"] += 1
 
@@ -186,7 +189,6 @@ def process_slug(slug):
     output_lines.append(f" SUMMARY: {slug}")
     output_lines.append("=" * 45)
     output_lines.append("Script No & Name")
-    # Abbreviated headers to prevent wrapping
     output_lines.append("HTD | PRO | FAI | SUC")
     output_lines.append("-" * 45)
     output_lines.extend(stage_rows)
