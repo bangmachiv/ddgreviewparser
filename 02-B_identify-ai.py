@@ -5,7 +5,8 @@ Semantic evaluation script utilizing Google Gemini text models.
 Reads search candidates (is_review == 'TBD') from Step 1 (DDGS / Tavily),
 filters out previously rejected titles/URLs, evaluates fresh candidates
 semantically to identify official editorial reviews, applies a deterministic
-post-check blocklist on AI matches, enforces the 2-state is_review invariant
+post-check blocklist on AI matches, deprioritizes AMP URLs whenever a canonical
+non-AMP match is available, enforces the 2-state is_review invariant
 ('Y-AI' / 'Y-DETERMINISTIC' + all others 'N', or all 'N') in searches_<slug>.json,
 and updates reviews_<slug>.json.
 """
@@ -16,6 +17,7 @@ import os
 import sys
 import time
 import re
+from urllib.parse import urlparse, parse_qs
 from datetime import datetime
 
 try:
@@ -114,6 +116,38 @@ def create_reference_string(text):
     if not text:
         return ""
     return re.sub(r'[^a-zA-Z0-9]', '', str(text)).lower()
+
+def is_amp_url(url: str) -> bool:
+    """
+    Detects AMP URL variants across Indian news publishers:
+    - Subdomain: amp.*
+    - Path segments: /amp/, trailing /amp, /amp_*, /amp-*
+    - Filename suffix: -amp.html, -amp.htm, .amp.html, .amp.htm, -amp
+    - Query params: ?amp, ?amp=1, ?output=amp
+    """
+    if not url:
+        return False
+    parsed = urlparse(url.strip().lower())
+    netloc = parsed.netloc
+    path = parsed.path.rstrip("/")
+    segments = [seg for seg in path.split("/") if seg]
+
+    if netloc.startswith("amp."):
+        return True
+    if "amp" in segments:
+        return True
+    if any(seg.startswith(("amp_", "amp-")) for seg in segments):
+        return True
+    if path.endswith(("-amp.html", "-amp.htm", ".amp.html", ".amp.htm", "-amp")):
+        return True
+
+    query_params = parse_qs(parsed.query, keep_blank_values=True)
+    if "amp" in query_params:
+        return True
+    if any("amp" in v for v in query_params.get("output", [])):
+        return True
+
+    return False
 
 def get_blocked_reason(title: str, url: str):
     """Returns the matched blocklist phrase if the candidate is a known non-editorial false positive."""
@@ -441,7 +475,7 @@ def main():
 
                             if admissible_matches:
                                 admissible_matches.sort(key=lambda x: x["confidence"], reverse=True)
-                                chosen_match = None
+                                eligible_matches = []
 
                                 for cand_match in admissible_matches:
                                     cand_sn = cand_match["serial_number"]
@@ -451,8 +485,13 @@ def main():
                                     if blocked_reason:
                                         print(f"     [POST-CHECK BLOCKED] Serial #{cand_sn} ({cand_conf}%) rejected due to '{blocked_reason}': {cand_item['title']}")
                                         continue
-                                    chosen_match = (cand_sn, cand_conf, cand_item)
-                                    break
+                                    eligible_matches.append((cand_sn, cand_conf, cand_item))
+
+                                chosen_match = None
+                                if eligible_matches:
+                                    # Deprioritize AMP URLs when a canonical non-AMP match is present
+                                    non_amp_eligible = [m for m in eligible_matches if not is_amp_url(m[2]["url"])]
+                                    chosen_match = non_amp_eligible[0] if non_amp_eligible else eligible_matches[0]
 
                                 if chosen_match:
                                     best_sn, best_conf, matched_item = chosen_match
