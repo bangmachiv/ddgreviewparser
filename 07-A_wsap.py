@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-05-A_wsap.py
+07-A_wsap.py
 Generates a WhatsApp-formatted summary of movie reviews.
 Reads from the finalized reviews JSON schema.
 Cascades: 
-  - Rating: jsonld_star_rating -> ai_star_rating -> ai_sentiment_category (Unrated)
-  - Critic: jsonld_critic_name -> ai_critic_name -> Blank
+- Rating: jsonld_star_rating -> ai_star_rating -> ai_sentiment_category (Unrated)
+- Critic: jsonld_critic_name -> ai_critic_name -> Blank
 Appends execution metrics to a structured JSON log file.
 """
 
@@ -281,7 +281,7 @@ def generate_whatsapp_message(data):
 def main():
     if len(sys.argv) < 2:
         sys.stderr.write("[ERROR] Missing JSON input path argument.\n")
-        sys.stderr.write("Usage: python 05-A_wsap.py <path_to_json>\n")
+        sys.stderr.write("Usage: python 07-A_wsap.py <path_to_json>\n")
         sys.exit(1)
 
     input_path = sys.argv[1]
@@ -317,7 +317,7 @@ def main():
     try:
         log_dir = os.path.join(BASE_DIR, "logs", f"logs_{slug}")
         os.makedirs(log_dir, exist_ok=True)
-        json_log_path = os.path.join(log_dir, "05-A_output-wsap.json")
+        json_log_path = os.path.join(log_dir, "07-A_output-wsap.json")
 
         script_log_data = {}
         if os.path.exists(json_log_path) and os.path.getsize(json_log_path) > 0:
