@@ -6,6 +6,9 @@
 2. Mid-Fallback: Gemini 3.5 Flash-Lite & 3.1 Flash-Lite (Full Prompt, using google-genai SDK)
 3. Ultimate Fallback: Qwen 3.6 (Lite Index Prompt, Reasoning OFF).
    *Only triggers if Gemini fails VALIDATION, not if Gemini times out or 404s.*
+
+Enforces the Execution Gate: Processes eligible publishers with clean_title,
+updates reviews_<slug>.json, logs to 05-C_highlight.json, and updates ai_processing_logs.json.
 """
 
 import builtins
@@ -87,8 +90,20 @@ class PipelineTracker:
         print("=" * 125 + "\n")
 
 # ---------------------------------------------------------------------------
-# Core Helpers
+# Eligibility & Core Helpers
 # ---------------------------------------------------------------------------
+def is_publisher_eligible(pub):
+    review_url = pub.get("review_url", "PENDING")
+    download_status = pub.get("webpage_download", pub.get("webpage_extraction_successful", "PENDING"))
+    classified_by = pub.get("classified_by", "PENDING")
+    adjudication_status = pub.get("webpage_content_adjudication", "PENDING")
+
+    if download_status != "SUCCESS" or review_url in ["PENDING", "NA", ""]:
+        return False
+    if classified_by != "AI":
+        return True
+    return adjudication_status == "YES"
+
 def strip_reasoning_and_markdown(text: str) -> str:
     text = re.sub(r'<think>.*?</think>', '', text, flags=re.DOTALL)
     text = text.strip()
@@ -174,7 +189,7 @@ def process_and_validate_primary(clean_title, raw_response_text):
 
     for kw in valid_keywords:
         pattern = re.compile(re.escape(kw), re.IGNORECASE)
-        highlighted_title = pattern.sub(f"*{kw}*", highlighted_title, count=1)
+        highlighted_title = pattern.sub(lambda m: f"*{m.group(0)}*", highlighted_title, count=1)
 
     return highlighted_title
 
@@ -234,7 +249,7 @@ def process_and_validate_fallback(clean_title, raw_response_text, candidates_dic
     clean_title_clean = html.unescape(clean_title)
 
     pattern = re.compile(re.escape(chosen_phrase), re.IGNORECASE)
-    highlighted_title = pattern.sub(f"*{chosen_phrase}*", clean_title_clean, count=1)
+    highlighted_title = pattern.sub(lambda m: f"*{m.group(0)}*", clean_title_clean, count=1)
 
     return highlighted_title
 
@@ -277,7 +292,6 @@ def fetch_highlight_for_review(movie_name, clean_title, primary_prompt_template,
                        .replace("{candidates_json}", candidates_json))
 
     primary_model = "qwen/qwen3.8-27b"
-    # Using the live Gemini 3.x Flash-Lite strings from 05-B_clean.py.
     gemini_lite_models = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
     ultimate_fallback_model = "qwen/qwen3.6-27b"
     max_retries = 2
@@ -441,12 +455,25 @@ def process_movie_file(json_path, primary_prompt_template, fallback_prompt_templ
 
     movie_logs_dir = os.path.join(LOGS_DIR, f"logs_{movie_slug}")
     script_log_path = os.path.join(movie_logs_dir, "05-C_highlight.json")
+    ai_logs_path = os.path.join(movie_logs_dir, "ai_processing_logs.json")
     os.makedirs(movie_logs_dir, exist_ok=True)
+
+    # Load ai_processing_logs.json if present
+    ai_logs_data = {}
+    if os.path.exists(ai_logs_path) and os.path.getsize(ai_logs_path) > 0:
+        try:
+            with open(ai_logs_path, "r", encoding="utf-8") as af:
+                ai_logs_data = json.load(af)
+        except json.JSONDecodeError:
+            pass
 
     earlier_completed = 0
     earlier_pending = 0
 
     for pub in publishers:
+        if not is_publisher_eligible(pub):
+            continue
+
         clean_title = pub.get("clean_title", "PENDING")
         highlighted_title = pub.get("highlighted_title", "PENDING")
 
@@ -470,6 +497,9 @@ def process_movie_file(json_path, primary_prompt_template, fallback_prompt_templ
     }
 
     for index, pub in enumerate(publishers, start=1):
+        if not is_publisher_eligible(pub):
+            continue
+
         pub_id = pub.get("publisher_id", f"publisher_{index}")
         clean_title = pub.get("clean_title", "PENDING")
         existing_highlight = pub.get("highlighted_title", "PENDING")
@@ -486,11 +516,16 @@ def process_movie_file(json_path, primary_prompt_template, fallback_prompt_templ
 
         movie_log_entry["processed"] += 1
 
-        # Execute dual-model API request logic
-        highlighted_title, used_model = fetch_highlight_for_review(movie_name, clean_title, primary_prompt_template, fallback_prompt_template)
+        highlighted_title, used_model = fetch_highlight_for_review(
+            movie_name, clean_title, primary_prompt_template, fallback_prompt_template
+        )
+
+        if pub_id not in ai_logs_data or not isinstance(ai_logs_data[pub_id], dict):
+            ai_logs_data[pub_id] = {}
 
         if highlighted_title:
             pub["highlighted_title"] = highlighted_title
+            ai_logs_data[pub_id]["05-C_highlight"] = used_model
             print(f"      [SUCCESS with {used_model}] Saved highlighted_title: {highlighted_title}")
             tracker.add_success()
             movie_log_entry["success"] += 1
@@ -501,6 +536,7 @@ def process_movie_file(json_path, primary_prompt_template, fallback_prompt_templ
             }
         else:
             pub["highlighted_title"] = "FAILED"
+            ai_logs_data[pub_id]["05-C_highlight"] = "FAILED"
             print(f"      [FAILED] Field 'highlighted_title' marked as FAILED.")
             tracker.add_failure()
             movie_log_entry["failure"] += 1
@@ -514,6 +550,12 @@ def process_movie_file(json_path, primary_prompt_template, fallback_prompt_templ
                 json.dump(data, f, indent=4, ensure_ascii=False)
         except Exception as e:
             print(f"[ERROR] Could not save updated review file: {e}")
+
+        try:
+            with open(ai_logs_path, "w", encoding="utf-8") as af:
+                json.dump(ai_logs_data, af, indent=4, ensure_ascii=False)
+        except Exception as e:
+            print(f"[ERROR] Could not save ai_processing_logs.json: {e}")
 
         print("      [Pacing Buffer] Waiting 15 seconds to ensure 4 requests/min cadence...")
         time.sleep(15)
