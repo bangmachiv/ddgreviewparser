@@ -21,7 +21,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -30,7 +30,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -57,7 +57,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -75,7 +75,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -84,7 +84,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -111,7 +111,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.1-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -129,7 +129,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -147,7 +147,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -165,7 +165,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -174,7 +174,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -201,7 +201,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -219,7 +219,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -228,7 +228,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -237,7 +237,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -246,7 +246,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -255,7 +255,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -282,7 +282,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -291,7 +291,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -318,7 +318,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -336,7 +336,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -363,7 +363,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -372,7 +372,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "2026-12-27T18:48:47.652817+00:00",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "PENDING",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "PENDING",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
