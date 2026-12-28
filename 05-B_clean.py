@@ -1,14 +1,9 @@
 #!/usr/bin/env python3
 """
-04-A-3_highlight.py
-3-Tier Cascading Pipeline:
-1. Primary: Qwen 3.8 (Full Prompt, Reasoning ON)
-2. Mid-Fallback: Gemini 3.5 Flash-Lite & 3.1 Flash-Lite (Full Prompt, using google-genai SDK)
-3. Ultimate Fallback: Qwen 3.6 (Lite Index Prompt, Reasoning OFF). 
-   *Only triggers if Gemini fails VALIDATION, not if Gemini times out or 404s.*
+05-B_clean.py
+Uses Google's Gemini API to clean raw article titles.
 """
 
-import builtins
 import json
 import os
 import glob
@@ -16,43 +11,31 @@ import re
 import time
 import html
 from datetime import datetime
-from groq import Groq
 from google import genai
 from google.genai import errors
-from google.genai import types
 
 # ---------------------------------------------------------------------------
-# Global Print Override for Real-Time CI/CD Streaming
-# ---------------------------------------------------------------------------
-def print(*args, **kwargs):
-    kwargs['flush'] = True
-    builtins.print(*args, **kwargs)
-
-# ---------------------------------------------------------------------------
-# Path Configuration
+# Configuration & Absolute Pathing
 # ---------------------------------------------------------------------------
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-PROMPT_FILE = os.path.join(BASE_DIR, "prompts", "find_title_highlight.txt")
-FALLBACK_PROMPT_FILE = os.path.join(BASE_DIR, "prompts", "find_title_highlight_lite.txt")
+PROMPT_FILE = os.path.join(BASE_DIR, "prompts", "prompt_clean_titles.txt")
 REVIEWS_DIR = os.path.join(BASE_DIR, "data", "reviews")
 LOGS_DIR = os.path.join(BASE_DIR, "logs")
 
 # ---------------------------------------------------------------------------
-# API Setup
+# Gemini API Setup
 # ---------------------------------------------------------------------------
-GROQ_API_KEY = os.environ.get("GROQ_API_KEY")
-if not GROQ_API_KEY:
-    print("[ERROR] GROQ_API_KEY environment variable not found!")
+API_KEY = os.environ.get("GEMINI_API_KEY")
+if not API_KEY:
+    print("[ERROR] GEMINI_API_KEY environment variable not found!")
     exit(1)
 
-client = Groq(api_key=GROQ_API_KEY)
+client = genai.Client(api_key=API_KEY)
 
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
-gemini_client = None
-if not GEMINI_API_KEY:
-    print("[WARNING] GEMINI_API_KEY environment variable not found! Gemini fallbacks will fail.")
-else:
-    gemini_client = genai.Client(api_key=GEMINI_API_KEY)
+MODEL_CONFIG = [
+    {"name": "gemini-3.5-flash-lite", "priority": 1, "enabled": True},
+    {"name": "gemini-3.1-flash-lite", "priority": 2, "enabled": True}
+]
 
 # -----------------------------------------------------------------------------
 # 7-Column Pipeline Metric Tracker
@@ -87,159 +70,70 @@ class PipelineTracker:
         print("=" * 125 + "\n")
 
 # ---------------------------------------------------------------------------
-# Core Helpers
+# Validation Helpers
 # ---------------------------------------------------------------------------
-def strip_reasoning_and_markdown(text: str) -> str:
-    text = re.sub(r'<think>.*?</think>', '', text, flags=re.DOTALL)
-    text = text.strip()
-    if text.startswith("```json"):
-        text = text[7:]
-    elif text.startswith("```"):
-        text = text[3:]
-    if text.endswith("```"):
-        text = text[:-3]
-    return text.strip()
+def extract_words(text):
+    if not text:
+        return []
+    return re.findall(r'\w+', text.lower(), re.UNICODE)
+
+def validate_cleaned_title(cleaned_title, original_title):
+    if not cleaned_title or not cleaned_title.strip():
+        return False
+    clean_words = extract_words(cleaned_title)
+    if not clean_words:
+        return False
+    original_words_set = set(extract_words(original_title))
+    for word in clean_words:
+        if word not in original_words_set:
+            print(f"      [Validation Fail] Word '{word}' is not in the original title!")
+            return False
+    return True
 
 # ---------------------------------------------------------------------------
-# Primary Validation Logic (For 3.8 and Gemini string responses)
+# Core Gemini Cleaning Logic
 # ---------------------------------------------------------------------------
-def extract_keywords_from_payload(parsed_json):
-    if isinstance(parsed_json, list):
-        return parsed_json
-    if isinstance(parsed_json, dict):
-        for key in ["keywords", "highlights", "phrases", "result", "output", "words"]:
-            if key in parsed_json and isinstance(parsed_json[key], list):
-                return parsed_json[key]
-        for val in parsed_json.values():
-            if isinstance(val, list):
-                return val
+def clean_title_with_gemini(movie_name, raw_title, models_config, prompt_template):
+    active_models = sorted(
+        [m for m in models_config if m.get("enabled", True)],
+        key=lambda x: x.get("priority", 999)
+    )
+
+    prompt = prompt_template.format(movie_name=movie_name, raw_title=raw_title)
+
+    for model_info in active_models:
+        model_name = model_info["name"]
+        print(f"      [Attempting Model: {model_name}]")
+
+        try:
+            response = client.models.generate_content(
+                model=model_name,
+                contents=prompt
+            )
+
+            if response and response.text:
+                cleaned = response.text.strip()
+                if (cleaned.startswith('"') and cleaned.endswith('"')) or (cleaned.startswith("'") and cleaned.endswith("'")):
+                    cleaned = cleaned[1:-1].strip()
+
+                if validate_cleaned_title(cleaned, raw_title):
+                    print(f"      [Success with {model_name}]")
+                    return cleaned
+                else:
+                    print(f"      [Output Rejected] Output failed strict word containment check.")
+
+        except errors.APIError as e:
+            print(f"      [API Error on {model_name}]: {e}")
+        except Exception as e:
+            print(f"      [Unexpected Error on {model_name}]: {e}")
+
+        print("      [Waiting 5 seconds before model fallback attempt...]")
+        time.sleep(5)
+
     return None
 
-def process_and_validate_primary(clean_title, raw_response_text):
-    print(f"      [DEBUG RAW TEXT FROM MODEL]: {repr(raw_response_text)}")
-
-    if not raw_response_text or not raw_response_text.strip():
-        print("      [FAIL] Model returned empty response.")
-        return None
-
-    try:
-        raw_json = strip_reasoning_and_markdown(raw_response_text)
-        parsed = json.loads(raw_json)
-        keywords = extract_keywords_from_payload(parsed)
-    except Exception as e:
-        print(f"      [FAIL] Failed to parse JSON: {e}")
-        return None
-
-    if keywords is None or not isinstance(keywords, list):
-        print(f"      [FAIL] Could not extract a list from response: {parsed}")
-        return None
-
-    if len(keywords) == 0:
-        print("      [FAIL] Model returned empty array []. No highlight.")
-        return None
-
-    if len(keywords) > 3:
-        print(f"      [FAIL] Model returned too many keywords ({len(keywords)}). Max is 3.")
-        return None
-
-    clean_title_clean = html.unescape(clean_title)
-    clean_title_lower = clean_title_clean.lower()
-    
-    valid_keywords = []
-    cumulative_word_count = 0
-
-    for kw in keywords:
-        kw_str = str(kw).strip()
-        if not kw_str:
-            continue
-
-        if kw_str.lower() not in clean_title_lower:
-            print(f"      [FAIL] Phrase '{kw_str}' is NOT found in original title.")
-            return None
-
-        word_count = len(kw_str.split())
-        cumulative_word_count += word_count
-        valid_keywords.append(kw_str)
-
-    if not valid_keywords:
-        print("      [FAIL] No valid keywords passed containment check.")
-        return None
-
-    if cumulative_word_count > 3:
-        print(f"      [FAIL] Cumulative word count ({cumulative_word_count}) > 3.")
-        return None
-
-    valid_keywords.sort(key=len, reverse=True)
-    highlighted_title = clean_title_clean
-
-    for kw in valid_keywords:
-        pattern = re.compile(re.escape(kw), re.IGNORECASE)
-        highlighted_title = pattern.sub(f"*{kw}*", highlighted_title, count=1)
-
-    return highlighted_title
-
-
 # ---------------------------------------------------------------------------
-# Fallback Validation Logic (For 3.6 multiple-choice responses)
-# ---------------------------------------------------------------------------
-def generate_fallback_candidates(clean_title):
-    words_raw = clean_title.split()
-    candidates = {}
-    idx = 1
-    
-    for w in words_raw:
-        clean_word = w.strip(".,!?:;'\"()[]{}")
-        if clean_word:
-            if clean_word not in candidates.values():
-                candidates[str(idx)] = clean_word
-                idx += 1
-                
-    return candidates
-
-def process_and_validate_fallback(clean_title, raw_response_text, candidates_dict):
-    print(f"      [DEBUG RAW TEXT FROM FALLBACK]: {repr(raw_response_text)}")
-
-    if not raw_response_text or not raw_response_text.strip():
-        print("      [FAIL] Fallback model returned empty response.")
-        return None
-
-    try:
-        raw_json = strip_reasoning_and_markdown(raw_response_text)
-        parsed = json.loads(raw_json)
-        
-        if isinstance(parsed, list):
-            if len(parsed) == 0:
-                print("      [INFO] Fallback explicitly returned []. No highlight selected.")
-                return None
-            selected_index_str = str(parsed[0]).strip()
-        elif isinstance(parsed, (int, str)):
-            selected_index_str = str(parsed).strip()
-        else:
-            print(f"      [FAIL] Unexpected JSON structure: {parsed}")
-            return None
-            
-    except Exception as e:
-        print(f"      [FAIL] Failed to parse JSON response: {e}")
-        return None
-
-    if not selected_index_str.isdigit():
-        print(f"      [FAIL] Response '{selected_index_str}' is not a valid integer index.")
-        return None
-
-    if selected_index_str not in candidates_dict:
-        print(f"      [FAIL] Index '{selected_index_str}' is out of range.")
-        return None
-
-    chosen_phrase = candidates_dict[selected_index_str]
-    clean_title_clean = html.unescape(clean_title)
-    
-    pattern = re.compile(re.escape(chosen_phrase), re.IGNORECASE)
-    highlighted_title = pattern.sub(f"*{chosen_phrase}*", clean_title_clean, count=1)
-
-    return highlighted_title
-
-# ---------------------------------------------------------------------------
-# Pipeline Execution
+# File Processing & Pipeline Integration
 # ---------------------------------------------------------------------------
 def get_live_movie_slugs():
     slugs = []
@@ -265,198 +159,40 @@ def get_live_movie_slugs():
                     pass
     return list(set(slugs))
 
-def fetch_highlight_for_review(movie_name, clean_title, primary_prompt_template, fallback_prompt_template):
-    # Prepare Prompts
-    primary_prompt = primary_prompt_template.replace("{movie_name}", movie_name).replace("{clean_title}", clean_title)
-    
-    candidates = generate_fallback_candidates(clean_title)
-    candidates_json = json.dumps(candidates, ensure_ascii=False)
-    fallback_prompt = (fallback_prompt_template
-                       .replace("{movie_name}", movie_name)
-                       .replace("{clean_title}", clean_title)
-                       .replace("{candidates_json}", candidates_json))
-
-    primary_model = "qwen/qwen3.8-27b"
-    # CORRECTED: Using the live Gemini 3.x Flash-Lite strings from your 04-A-2 script.
-    gemini_lite_models = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
-    ultimate_fallback_model = "qwen/qwen3.6-27b"
-    max_retries = 2
-    
-    proceed_to_gemini = False
-
-    # --- STEP 1: Exhaust the Primary Model (3.8) ---
-    print(f"      [Attempting Primary Model: {primary_model}]")
-    for attempt in range(max_retries + 1):
-        try:
-            chat_completion = client.chat.completions.create(
-                messages=[{"role": "user", "content": primary_prompt}],
-                model=primary_model,
-                temperature=0.0,
-                max_tokens=250 
-            )
-
-            raw_text = chat_completion.choices[0].message.content
-            if raw_text:
-                raw_text = raw_text.strip()
-                highlighted = process_and_validate_primary(clean_title, raw_text)
-                
-                if highlighted:
-                    return highlighted, primary_model
-                else:
-                    print("      [Validation Failed for Primary output. Routing to Mid-Tier Gemini.]")
-                    proceed_to_gemini = True
-                    break 
-        except Exception as e:
-            error_msg = str(e)
-            print(f"      [API Error on {primary_model}] (Attempt {attempt+1}/{max_retries+1}): {error_msg}")
-
-            if "429" in error_msg or "rate_limit" in error_msg.lower() or "timeout" in error_msg.lower():
-                if attempt < max_retries:
-                    wait_time = (attempt + 1) * 10
-                    print(f"      [Rate Limit Hit] Buffering and waiting {wait_time}s before retry...")
-                    time.sleep(wait_time)
-            else:
-                break 
-
-    # --- STEP 2: Mid-Tier Gemini Fallback ---
-    proceed_to_ultimate_fallback = False
-
-    if proceed_to_gemini:
-        for gemini_model in gemini_lite_models:
-            print(f"      [Mid-Tier Active] Attempting Gemini Model: {gemini_model}...")
-            validation_failed = False
-            api_failed = False
-            
-            for attempt in range(max_retries + 1):
-                try:
-                    if not gemini_client:
-                        raise ValueError("GEMINI_API_KEY missing, client not initialized.")
-
-                    response = gemini_client.models.generate_content(
-                        model=gemini_model,
-                        contents=primary_prompt,
-                        config=types.GenerateContentConfig(
-                            temperature=0.0,
-                            max_output_tokens=250,
-                        )
-                    )
-                    
-                    try:
-                        raw_text = response.text
-                    except ValueError:
-                        raw_text = "" 
-                        
-                    if raw_text:
-                        raw_text = raw_text.strip()
-                        highlighted = process_and_validate_primary(clean_title, raw_text)
-                        
-                        if highlighted:
-                            return highlighted, gemini_model
-                        else:
-                            print(f"      [Validation Failed for {gemini_model}.]")
-                            validation_failed = True
-                            break 
-                    else:
-                        print(f"      [Validation Failed for {gemini_model}] (Empty/Blocked response).")
-                        validation_failed = True
-                        break
-
-                except errors.APIError as e:
-                    error_msg = str(e)
-                    print(f"      [API Error on {gemini_model}] (Attempt {attempt+1}/{max_retries+1}): {error_msg}")
-                    
-                    if "429" in error_msg or "quota" in error_msg.lower() or "timeout" in error_msg.lower() or "503" in error_msg:
-                        if attempt < max_retries:
-                            wait_time = (attempt + 1) * 10
-                            print(f"      [Rate Limit Hit] Buffering and waiting {wait_time}s before retry...")
-                            time.sleep(wait_time)
-                        else:
-                            api_failed = True
-                    else:
-                        api_failed = True
-                        break
-                except Exception as e:
-                    error_msg = str(e)
-                    print(f"      [Unexpected Error on {gemini_model}]: {error_msg}")
-                    api_failed = True
-                    break
-            
-            if validation_failed:
-                proceed_to_ultimate_fallback = True
-                continue 
-            
-            if api_failed:
-                print(f"      [API Error Exhausted on {gemini_model}]. Aborting sequence without routing to Ultimate Fallback.")
-                proceed_to_ultimate_fallback = False
-                break 
-
-    # --- STEP 3: Ultimate Fallback (3.6) with 1-Word Index Selection ---
-    if proceed_to_ultimate_fallback:
-        print(f"      [All Validations Failed] Switching to Ultimate Backup Model: {ultimate_fallback_model} (Thinking=None, Index Selection)...")
-        for attempt in range(max_retries + 1):
-            try:
-                chat_completion = client.chat.completions.create(
-                    messages=[{"role": "user", "content": fallback_prompt}],
-                    model=ultimate_fallback_model,
-                    temperature=0.0,
-                    max_tokens=250,
-                    reasoning_effort="none"  # <-- THINKING OFF FOR 3.6
-                )
-
-                raw_text = chat_completion.choices[0].message.content
-                if raw_text:
-                    raw_text = raw_text.strip()
-                    highlighted = process_and_validate_fallback(clean_title, raw_text, candidates)
-                    
-                    if highlighted:
-                        return highlighted, ultimate_fallback_model
-                    else:
-                        print("      [Validation Failed for Ultimate Backup output.]")
-                        break
-            except Exception as e:
-                error_msg = str(e)
-                print(f"      [API Error on {ultimate_fallback_model}] (Attempt {attempt+1}/{max_retries+1}): {error_msg}")
-
-                if "429" in error_msg or "rate_limit" in error_msg.lower() or "timeout" in error_msg.lower():
-                    if attempt < max_retries:
-                        wait_time = (attempt + 1) * 10
-                        print(f"      [Rate Limit Hit] Buffering and waiting {wait_time}s before retry...")
-                        time.sleep(wait_time)
-                else:
-                    break
-
-    return None, None
-
-def process_movie_file(json_path, primary_prompt_template, fallback_prompt_template):
-    print("\n" + "="*80)
-    print(f" HIGHLIGHTING TITLES FOR: {os.path.basename(json_path)}")
-    print("="*80)
+def process_cleaning_for_movie(json_path, prompt_template):
+    print("\n" + "=" * 80)
+    print(f" CLEANING TITLES FOR LIVE MOVIE FILE: {os.path.basename(json_path)}")
+    print("=" * 80)
 
     with open(json_path, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    movie_name = data.get("movie", {}).get("name", "Unknown Movie")
-    movie_slug = data.get("movie", {}).get("slug", "unknown-slug")
+    movie_name = data.get("movie", {}).get("name")
+    movie_slug = data.get("movie", {}).get("slug")
     publishers = data.get("publishers", [])
 
     movie_logs_dir = os.path.join(LOGS_DIR, f"logs_{movie_slug}")
-    script_log_path = os.path.join(movie_logs_dir, "04-A-3_highlight.json")
+    script_log_path = os.path.join(movie_logs_dir, "05-B_clean.json")
     os.makedirs(movie_logs_dir, exist_ok=True)
 
+    # -------------------------------------------------------------------------
+    # Pre-Scan Metrics Calculation
+    # -------------------------------------------------------------------------
     earlier_completed = 0
     earlier_pending = 0
 
     for pub in publishers:
+        article_title = pub.get("article_title", "PENDING")
         clean_title = pub.get("clean_title", "PENDING")
-        highlighted_title = pub.get("highlighted_title", "PENDING")
 
-        if clean_title not in ["PENDING", "FAILED", None, ""]:
-            if highlighted_title not in ["PENDING", "FAILED", None, ""]:
+        # Candidates are publishers that have a raw article title successfully extracted
+        if article_title not in ["PENDING", "FAILED", None, ""]:
+            if clean_title not in ["PENDING", "FAILED", None, ""]:
                 earlier_completed += 1
             else:
                 earlier_pending += 1
 
-    tracker = PipelineTracker("Titles Highlighted (Hybrid Routing)", earlier_completed, earlier_pending)
+    tracker = PipelineTracker("Titles Cleaned (Gemini)", earlier_completed, earlier_pending)
 
     movie_log_entry = {
         "earlier_completed": earlier_completed,
@@ -469,39 +205,44 @@ def process_movie_file(json_path, primary_prompt_template, fallback_prompt_templ
         "publisher_details": {}
     }
 
+    # -------------------------------------------------------------------------
+    # Execution Loop
+    # -------------------------------------------------------------------------
     for index, pub in enumerate(publishers, start=1):
         pub_id = pub.get("publisher_id", f"publisher_{index}")
-        clean_title = pub.get("clean_title", "PENDING")
-        existing_highlight = pub.get("highlighted_title", "PENDING")
+        raw_title = pub.get("article_title", "PENDING")
+        existing_clean_title = pub.get("clean_title", "PENDING")
 
-        if clean_title in ["PENDING", "FAILED", None, ""]:
+        # 1. Skip if no raw title is available for cleaning
+        if raw_title in ["PENDING", "FAILED", None, ""]:
             continue
 
-        if existing_highlight not in ["PENDING", "FAILED", None, ""]:
-            print(f"  [{index}/{len(publishers)}] [SKIP] {pub_id} already highlighted.")
+        # 2. Skip if already successfully cleaned
+        if existing_clean_title not in ["PENDING", "FAILED", None, ""]:
+            print(f"  [{index}/{len(publishers)}] [SKIP] {pub_id} title already cleaned.")
             continue
 
         print(f"\n  [*] Processing [{pub_id}]...")
-        print(f"      Clean Title: {clean_title}")
+        print(f"      Raw Title: {raw_title}")
 
         movie_log_entry["processed"] += 1
+        cleaned = clean_title_with_gemini(movie_name, raw_title, MODEL_CONFIG, prompt_template)
 
-        # Execute dual-model API request logic
-        highlighted_title, used_model = fetch_highlight_for_review(movie_name, clean_title, primary_prompt_template, fallback_prompt_template)
+        if cleaned:
+            # Decode HTML entities right before assigning to the pub dictionary
+            cleaned = html.unescape(cleaned)
 
-        if highlighted_title:
-            pub["highlighted_title"] = highlighted_title
-            print(f"      [SUCCESS with {used_model}] Saved highlighted_title: {highlighted_title}")
+            pub["clean_title"] = cleaned
+            print(f"      [SUCCESS] Saved clean_title: {cleaned}")
             tracker.add_success()
             movie_log_entry["success"] += 1
             movie_log_entry["publisher_details"][pub_id] = {
                 "status": "SUCCESS",
-                "model": used_model,
-                "highlighted_title": highlighted_title
+                "clean_title": cleaned
             }
         else:
-            pub["highlighted_title"] = "FAILED"
-            print(f"      [FAILED] Field 'highlighted_title' marked as FAILED.")
+            pub["clean_title"] = "FAILED"
+            print(f"      [FAILED] Output invalid or null across all models.")
             tracker.add_failure()
             movie_log_entry["failure"] += 1
             movie_log_entry["publisher_details"][pub_id] = {
@@ -509,18 +250,22 @@ def process_movie_file(json_path, primary_prompt_template, fallback_prompt_templ
                 "reason": "Validation failed or API error"
             }
 
+        # Be nice to the API limits
+        print("      [Waiting 10 seconds before next API call...]")
+        time.sleep(10)
+
+        # Save reviews JSON incrementally
         try:
             with open(json_path, "w", encoding="utf-8") as f:
                 json.dump(data, f, indent=4, ensure_ascii=False)
         except Exception as e:
             print(f"[ERROR] Could not save updated review file: {e}")
 
-        print("      [Pacing Buffer] Waiting 15 seconds to ensure 4 requests/min cadence...")
-        time.sleep(15)
-
+    # Finalize log summary
     movie_log_entry["new_completed"] = earlier_completed + movie_log_entry["success"]
     movie_log_entry["new_pending"] = earlier_pending - movie_log_entry["success"]
 
+    # Safely write to 05-B_clean.json
     script_log_data = {}
     if os.path.exists(script_log_path) and os.path.getsize(script_log_path) > 0:
         try:
@@ -540,45 +285,56 @@ def process_movie_file(json_path, primary_prompt_template, fallback_prompt_templ
 
     tracker.print_summary()
 
+
 def main():
     print("================================================================")
     print(" FORENSIC DEBUGGING LOG: PATHS & FILESYSTEM")
     print("================================================================")
     print(f"[*] Raw __file__ path : {__file__}")
     print(f"[*] Base Directory    : {BASE_DIR}")
-    print(f"[*] Expected Prompts  : {PROMPT_FILE} & {FALLBACK_PROMPT_FILE}")
-    
-    print("\n[STEP 1] Validating Environment...")
+    print(f"[*] Expected Prompt   : {PROMPT_FILE}")
+    print("\n[*] Python's view of files in Prompts Directory:")
+
+    try:
+        prompt_dir = os.path.join(BASE_DIR, "prompts")
+        if not os.path.exists(prompt_dir):
+            print(f"    [ERROR] Prompts directory not found at {prompt_dir}")
+        else:
+            files = os.listdir(prompt_dir)
+            for f in files:
+                # Highlight anything that has 'prompt' in the name to catch typos
+                if "prompt" in f.lower():
+                    print(f"    ---> SUSPECT FOUND: '{f}'")
+                else:
+                    print(f"    - {f}")
+    except Exception as e:
+        print(f"    [ERROR] Could not read directory: {e}")
+    print("================================================================\n")
+
+    print("[STEP 1] Loading prompt template...")
     if not os.path.exists(PROMPT_FILE):
-        print(f"[FATAL] Primary prompt file missing: {PROMPT_FILE}")
+        print(f"[FATAL ERROR] The exact file '{PROMPT_FILE}' does not exist according to Python.")
         return
-    with open(PROMPT_FILE, "r", encoding="utf-8") as f:
-        primary_prompt_template = f.read()
 
-    if not os.path.exists(FALLBACK_PROMPT_FILE):
-        print(f"[FATAL] Fallback prompt file missing: {FALLBACK_PROMPT_FILE}")
-        return
-    with open(FALLBACK_PROMPT_FILE, "r", encoding="utf-8") as f:
-        fallback_prompt_template = f.read()
+    with open(PROMPT_FILE, "r", encoding="utf-8") as pf:
+        prompt_template = pf.read()
 
-    print("[STEP 2] Loading live movies...")
-    slugs = get_live_movie_slugs()
-    if not slugs:
-        print("[ERROR] No live movies found.")
+    print("[STEP 2] Fetching live movies for title cleaning...")
+    live_slugs = get_live_movie_slugs()
+
+    if not live_slugs:
+        print("[ERROR] No live movies found. Exiting.")
         return
 
     target_files = []
-    for slug in slugs:
-        filepath = os.path.join(REVIEWS_DIR, f"reviews_{slug}.json")
-        if os.path.exists(filepath):
-            target_files.append(filepath)
+    for slug in live_slugs:
+        review_file = os.path.join(BASE_DIR, "data", "reviews", f"reviews_{slug}.json")
+        if os.path.exists(review_file):
+            target_files.append(review_file)
 
-    print(f"[STEP 3] Found {len(target_files)} review files. Starting loop...")
-    for file_path in target_files:
-        process_movie_file(file_path, primary_prompt_template, fallback_prompt_template)
-
-    print("\n✅ All highlighting completed successfully.")
-
+    print("\n[STEP 3] Running Gemini cleaning pipeline...")
+    for json_path in target_files:
+        process_cleaning_for_movie(json_path, prompt_template)
 
 if __name__ == "__main__":
     main()
