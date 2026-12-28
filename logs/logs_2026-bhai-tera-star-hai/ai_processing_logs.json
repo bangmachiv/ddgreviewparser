@@ -78,7 +78,7 @@
         "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "qwen/qwen3.8-27b",
         "06-B_metadata-ai": "FAILED",
-        "06-C_label": "PENDING"
+        "06-C_label": "openai/gpt-oss-120b"
     },
     "dainik-jagran": {
         "02-B_identify-ai": "PENDING",
@@ -294,7 +294,7 @@
         "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "qwen/qwen3.8-27b",
         "06-B_metadata-ai": "FAILED",
-        "06-C_label": "PENDING"
+        "06-C_label": "openai/gpt-oss-120b"
     },
     "south-asian-herald": {
         "02-B_identify-ai": "PENDING",
@@ -321,7 +321,7 @@
         "05-B_clean": "gemini-3.1-flash-lite",
         "05-C_highlight": "qwen/qwen3.8-27b",
         "06-B_metadata-ai": "FAILED",
-        "06-C_label": "PENDING"
+        "06-C_label": "openai/gpt-oss-120b"
     },
     "the-hindu": {
         "02-B_identify-ai": "PENDING",

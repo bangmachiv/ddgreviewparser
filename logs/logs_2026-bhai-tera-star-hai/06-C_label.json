@@ -1,1 +1,31 @@
-{}
+{
+    "2026-12-28T13:07:00.832178+00:00": {
+        "earlier_completed": 0,
+        "earlier_pending": 3,
+        "processed": 3,
+        "success": 3,
+        "failure": 0,
+        "new_completed": 3,
+        "new_pending": 0,
+        "publisher_details": {
+            "dainik-bhaskar": {
+                "status": "Processed",
+                "result": "full success",
+                "model": "openai/gpt-oss-120b",
+                "ai_sentiment_category": "BAD"
+            },
+            "scroll-in": {
+                "status": "Processed",
+                "result": "full success",
+                "model": "openai/gpt-oss-120b",
+                "ai_sentiment_category": "BAD"
+            },
+            "the-federal": {
+                "status": "Processed",
+                "result": "full success",
+                "model": "openai/gpt-oss-120b",
+                "ai_sentiment_category": "BAD"
+            }
+        }
+    }
+}
