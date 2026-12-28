@@ -301,5 +301,15 @@
                 "bytes": 174223
             }
         }
+    },
+    "2026-12-28T17:34:47.752151+00:00": {
+        "earlier_completed": 22,
+        "earlier_pending": 0,
+        "processed": 0,
+        "success": 0,
+        "failure": 0,
+        "new_completed": 22,
+        "new_pending": 0,
+        "publisher_details": {}
     }
 }

@@ -2168,5 +2168,637 @@
                 "total_results": 8
             }
         }
+    },
+    "2026-12-28T17:32:08.681397+00:00": {
+        "publishers_attempted": 20,
+        "publishers_succeeded": 20,
+        "publishers_failed": 0,
+        "chunks_executed": 3,
+        "raw_results_count": 60,
+        "chunk_errors": [],
+        "raw_results": [
+            {
+                "chunk": 1,
+                "rank": 1,
+                "title": "Bhai Tera Star Hai Trailer: 'लूजर' एक्टर की कहानी में हीरो बने राघव जुयाल, मजेदार है कॉमेडी - bhai tera star hai trailer raghav juyal loser actor solid comedy release date tmovk - AajTak",
+                "url": "https://www.aajtak.in/entertainment/bollywood-news/story/bhai-tera-star-hai-trailer-raghav-juyal-loser-actor-solid-comedy-release-date-tmovk-dskc-2597510-2026-07-09",
+                "matched_publisher": "aaj-tak",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 2,
+                "title": "Box Office: 'स्पाइडर मैन' के आगे पहले ही दिन पिटी 'भाई तेरा स्टार है', लाखों कमाने भी हुए मुश्किल | Bhai Tera Star Hai Box Office Collection Opening Day 1 Raghav Juyal film first day collection Net in India",
+                "url": "https://www.abplive.com/entertainment/bollywood/bhai-tera-star-hai-box-office-collection-opening-day-1-raghav-juyal-film-first-day-collection-net-in-india-3168416",
+                "matched_publisher": "abp",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 3,
+                "title": "राघव जुयाल की फिल्म 'भाई तेरा स्टार है' से इंप्रेस हुए सलमान खान, दो बार किया कॉल, जमकर की तारीफ | Salman Khan impress by Raghav Juyal film Bhai Tera Star Hai call him twice and praise",
+                "url": "https://www.abplive.com/entertainment/bollywood/salman-khan-impress-by-raghav-juyal-film-bhai-tera-star-hai-call-him-twice-and-praise-3164071",
+                "matched_publisher": "abp",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 4,
+                "title": "Kill Movie Latest News, Updates in Hindi | किल | मूवी के समाचार और अपडेट - AajTak",
+                "url": "https://www.aajtak.in/topic/kill-movie",
+                "matched_publisher": "aaj-tak",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 5,
+                "title": "कौन हैं पार्वती ओमनाकुट्टन? फिल्म 'भाई तेरा स्टार है' में बनीं राघव जुयाल की बहन | Who Is Parvathy Omanakuttan Meet Raghav Juyal Sister in Bhai Tera Star Hai",
+                "url": "https://www.abplive.com/entertainment/bollywood/who-is-parvathy-omanakuttan-meet-raghav-juyal-sister-in-bhai-tera-star-hai-3169300",
+                "matched_publisher": "abp",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 6,
+                "title": "Shehnaaz Gill Breaks Silence On Raghav Juyal Dating Rumours, Calls Him 'A Very Good Friend'",
+                "url": "https://news.abplive.com/entertainment/celebrities/shehnaaz-gill-breaks-silence-on-raghav-juyal-dating-rumours-calls-him-a-very-good-friend-1856644",
+                "matched_publisher": "abp",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 7,
+                "title": "The comeback of remakes: Why Bollywood is revisiting songs that once defined an era | BollySpice.com – The latest movies, interviews in Bollywood",
+                "url": "https://bollyspice.com/the-comeback-of-remakes-why-bollywood-is-revisiting-songs-that-once-defined-an-era",
+                "matched_publisher": "bollyspice",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 8,
+                "title": "Raghav Juyal का नया अंदाज, Bhai Tera Star Hai का ट्रेलर रिलीज़ | Raghav Juyal Shines In The Bhai Tera Star Hai Trailer",
+                "url": "https://www.abplive.com/short-videos/entertainment/raghav-juyal-shines-in-the-bhai-tera-star-hai-trailer-3157484",
+                "matched_publisher": "abp",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 9,
+                "title": "'मिस इंडिया वर्ल्ड' बनकर ब्यूटी पेजेंट्स में छाई, पर फिल्मों में रही फ्लॉप, कौन है ये हसीना? - meet miss india world parvathy omanakuttan bhai tera star hai film tmovf - AajTak",
+                "url": "https://www.aajtak.in/entertainment/bollywood-news/story/meet-miss-india-world-parvathy-omanakuttan-bhai-tera-star-hai-film-tmovf-dskc-2614621-2026-08-04",
+                "matched_publisher": "aaj-tak",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 10,
+                "title": "Lalit Pandit On His Mixed Feelings On The Remix Of His Song In Bhai Tera Star Hai - BollySpice.com",
+                "url": "https://bollyspice.com/lalit-pandit-on-his-mixed-feelings-on-the-remix-of-his-song-in-bhai-tera-star-hai",
+                "matched_publisher": "bollyspice",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 11,
+                "title": "हीरो के कहने पर फिल्म से निकाले गए थे राघव जुयाल, बोले- 'फोन आने बंद हो गए थे' | bhai tera star hai actor raghav juyal reveal removed from film on hero demand",
+                "url": "https://www.abplive.com/photo-gallery/entertainment/bollywood-bhai-tera-star-hai-actor-raghav-juyal-reveal-removed-from-film-on-hero-demand-3166835",
+                "matched_publisher": "abp",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 12,
+                "title": "Niharika NM: कौन हैं निहारिका एनएम? राघव जुयाल की फिल्म 'भाई तेरा स्टार है' में आएंगी नजर | Who Is Niharika NM Everything to Know About Actress Starring in Raghav Juyal Bhai Tera Star Hai",
+                "url": "https://www.abplive.com/entertainment/bollywood/who-is-niharika-nm-everything-to-know-about-actress-starring-in-raghav-juyal-bhai-tera-star-hai-3157781",
+                "matched_publisher": "abp",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 13,
+                "title": "India’s Got Latent 2 Episode 4 Leaked Online; Raghav Juyal Roasts Munawar Faruqui, Samay Raina Quips About Alia Bhatt",
+                "url": "https://news.abplive.com/entertainment/celebrities/india-s-got-latent-2-episode-4-leaked-online-raghav-juyal-roasts-munawar-faruqui-samay-raina-quips-about-alia-bhatt-1858944",
+                "matched_publisher": "abp",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 14,
+                "title": "Music | BollySpice.com – The latest movies, interviews in Bollywood",
+                "url": "https://bollyspice.com/category/music",
+                "matched_publisher": "bollyspice",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 15,
+                "title": "“Sorry Bhai! is a very sweet film, but its characters are spunky”-Shabana Azmi | BollySpice.com – The latest movies, interviews in Bollywood",
+                "url": "https://bollyspice.com/sorry-bhai-is-a-very-sweet-film-but-its-characters-are-spunky-shabana-azmi",
+                "matched_publisher": "bollyspice",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 16,
+                "title": "“Sorry Bhai is a clean, fun and romantic film with an interesting twist.” -Sanjay Suri | BollySpice.com – The latest movies, interviews in Bollywood",
+                "url": "https://bollyspice.com/sorry-bhai-is-a-clean-fun-and-romantic-film-with-an-interesting-twist-sanjay-suri",
+                "matched_publisher": "bollyspice",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 17,
+                "title": "Maatrubhumi movie review: Apoorva Lakhia film trades war for Salman Khan aura",
+                "url": "https://www.deccanherald.com/entertainment/maatrubhumi-may-war-rest-in-peace-movie-review-may-the-screenplay-rest-in-peace-4242418",
+                "matched_publisher": "deccan-herald",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 18,
+                "title": "Main Tera Hero Movie Review | BollySpice.com – The latest movies, interviews in Bollywood",
+                "url": "https://bollyspice.com/main-tera-hero-movie-review",
+                "matched_publisher": "bollyspice",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 19,
+                "title": "A new melodious song ‘Tera Mera Saath’ from Do Deewane Seher Mein out now! | BollySpice.com – The latest movies, interviews in Bollywood",
+                "url": "https://bollyspice.com/a-new-melodious-song-tera-mera-saath-from-do-deewane-seher-mein-out-now",
+                "matched_publisher": "bollyspice",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 20,
+                "title": "Tera Intezaar movie review: Even Leone can't salvage it! | Tera Intezaar movie review: Even Leone can't salvage it!",
+                "url": "https://www.deccanchronicle.com/entertainment/movie-reviews/021217/tera-intezaar-movie-review-even-leone-cant-salvage-it.html",
+                "matched_publisher": "deccan-chronicle",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 1,
+                "title": "Bhai Tera Star Hai Twitter review: Raghav Juyal delivers sincere performance; but the movie… | Mint",
+                "url": "https://www.livemint.com/entertainment/bhai-tera-star-hai-twitter-review-raghav-juyal-delivers-sincere-performance-but-the-movie-11785420710380.html",
+                "matched_publisher": "mint",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 2,
+                "title": "Bhai Tera Star Hai Twitter review: Raghav Juyal delivers sincere performance; but the movie… | Mint",
+                "url": "https://www.livemint.com/entertainment/bhai-tera-star-hai-twitter-review-raghav-juyal-delivers-sincere-performance-but-the-movie/amp-11785420710380.html",
+                "matched_publisher": "mint",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 3,
+                "title": "Niharika NM shares why ‘Bhai Tera Star Hai’ stood out for her amid today’s comedies",
+                "url": "https://ianslive.in/niharika-nm-shares-why-bhai-tera-star-hai-stood-out-for-her-amid-todays-comedies--20260721154203",
+                "matched_publisher": "ians-live",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 4,
+                "title": "'Bhai Tera Star Hai' actress Niharika NM reveals why Sai Pallavi inspires her",
+                "url": "https://ianslive.in/bhai-tera-star-hai-actress-niharika-nm-reveals-why-sai-pallavi-inspires-her--20260731155403",
+                "matched_publisher": "ians-live",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 5,
+                "title": "Bhai Tera Star Hai Trailer: Raghav Juyal Stars in New Comedy | Outlook India",
+                "url": "https://www.outlookindia.com/art-entertainment/bhai-tera-star-hai-trailer-raghav-juyal-stars-in-new-comedy",
+                "matched_publisher": "outlook",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 6,
+                "title": "Raghav Juyal, Sanjay Kapoor, Chandan Roy Sanyal to star in comic entertainer ‘Bhai Tera Star Hai’",
+                "url": "https://ianslive.in/raghav-juyal-sanjay-kapoor-chandan-roy-sanyal-to-star-in-comic-entertainer-bhai-tera-star-hai--20260707152045",
+                "matched_publisher": "ians-live",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 7,
+                "title": "Bhai Tera Star Hai First Look: Raghav Juyal's New Film Revealed | Outlook India",
+                "url": "https://www.outlookindia.com/art-entertainment/bhai-tera-star-hai-first-look-raghav-juyals-bollywood-dreamer-ajay-singh-shines-in-london-set-entertainer",
+                "matched_publisher": "outlook",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 8,
+                "title": "Welcome To The Jungle Review | Akshay Kumar-Led Loudest Comedy Is Equal Parts Funny and Frustrating | Outlook India",
+                "url": "https://www.outlookindia.com/art-entertainment/movie-review/welcome-to-the-jungle-movie-review",
+                "matched_publisher": "outlook",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 9,
+                "title": "Sanjay Kapoor | Latest News, Updates & Articles on Sanjay Kapoor - Outlook India",
+                "url": "https://www.outlookindia.com/topic/sanjay-kapoor",
+                "matched_publisher": "outlook",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 10,
+                "title": "Raghav Juyal | Latest News, Updates & Articles on Raghav Juyal - Outlook India",
+                "url": "https://www.outlookindia.com/topic/raghav-juyal",
+                "matched_publisher": "outlook",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 11,
+                "title": "The Beginnings Of Dev Anand: Experimental, Debonair With A Streak Of Protest | Outlook India",
+                "url": "https://www.outlookindia.com/art-entertainment/the-beginnings-of-dev-anand-experimental-debonair-with-a-streak-of-protest",
+                "matched_publisher": "outlook",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 12,
+                "title": "From Housewives to Heroes: Celebrating Women's Day 2024 in Bollywood Movies | Outlook India",
+                "url": "https://www.outlookindia.com/brand-studio/womens-day-2024-celebrating-the-change-from-housewives-to-heroes-in-bollywood-movies",
+                "matched_publisher": "outlook",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 13,
+                "title": "PoK: JAAC says voluntary strike continues, urges people to join protest on July 23",
+                "url": "https://ianslive.in/pok-jaac-says-voluntary-strike-continues-urges-people-to-join-protest-on-july-23--20260721134310",
+                "matched_publisher": "ians-live",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 14,
+                "title": "Obsession Star Michael Johnston Circling The Mummy 4 | Outlook India",
+                "url": "https://www.outlookindia.com/art-entertainment/hollywood/obsession-star-michael-johnston-circling-the-mummy-4",
+                "matched_publisher": "outlook",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 15,
+                "title": "Gurudwaras Screen Diljit Dosanjh's Satluj After ZEE5 Takedown | Outlook India",
+                "url": "https://www.outlookindia.com/art-entertainment/satluj-sikh-institutions-organise-gurudwara-screenings-of-diljit-dosanjhs-film-across-five-states",
+                "matched_publisher": "outlook",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 16,
+                "title": "Bhumi Pednekar On 'Animal': I Don't Enjoy Hyper-Masculine Films | Outlook India",
+                "url": "https://www.outlookindia.com/art-entertainment/bhakshak-star-bhumi-pednekar-on-sandeep-reddy-vangas-animal-i-dont-enjoy-hyper-masculine-films",
+                "matched_publisher": "outlook",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 17,
+                "title": "PM Modi, Australian counterpart Albanese hold delegation-level talks in Melbourne",
+                "url": "https://ianslive.in/pm-modi-australian-counterpart-albanese-hold-delegation-level-talks-in-melbourne--20260709104245",
+                "matched_publisher": "ians-live",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 18,
+                "title": "मुंबईत १० मुलांसोबत एका खोलीत राहिला, वडापाव खाऊन काढले दिवस; देहरादूनचा 'हा' मुलगा गाजवतोय बॉलिवूड - Marathi News | bollywood actor bhai tera star hai movie fame raghav juyal struggle know about her film industry journey | Latest Filmy News at Lokmat.com",
+                "url": "https://www.lokmat.com/photos/filmy/bollywood-actor-bhai-tera-star-hai-movie-fame-raghav-juyal-struggle-know-about-her-film-industry-journey-a-a991",
+                "matched_publisher": "lokmat",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 19,
+                "title": "सिनेमा मराठी बातम्या | cinema, Latest News & Live Updates in Marathi | Marathi News (ताज्या मराठी बातम्या) at Lokmat.com",
+                "url": "https://www.lokmat.com/topics/cinema",
+                "matched_publisher": "lokmat",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 20,
+                "title": "All About Ma Dong-seok, The Korean Actor Rumoured To Play Villain In Prabhas' 'Spirit' | Outlook India",
+                "url": "https://www.outlookindia.com/art-entertainment/south-cinema/everything-you-need-to-know-about-ma-dong-seok-the-korean-actor-rumoured-to-play-villain-in-prabhas-spirit",
+                "matched_publisher": "outlook",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 1,
+                "title": "Raghav Juyal’s Biggest Leap Yet: Bhai Tera Star Hai Marks a Major New Chapter in His Career",
+                "url": "https://www.peepingmoon.com/entertainment-news/news/82173/Raghav-Juyals-Biggest-Leap-Yet-Bhai-Tera-Star-Hai-Marks-a-Major-New-Chapter-in-His-Career.html",
+                "matched_publisher": "peepingmoon",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 2,
+                "title": "‘Bhai Tera Star Hai’ Trailer Out Now: Raghav Juyal Brings Comedy And Chaos To The Big Screen",
+                "url": "https://www.peepingmoon.com/entertainment-news/news/82168/Bhai-Tera-Star-Hai-Trailer-Out-Now-Raghav-Juyal-Brings-Comedy-And-Chaos-To-The-Big-Screen.html",
+                "matched_publisher": "peepingmoon",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 3,
+                "title": "RAGHAV JUYAL LED COMEDY BHAI TERA STAR HAI GOES ON FLOORS IN LONDON",
+                "url": "https://www.peepingmoon.com/entertainment-news/news/81656/RAGHAV-JUYAL-LED-COMEDY-BHAI-TERA-STAR-HAI-GOES-ON-FLOORS-IN-LONDON.html",
+                "matched_publisher": "peepingmoon",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 4,
+                "title": "’Bhai Tera Star Hai’ introduces its vibrant ensemble cast featuring Raghav Juyal, Sanjay Kapoor, Barkha Singh and more",
+                "url": "https://www.peepingmoon.com/entertainment-news/news/82162/Bhai-Tera-Star-Hai-introduces-its-vibrant-ensemble-cast-featuring-Raghav-Juyal-Sanjay-Kapoor-Barkha-Singh-and-more.html",
+                "matched_publisher": "peepingmoon",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 5,
+                "title": "Raghav Juyal King | Raghav Juyal dismisses rumours of playing young antagonist in Shah Rukh Khan’s ‘King’ - Telegraph India",
+                "url": "https://www.telegraphindia.com/entertainment/raghav-juyal-dismisses-rumours-of-playing-young-antagonist-in-shah-rukh-khans-king/cid/2172702",
+                "matched_publisher": "the-telegraph",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 6,
+                "title": "The monsoon just found its anthem! ‘Aankhon Se Tune 2.0’ from Bhai Tera Star Hai revives a timeless classic with a fresh romantic twist",
+                "url": "https://www.peepingmoon.com/entertainment-news/news/82198/The-monsoon-just-found-its-anthem-Aankhon-Se-Tune--from-Bhai-Tera-Star-Hai-revives-a-timeless-classic-with-a-fresh-romantic-twist.html",
+                "matched_publisher": "peepingmoon",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 7,
+                "title": "Vivek B Agrawal Unveil First Poster of Bhai Tera Star Hai.. Talent Loading…",
+                "url": "https://www.peepingmoon.com/entertainment-news/news/82130/Vivek-B-Agrawal-Unveil-First-Poster-of-Bhai-Tera-Star-Hai-Talent-Loading.html",
+                "matched_publisher": "peepingmoon",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 8,
+                "title": "Niki Walia On Reuniting With Sanjay Kapoor In Bhai Tera Star Hai: 'He's One Of The Most Fun Co-stars To Work With'",
+                "url": "https://www.peepingmoon.com/entertainment-news/news/82232/Niki-Walia-On-Reuniting-With-Sanjay-Kapoor-In-Bhai-Tera-Star-Hai-Hes-One-Of-The-Most-Fun-Co-stars-To-Work-With.html",
+                "matched_publisher": "peepingmoon",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 9,
+                "title": "Raghav Juyal’s Bhai Tera Star Hai Trailer to Release Tomorrow",
+                "url": "https://www.peepingmoon.com/entertainment-news/news/82166/Raghav-Juyals-Bhai-Tera-Star-Hai-Trailer-to-Release-Tomorrow.html",
+                "matched_publisher": "peepingmoon",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 10,
+                "title": "Women’s Day Special: Taapsee Pannu - The Fearless Force Redefining Womanhood",
+                "url": "https://www.peepingmoon.com/entertainment-news/news/81668/Womens-Day-Special-Taapsee-Pannu-The-Fearless-Force-Redefining-Womanhood.html",
+                "matched_publisher": "peepingmoon",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 11,
+                "title": "Bhai Tera Star Hai trailer | ‘Bhai Tera Star Hai’ trailer- Raghav Juyal lands a chance to play Salman Khan’s brother - Telegraph India",
+                "url": "https://www.telegraphindia.com/entertainment/bhai-tera-star-hai-trailer-raghav-juyal-lands-a-chance-to-play-salman-khans-brother/cid/2169331",
+                "matched_publisher": "the-telegraph",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 12,
+                "title": "Meet Bengaluru techie-actress who Avengers Doomday star Chris Hemsworth invited for surfing class. Who is Niharika NM? She once turned down Google job offer - The Economic Times",
+                "url": "https://economictimes.indiatimes.com/entertainment/bollywood/meet-bengaluru-techie-actress-who-avengers-doomday-star-chris-hemsworth-invited-for-surfing-class-who-is-niharika-nm-she-once-turned-down-google-job-offer/articleshow/136781113.cms",
+                "matched_publisher": "the-economic-times",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 13,
+                "title": "-bollywood-buzz",
+                "url": "https://www.peepingmoon.com/tag/-bollywood-buzz",
+                "matched_publisher": "peepingmoon",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 14,
+                "title": "Bollywood News, Entertainment News, TV News and Gossip - peepingmoon.com",
+                "url": "https://www.peepingmoon.com/author/Tanmayi_Savadi/6304",
+                "matched_publisher": "peepingmoon",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 15,
+                "title": "Govinda Naam Mera Review: Vicky Kaushal, Kiara Advani and Bhumi Pednekar serve a crackling entertainer with unforeseen twists and turns",
+                "url": "https://www.peepingmoon.com/webcast-reviews/news/67608/Govinda-Naam-Mera-Review-Vicky-Kaushal-Kiara-Advani-and-Bhumi-Pednekar-serve-a-crackling-entertainer-with-unforeseen-twists-and-turns.html",
+                "matched_publisher": "peepingmoon",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 16,
+                "title": "10 years of Akshay Kumar, Riteish Deshmukh and Sajid Khan's Housefull - Sajid Nadiadwala's blockbuster franchise that has lived on",
+                "url": "https://www.peepingmoon.com/featured/news/44295/-years-of-Akshay-Kumar-Riteish-Deshmukh-and-Sajid-Khans-Housefull-Sajid-Nadiadwalas-blockbuster-franchise-that-has-lived-on.html",
+                "matched_publisher": "peepingmoon",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 17,
+                "title": "Asur 2 Review: Arshad Warsi and Barun Sobti's mythology-infused thriller shocks, satisfies and captivates with its complexity",
+                "url": "https://www.peepingmoon.com/webcast-reviews/news/70529/Asur-Review-Arshad-Warsi-and-Barun-Sobtis-mythology-infused-thriller-shocks-satisfies-and-captivates-with-its-complexity.html",
+                "matched_publisher": "peepingmoon",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 18,
+                "title": "Richard Madden may replace Daniel Craig to play James Bond",
+                "url": "https://www.peepingmoon.com/news/news/25652/Richard-Madden-may-replace-Daniel-Craig-to-play-James-Bond.html",
+                "matched_publisher": "peepingmoon",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 19,
+                "title": "Alia Bhatt: The unstoppable content queen of bollywood set to thrill audiences with her bold role in 'Jigra'",
+                "url": "https://www.peepingmoon.com/featured/news/78492/Alia-Bhatt-The-unstoppable-content-queen-of-bollywood-set-to-thrill-audiences-with-her-bold-role-in-Jigra.html",
+                "matched_publisher": "peepingmoon",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 20,
+                "title": "Smriti Irani to become 'saas', daughter Shanelle Irani gets engaged to Arjun Bhalla",
+                "url": "https://www.peepingmoon.com/entertainment-news/news/61154/Smriti-Irani-to-become-saas-daughter-ShanelleIrani-gets-engaged-to-Arjun-Bhalla.html",
+                "matched_publisher": "peepingmoon",
+                "action": "DUPLICATE"
+            }
+        ],
+        "publisher_details": {
+            "aaj-tak": {
+                "status": "SUCCESS",
+                "prior_results": 16,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 3,
+                "total_results": 16
+            },
+            "abp": {
+                "status": "SUCCESS",
+                "prior_results": 26,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 8,
+                "total_results": 26
+            },
+            "bollyspice": {
+                "status": "SUCCESS",
+                "prior_results": 16,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 7,
+                "total_results": 16
+            },
+            "business-standard": {
+                "status": "SUCCESS",
+                "prior_results": 13,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 13
+            },
+            "cinetales": {
+                "status": "SUCCESS",
+                "prior_results": 18,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 18
+            },
+            "deccan-chronicle": {
+                "status": "SUCCESS",
+                "prior_results": 17,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 17
+            },
+            "deccan-herald": {
+                "status": "SUCCESS",
+                "prior_results": 10,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 10
+            },
+            "firstpost": {
+                "status": "SUCCESS",
+                "prior_results": 15,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 15
+            },
+            "hindustan": {
+                "status": "SUCCESS",
+                "prior_results": 19,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 19
+            },
+            "ians-live": {
+                "status": "SUCCESS",
+                "prior_results": 17,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 5,
+                "total_results": 17
+            },
+            "lensmen-reviews": {
+                "status": "SUCCESS",
+                "prior_results": 14,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 14
+            },
+            "lokmat": {
+                "status": "SUCCESS",
+                "prior_results": 19,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 2,
+                "total_results": 19
+            },
+            "mint": {
+                "status": "SUCCESS",
+                "prior_results": 19,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 2,
+                "total_results": 19
+            },
+            "outlook": {
+                "status": "SUCCESS",
+                "prior_results": 27,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 11,
+                "total_results": 27
+            },
+            "peepingmoon": {
+                "status": "SUCCESS",
+                "prior_results": 18,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 17,
+                "total_results": 18
+            },
+            "south-asian-herald": {
+                "status": "SUCCESS",
+                "prior_results": 15,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 15
+            },
+            "the-economic-times": {
+                "status": "SUCCESS",
+                "prior_results": 15,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 15
+            },
+            "the-hindu": {
+                "status": "SUCCESS",
+                "prior_results": 13,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 13
+            },
+            "the-quint": {
+                "status": "SUCCESS",
+                "prior_results": 17,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 17
+            },
+            "the-telegraph": {
+                "status": "SUCCESS",
+                "prior_results": 13,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 2,
+                "total_results": 13
+            }
+        }
     }
 }

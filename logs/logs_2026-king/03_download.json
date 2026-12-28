@@ -1,0 +1,223 @@
+{
+    "2026-12-28T17:41:32.488691+00:00": {
+        "earlier_completed": 0,
+        "earlier_pending": 35,
+        "processed": 35,
+        "success": 35,
+        "failure": 0,
+        "new_completed": 35,
+        "new_pending": 0,
+        "publisher_details": {
+            "abp": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_abp_2026-king.html",
+                "bytes": 503989
+            },
+            "amar-ujala": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_amar-ujala_2026-king.html",
+                "bytes": 1031982
+            },
+            "bollywood-hungama": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_bollywood-hungama_2026-king.html",
+                "bytes": 346276
+            },
+            "cinema-express": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_cinema-express_2026-king.html",
+                "bytes": 2202461
+            },
+            "cinetales": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_cinetales_2026-king.html",
+                "bytes": 1204615
+            },
+            "dainik-jagran": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_dainik-jagran_2026-king.html",
+                "bytes": 520761
+            },
+            "deccan-chronicle": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_deccan-chronicle_2026-king.html",
+                "bytes": 1335352
+            },
+            "deccan-herald": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_deccan-herald_2026-king.html",
+                "bytes": 1723269
+            },
+            "filmfare": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_filmfare_2026-king.html",
+                "bytes": 622888
+            },
+            "firstpost": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_firstpost_2026-king.html",
+                "bytes": 339464
+            },
+            "hindustan": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_hindustan_2026-king.html",
+                "bytes": 399352
+            },
+            "hindustan-times": {
+                "status": "SUCCESS",
+                "tier": "Tier 3 (Scrape.do)",
+                "file": "webpage_hindustan-times_2026-king.html",
+                "bytes": 716049
+            },
+            "ians-live": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_ians-live_2026-king.html",
+                "bytes": 49996
+            },
+            "india-today": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_india-today_2026-king.html",
+                "bytes": 873594
+            },
+            "koimoi": {
+                "status": "SUCCESS",
+                "tier": "Tier 3 (Scrape.do)",
+                "file": "webpage_koimoi_2026-king.html",
+                "bytes": 1061891
+            },
+            "lensmen-reviews": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_lensmen-reviews_2026-king.html",
+                "bytes": 242137
+            },
+            "lokmat": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_lokmat_2026-king.html",
+                "bytes": 560024
+            },
+            "mid-day": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_mid-day_2026-king.html",
+                "bytes": 234422
+            },
+            "mint": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_mint_2026-king.html",
+                "bytes": 324227
+            },
+            "moneycontrol": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_moneycontrol_2026-king.html",
+                "bytes": 1145707
+            },
+            "movie-talkies": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_movie-talkies_2026-king.html",
+                "bytes": 355925
+            },
+            "navbharat-times": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_navbharat-times_2026-king.html",
+                "bytes": 1259240
+            },
+            "ndtv": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_ndtv_2026-king.html",
+                "bytes": 741996
+            },
+            "news18-showsha": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_news18-showsha_2026-king.html",
+                "bytes": 386171
+            },
+            "outlook": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_outlook_2026-king.html",
+                "bytes": 282495
+            },
+            "peepingmoon": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_peepingmoon_2026-king.html",
+                "bytes": 154099
+            },
+            "rediff": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_rediff_2026-king.html",
+                "bytes": 73734
+            },
+            "scroll-in": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_scroll-in_2026-king.html",
+                "bytes": 185538
+            },
+            "south-asian-herald": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_south-asian-herald_2026-king.html",
+                "bytes": 270991
+            },
+            "the-hindu": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_the-hindu_2026-king.html",
+                "bytes": 292484
+            },
+            "the-indian-express": {
+                "status": "SUCCESS",
+                "tier": "Tier 3 (Scrape.do)",
+                "file": "webpage_the-indian-express_2026-king.html",
+                "bytes": 705528
+            },
+            "the-quint": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_the-quint_2026-king.html",
+                "bytes": 754027
+            },
+            "the-telegraph": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_the-telegraph_2026-king.html",
+                "bytes": 604247
+            },
+            "the-times-of-india": {
+                "status": "SUCCESS",
+                "tier": "Tier 3 (Scrape.do)",
+                "file": "webpage_the-times-of-india_2026-king.html",
+                "bytes": 477631
+            },
+            "the-tribune": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_the-tribune_2026-king.html",
+                "bytes": 464802
+            }
+        }
+    }
+}
