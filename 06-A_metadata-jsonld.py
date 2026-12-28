@@ -2,8 +2,9 @@
 """
 06-A_metadata-jsonld.py
 Locally parses downloaded HTML files using Playwright to extract JSON-LD data.
-Strictly writes to `jsonld_critic_name` and `jsonld_star_rating` fields.
-Uses "FAILED" when data is missing to keep the schema clean.
+Enforces the Execution Gate, strictly writes to `jsonld_critic_name` and
+`jsonld_star_rating` fields in reviews_<slug>.json (using "FAILED" when missing),
+and logs run details to logs/logs_<slug>/06-A_metadata-jsonld.json.
 """
 
 import builtins
@@ -124,8 +125,21 @@ class PipelineTracker:
         print("=" * 125 + "\n")
 
 # ---------------------------------------------------------------------------
-# Pipeline Execution
+# Eligibility & Pipeline Helpers
 # ---------------------------------------------------------------------------
+def is_publisher_eligible(pub):
+    review_url = pub.get("review_url", "PENDING")
+    download_status = pub.get("webpage_download", pub.get("webpage_extraction_successful", "PENDING"))
+    classified_by = pub.get("classified_by", "PENDING")
+    adjudication_status = pub.get("webpage_content_adjudication", "PENDING")
+
+    if download_status != "SUCCESS" or review_url in ["PENDING", "NA", "", None]:
+        return False
+    if classified_by != "AI":
+        return True
+    return adjudication_status == "YES"
+
+
 def get_live_movie_slugs():
     slugs = []
     live_master_file = os.path.join(BASE_DIR, "data", "movies", "movies-live-today.json")
@@ -151,19 +165,6 @@ def get_live_movie_slugs():
                     pass
 
     return list(set(slugs))
-
-
-def is_downloaded_successfully(pub_dict):
-    """Helper to permissively check if the webpage was recorded as downloaded in the JSON."""
-    val = pub_dict.get(
-        "webpage_download",
-        pub_dict.get("webpage_extraction_successful", pub_dict.get("is_downloaded"))
-    )
-    if isinstance(val, bool):
-        return val
-    if isinstance(val, str):
-        return val.strip().upper() in ["Y", "YES", "TRUE", "SUCCESS"]
-    return False
 
 
 def process_single_movie_json(json_path, context):
@@ -204,21 +205,21 @@ def process_single_movie_json(json_path, context):
     script_log_path = os.path.join(movie_logs_dir, "06-A_metadata-jsonld.json")
     os.makedirs(movie_logs_dir, exist_ok=True)
 
-    # Pre-calculate tracker metrics strictly based on JSON-LD fields
+    # Pre-calculate tracker metrics strictly for eligible publishers
     earlier_completed = 0
     earlier_pending = 0
 
     for pub in publishers:
-        review_url = pub.get("review_url")
-        # Only count valid eligible publishers (Has URL and JSON says it downloaded)
-        if review_url and review_url != "NA" and is_downloaded_successfully(pub):
-            c_val = str(pub.get("jsonld_critic_name", "")).strip().upper()
-            s_val = str(pub.get("jsonld_star_rating", "")).strip().upper()
+        if not is_publisher_eligible(pub):
+            continue
 
-            if c_val != "PENDING" and s_val != "PENDING":
-                earlier_completed += 1
-            else:
-                earlier_pending += 1
+        c_val = str(pub.get("jsonld_critic_name", "PENDING")).strip().upper()
+        s_val = str(pub.get("jsonld_star_rating", "PENDING")).strip().upper()
+
+        if c_val != "PENDING" and s_val != "PENDING":
+            earlier_completed += 1
+        else:
+            earlier_pending += 1
 
     tracker = PipelineTracker("JSON-LD Evaluation (Playwright)", earlier_completed, earlier_pending)
 
@@ -234,11 +235,12 @@ def process_single_movie_json(json_path, context):
     }
 
     for index, pub in enumerate(publishers, start=1):
-        pub_id = pub.get("publisher_id")
-        review_url = pub.get("review_url")
+        if not is_publisher_eligible(pub):
+            continue
 
-        c_val = str(pub.get("jsonld_critic_name", "")).strip().upper()
-        s_val = str(pub.get("jsonld_star_rating", "")).strip().upper()
+        pub_id = pub.get("publisher_id", f"publisher_{index}")
+        c_val = str(pub.get("jsonld_critic_name", "PENDING")).strip().upper()
+        s_val = str(pub.get("jsonld_star_rating", "PENDING")).strip().upper()
 
         print(f"\n  [{index}/{len(publishers)}] Processing [{pub_id}]...")
 
@@ -247,21 +249,7 @@ def process_single_movie_json(json_path, context):
             print(f"      [SKIP] Already processed (Critic: {pub.get('jsonld_critic_name')}, Rating: {pub.get('jsonld_star_rating')})")
             continue
 
-        # 2. SKIP CHECK: No URL
-        if not review_url or review_url == "NA":
-            print("      [SKIP] URL missing (NA)")
-            continue
-
-        # 3. SKIP CHECK: JSON says Webpage not downloaded
-        if not is_downloaded_successfully(pub):
-            status_val = pub.get(
-                "webpage_download",
-                pub.get("webpage_extraction_successful", pub.get("is_downloaded", "Missing Key"))
-            )
-            print(f"      [SKIP] Webpage missing according to JSON (Value: '{status_val}')")
-            continue
-
-        # 4. VERIFY HTML EXISTS ON DISK
+        # 2. VERIFY HTML EXISTS ON DISK
         html_file_name = f"webpage_{pub_id}_{movie_slug}.html"
         html_file_path = os.path.join(html_dir, html_file_name)
 
@@ -274,15 +262,15 @@ def process_single_movie_json(json_path, context):
                 movie_log_entry["publisher_details"][pub_id] = {"status": "SKIPPED", "reason": "HTML file missing on disk"}
                 continue
 
-        # 5. EXECUTE HTML PARSING VIA PLAYWRIGHT
+        # 3. EXECUTE HTML PARSING VIA PLAYWRIGHT
         movie_log_entry["processed"] += 1
+        page = None
         try:
             page = context.new_page()
             file_url = f"file://{os.path.abspath(html_file_path)}"
 
             page.goto(file_url, wait_until="domcontentloaded", timeout=15000)
             extracted_data = page.evaluate(JS_EXTRACTOR)
-            page.close()
 
             if "error" in extracted_data:
                 status_msg = "no data found"
@@ -308,8 +296,7 @@ def process_single_movie_json(json_path, context):
                 else:
                     status_msg = "no data found"
 
-            pub["json_ld_extraction_status"] = status_msg
-            print(f"      [SUCCESS] Extraction completed -> {status_msg}")
+            print(f"      [SUCCESS] Extraction completed -> {status_msg} (Critic: {pub['jsonld_critic_name']} | Rating: {pub['jsonld_star_rating']})")
 
             tracker.add_success()
             movie_log_entry["success"] += 1
@@ -328,6 +315,9 @@ def process_single_movie_json(json_path, context):
                 "status": "FAILED",
                 "reason": str(e)
             }
+        finally:
+            if page is not None:
+                page.close()
 
     # Save updated JSON state back to the exact target file
     try:
