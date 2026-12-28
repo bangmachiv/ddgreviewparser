@@ -119,5 +119,126 @@
                 "clean_title": "‘Bhai Tera Star Hai’: More madness than amusement"
             }
         }
+    },
+    "2026-12-28T07:06:32.975403+00:00": {
+        "earlier_completed": 0,
+        "earlier_pending": 22,
+        "processed": 22,
+        "success": 22,
+        "failure": 0,
+        "new_completed": 22,
+        "new_pending": 0,
+        "publisher_details": {
+            "amar-ujala": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "राघव जुयाल की कॉमेडी ने दिया सिरदर्द, दो घंटे तक दर्शकों के धैर्य की हुई परीक्षा"
+            },
+            "bollywood-hungama": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "BHAI TERA STAR HAI IS A CHAOTIC AND UNFUNNY COMEDY"
+            },
+            "cinema-express": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Too wacky for its own good"
+            },
+            "dainik-bhaskar": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "कहानी में दम नहीं, कॉमेडी में हंसी नहीं, राघव जुयाल की पहली सोलो लीड ने किया सिरदर्द"
+            },
+            "dainik-jagran": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "कॉमेडी के नाम पर फूहड़ता, बेकार कहानी... राघव जुयाल से नहीं थी ऐसी उम्मीद!"
+            },
+            "filmfare": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "A Bumbling Comedy of Errors"
+            },
+            "free-press-journal": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Did Raghav Juyal’s Big Leap Into Solo Superstardom Just Turn Into Superstar-Doom?"
+            },
+            "hindustan-times": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "This Raghav Juyal-Sanjay Kapoor comedy film leaves you asking... 'Why?'"
+            },
+            "india-today": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "The only star was Vijay Deverakonda in Vijay Sales ad"
+            },
+            "koimoi": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Raghav Juyal's Film Is Unfunny, Aimless & Pointless!"
+            },
+            "mid-day": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Raghav Juyal-starrer is dull and done"
+            },
+            "moneycontrol": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Raghav Juyal leads a comedy where the jokes need their own rescue mission"
+            },
+            "movie-talkies": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "A painful blow to filmmaking standards"
+            },
+            "navbharat-times": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "लाउड कॉमेडी और लचर स्‍क्रीनप्‍ले, 'स्टार' नहीं बन पाए राघव जुयाल"
+            },
+            "ndtv": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Raghav Juyal Shines, But The Comedy Falls Flat"
+            },
+            "news18-showsha": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Raghav Juyal Is On Fire But This Slapstick Comedy Runs Out of Steam Too Soon"
+            },
+            "rediff": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Raghav Juyal's Film Is Absurd"
+            },
+            "scroll-in": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Pointless comedy strains patience levels"
+            },
+            "the-federal": {
+                "status": "SUCCESS",
+                "model": "gemini-3.1-flash-lite",
+                "clean_title": "Raghav Juyal's comedy promises a lot, delivers little"
+            },
+            "the-indian-express": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Raghav Juyal film is a comedy with scant laughs"
+            },
+            "the-times-of-india": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "A nightmare of a comedy that drags on"
+            },
+            "the-tribune": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "More madness than amusement"
+            }
+        }
     }
 }
