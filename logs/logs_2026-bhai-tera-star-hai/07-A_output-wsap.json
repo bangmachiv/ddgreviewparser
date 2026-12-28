@@ -8,5 +8,15 @@
             "The Federal -> Slotted as BAD"
         ],
         "missing_highlight_publishers": []
+    },
+    "2026-12-28T13:30:29.611354+00:00": {
+        "movie_slug": "2026-bhai-tera-star-hai",
+        "total_reviews_formatted": 22,
+        "unrated_ai_slotted_publishers": [
+            "Dainik Bhaskar -> Slotted as BAD",
+            "Scroll . in -> Slotted as BAD",
+            "The Federal -> Slotted as BAD"
+        ],
+        "missing_highlight_publishers": []
     }
 }
