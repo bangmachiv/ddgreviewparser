@@ -8,12 +8,214 @@
         {
             "publisher_id": "aaj-tak",
             "publisher_name": "Aaj Tak",
-            "results": []
+            "results": [
+                {
+                    "rank": 1,
+                    "match_type": "ddgs-specific",
+                    "title": "Bhai Tera Star Hai Trailer: 'लूजर' एक्टर की कहानी में हीरो ...",
+                    "url": "https://www.aajtak.in/entertainment/bollywood-news/story/bhai-tera-star-hai-trailer-raghav-juyal-loser-actor-solid-comedy-release-date-tmovk-dskc-2597510-2026-07-09",
+                    "timestamp": "2026-12-28T16:27:16.785086+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-specific",
+                    "title": "Udta Teer Review: देशभक्ति, कन्फ्यूजन और कॉमेडी का धमाका ...",
+                    "url": "https://www.aajtak.in/entertainment/film-review/story/udta-teer-movie-review-hindi-ayushmann-khurrana-sara-ali-khan-pak-spy-film-kaisi-hai-tmova-dskc-2677794-2026-10-23",
+                    "timestamp": "2026-12-28T16:27:16.785086+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-specific",
+                    "title": "Bengali Movie Release In Durga Puja 2026 - Bengali Movie In ...",
+                    "url": "https://bangla.aajtak.in/cinema-and-tv-serial-news/story/this-puja-2026-several-bengali-movie-release-deshu7-eken-babu-bohurupi-emperor-vs-sarat-chandra-bengali-cinema-in-durga-puja-2026-sum-1423291-2026-07-13",
+                    "timestamp": "2026-12-28T16:27:16.785086+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-specific",
+                    "title": "Prahaar Review: राजकुमार राव की फिल्म में दम है, लेकिन 26/11 ...",
+                    "url": "https://www.aajtak.in/entertainment/film-review/story/prahaar-movie-review-rajkummar-rao-ujjwal-nikam-kasab-26-11-tragedy-story-tmova-dskc-2671595-2026-10-15",
+                    "timestamp": "2026-12-28T16:27:16.785086+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-specific",
+                    "title": "Tu Hai Meri Kiran Movie Review: अच्छे आइडिया को खराब राइटिंग ...",
+                    "url": "https://www.aajtak.in/entertainment/film-review/story/tu-hai-meri-kiran-movie-review-sonakshi-sinha-zaheer-iqbal-suspense-thriller-tmovj-rptc-2677812-2026-10-23",
+                    "timestamp": "2026-12-28T16:27:16.785086+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-specific",
+                    "title": "King Movie Review: शाहरुख का एक्शन... सुहाना का इंतकाम और ...",
+                    "url": "https://www.aajtak.in/entertainment/film-review/story/king-movie-review-shah-rukh-khan-suhana-khan-abhishek-bachchan-craft-impresses-tmova-dskc-2729608-2026-12-24",
+                    "timestamp": "2026-12-28T16:27:16.785086+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-specific",
+                    "title": "Shah Rukh Khan 'KING' Movie Review: শাহরুখের 'কিং' নিয়ে ...",
+                    "url": "https://bangla.aajtak.in/cinema-and-tv-serial-news/bollywood-news/story/king-movie-review-shah-rukh-khan-suhana-khan-anil-kapoor-srk-cinema-release-arg-1491483-2026-12-24",
+                    "timestamp": "2026-12-28T16:27:16.785086+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-generic",
+                    "title": "Bhai Dooj 2026 Date: भाई दूज कब है, आज या कल? यहां जानें सही ...",
+                    "url": "https://www.aajtak.in/religion/news/story/when-is-bhai-dooj-2026-date-10-or-11-november-shubh-muhurat-puja-vidhi-katha-in-hindi-tviss-dskc-2691256-2026-11-09",
+                    "timestamp": "2026-12-28T16:27:16.785086+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-generic",
+                    "title": "Ramayana Review: भव्यता के नाम पर रामायण की आत्मा से खिलवाड़?",
+                    "url": "https://www.aajtak.in/entertainment/film-review/story/ramayanam-movie-review-how-film-fails-to-justify-4000-crore-budget-yash-ranbir-kapoor-tmova-dskc-2688931-2026-11-05",
+                    "timestamp": "2026-12-28T16:27:16.785086+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-generic",
+                    "title": "'मिस इंडिया वर्ल्ड' बनकर ब्यूटी पेजेंट्स में छाई, पर फिल्मों ...",
+                    "url": "https://www.aajtak.in/entertainment/bollywood-news/story/meet-miss-india-world-parvathy-omanakuttan-bhai-tera-star-hai-film-tmovf-dskc-2614621-2026-08-04",
+                    "timestamp": "2026-12-28T16:27:16.785086+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "tavily",
+                    "title": "Kill Movie Latest News, Updates in Hindi | किल | मूवी के समाचार और अपडेट - AajTak",
+                    "url": "https://www.aajtak.in/topic/kill-movie",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                }
+            ]
         },
         {
             "publisher_id": "abp",
             "publisher_name": "ABP",
-            "results": []
+            "results": [
+                {
+                    "rank": 1,
+                    "match_type": "ddgs-specific",
+                    "title": "Raghav Juyal का नया अंदाज, Bhai Tera Star Hai का ट्रेलर ...ओटीटी पर रिलीज हो गई राघव जुयाल की 'भाई तेरा स्टार है', जाने ...Mirzapur Movie Announced: Munna Bhaiyya Returns, Pankaj ...Is Munna Bhaiya Alive? Mirzapur The Movie Teaser Brings Back ...Sakaal Tar Hou Dya Official Trailer OUT: गूढ रहस्य अन् तितकाच ...REVIEW : भाई-वक्ती की वल्ली, व्यक्तिमत्त्वाचा अचूक वेधCheekatilo Review Telugu - 'చీకటిలో' రివ్యూ: Prime Videoలో ...",
+                    "url": "https://www.abplive.com/short-videos/entertainment/raghav-juyal-shines-in-the-bhai-tera-star-hai-trailer-3157484",
+                    "timestamp": "2026-12-28T16:27:21.647860+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-specific",
+                    "title": "Mirzapur Movie Announced: Munna Bhaiyya Returns, Pankaj ...",
+                    "url": "https://news.abplive.com/entertainment/movies/mirzapur-movie-announced-teaser-fan-favourite-munna-bhaiyya-returns-pankaj-tripathi-ali-fazal-team-up-again-1727412",
+                    "timestamp": "2026-12-28T16:27:21.647860+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-specific",
+                    "title": "Is Munna Bhaiya Alive? Mirzapur The Movie Teaser Brings Back ...",
+                    "url": "https://news.abplive.com/entertainment/movies/is-munna-bhaiya-alive-mirzapur-the-movie-teaser-divyenndu-return-explained-1852659",
+                    "timestamp": "2026-12-28T16:27:21.647860+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-specific",
+                    "title": "REVIEW : भाई-वक्ती की वल्ली, व्यक्तिमत्त्वाचा अचूक वेध",
+                    "url": "https://marathi.abplive.com/entertainment/bollywood/review-of-marathi-film-bhai-vyakti-ki-valli-632123",
+                    "timestamp": "2026-12-28T16:27:21.647860+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-specific",
+                    "title": "Cheekatilo Review Telugu - 'చీకటిలో' రివ్యూ: Prime Videoలో ...",
+                    "url": "https://telugu.abplive.com/movie-review/entertainment/movie-review-cheekatilo-movie-review-in-telugu-sobhita-dhulipala-235417",
+                    "timestamp": "2026-12-28T16:27:21.647860+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-specific",
+                    "title": "ओटीटी पर रिलीज हो गई राघव जुयाल की 'भाई तेरा स्टार है', जाने ...",
+                    "url": "https://www.abplive.com/entertainment/bollywood/raghav-juyal-s-bhai-tera-star-hai-now-streaming-on-jio-hotstar-3211302",
+                    "timestamp": "2026-12-28T16:27:21.647860+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-specific",
+                    "title": "Sakaal Tar Hou Dya Official Trailer OUT: गूढ रहस्य अन् तितकाच ...",
+                    "url": "https://marathi.abplive.com/entertainment/sakaal-tar-hou-dya-official-trailer-out-marathi-actor-subodh-bhave-mansi-naik-starrer-movie-released-on-10th-october-1388523",
+                    "timestamp": "2026-12-28T16:27:21.647860+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "tavily",
+                    "title": "Box Office: 'स्पाइडर मैन' के आगे पहले ही दिन पिटी 'भाई तेरा स्टार है', लाखों कमाने भी हुए मुश्किल | Bhai Tera Star Hai Box Office Collection Opening Day 1 Raghav Juyal film first day collection Net in India",
+                    "url": "https://www.abplive.com/entertainment/bollywood/bhai-tera-star-hai-box-office-collection-opening-day-1-raghav-juyal-film-first-day-collection-net-in-india-3168416",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "tavily",
+                    "title": "राघव जुयाल की फिल्म 'भाई तेरा स्टार है' से इंप्रेस हुए सलमान खान, दो बार किया कॉल, जमकर की तारीफ | Salman Khan impress by Raghav Juyal film Bhai Tera Star Hai call him twice and praise",
+                    "url": "https://www.abplive.com/entertainment/bollywood/salman-khan-impress-by-raghav-juyal-film-bhai-tera-star-hai-call-him-twice-and-praise-3164071",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "tavily",
+                    "title": "कौन हैं पार्वती ओमनाकुट्टन? फिल्म 'भाई तेरा स्टार है' में बनीं राघव जुयाल की बहन | Who Is Parvathy Omanakuttan Meet Raghav Juyal Sister in Bhai Tera Star Hai",
+                    "url": "https://www.abplive.com/entertainment/bollywood/who-is-parvathy-omanakuttan-meet-raghav-juyal-sister-in-bhai-tera-star-hai-3169300",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "tavily",
+                    "title": "Shehnaaz Gill Breaks Silence On Raghav Juyal Dating Rumours, Calls Him 'A Very Good Friend'",
+                    "url": "https://news.abplive.com/entertainment/celebrities/shehnaaz-gill-breaks-silence-on-raghav-juyal-dating-rumours-calls-him-a-very-good-friend-1856644",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 11,
+                    "match_type": "tavily",
+                    "title": "हीरो के कहने पर फिल्म से निकाले गए थे राघव जुयाल, बोले- 'फोन आने बंद हो गए थे' | bhai tera star hai actor raghav juyal reveal removed from film on hero demand",
+                    "url": "https://www.abplive.com/photo-gallery/entertainment/bollywood-bhai-tera-star-hai-actor-raghav-juyal-reveal-removed-from-film-on-hero-demand-3166835",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 12,
+                    "match_type": "tavily",
+                    "title": "Niharika NM: कौन हैं निहारिका एनएम? राघव जुयाल की फिल्म 'भाई तेरा स्टार है' में आएंगी नजर | Who Is Niharika NM Everything to Know About Actress Starring in Raghav Juyal Bhai Tera Star Hai",
+                    "url": "https://www.abplive.com/entertainment/bollywood/who-is-niharika-nm-everything-to-know-about-actress-starring-in-raghav-juyal-bhai-tera-star-hai-3157781",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 13,
+                    "match_type": "tavily",
+                    "title": "India’s Got Latent 2 Episode 4 Leaked Online; Raghav Juyal Roasts Munawar Faruqui, Samay Raina Quips About Alia Bhatt",
+                    "url": "https://news.abplive.com/entertainment/celebrities/india-s-got-latent-2-episode-4-leaked-online-raghav-juyal-roasts-munawar-faruqui-samay-raina-quips-about-alia-bhatt-1858944",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                }
+            ]
         },
         {
             "publisher_id": "amar-ujala",
@@ -94,12 +296,214 @@
         {
             "publisher_id": "bollyspice",
             "publisher_name": "BollySpice",
-            "results": []
+            "results": [
+                {
+                    "rank": 1,
+                    "match_type": "ddgs-specific",
+                    "title": "“Tum Mere Ho, Breezy Rom-Com Provides Gurmeet Choudhary A ...",
+                    "url": "https://bollyspice.com/tum-mere-ho-breezy-rom-com-provides-gurmeet-choudhary-a-watch-me-vehicle-a-subhash-k-jha-review/",
+                    "timestamp": "2026-12-28T16:27:35.248148+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-specific",
+                    "title": "“Hai David Toh Masti Hona Hai” – A Subhash K Jha Review",
+                    "url": "https://bollyspice.com/hai-david-toh-masti-hona-hai-a-subhash-k-jha-review/",
+                    "timestamp": "2026-12-28T16:27:35.248148+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-specific",
+                    "title": "Shashank Arora-Starrer Getar Hero Qualifies for Consideration ...",
+                    "url": "https://bollyspice.com/shashank-arora-starrer-getar-hero-qualifies-for-consideration-at-the-99th-academy-awards/",
+                    "timestamp": "2026-12-28T16:27:35.248148+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-specific",
+                    "title": "Shah Rukh Khan and Ranveer Singh Named India’s Top Male Stars ...",
+                    "url": "https://bollyspice.com/shah-rukh-khan-and-ranveer-singh-named-indias-top-male-stars-of-2026-in-annual-ratings-by-imdb/",
+                    "timestamp": "2026-12-28T16:27:35.248148+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-specific",
+                    "title": "Lootera Movie Review - BollySpice.com",
+                    "url": "https://bollyspice.com/lootera-movie-review/",
+                    "timestamp": "2026-12-28T16:27:35.248148+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-specific",
+                    "title": "Lalit Pandit On His Mixed Feelings On The Remix Of His Song ...",
+                    "url": "https://bollyspice.com/lalit-pandit-on-his-mixed-feelings-on-the-remix-of-his-song-in-bhai-tera-star-hai/",
+                    "timestamp": "2026-12-28T16:27:35.248148+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-specific",
+                    "title": "“The Storyteller: Satyajit Ray Served Up In an Elegantly ...",
+                    "url": "https://bollyspice.com/the-storyteller-is-an-elegantly-crafted-yarn-a-subhash-k-jha-review/",
+                    "timestamp": "2026-12-28T16:27:35.248148+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-generic",
+                    "title": "Stars Look Back At 2025 and onto 2026 - BollySpice.com",
+                    "url": "https://bollyspice.com/stars-look-back-at-2025-and-onto-2026/",
+                    "timestamp": "2026-12-28T16:27:35.248148+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-generic",
+                    "title": "Atlee’s Baththa Wins Best Feature Film at India Film Festival ...",
+                    "url": "https://bollyspice.com/atlees-baththa-wins-best-feature-film-at-india-film-festival-of-alberta-sai-prithviraj-earns-special-mention-for-best-actor/",
+                    "timestamp": "2026-12-28T16:27:35.248148+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "tavily",
+                    "title": "The comeback of remakes: Why Bollywood is revisiting songs that once defined an era | BollySpice.com – The latest movies, interviews in Bollywood",
+                    "url": "https://bollyspice.com/the-comeback-of-remakes-why-bollywood-is-revisiting-songs-that-once-defined-an-era",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 14,
+                    "match_type": "tavily",
+                    "title": "Music | BollySpice.com – The latest movies, interviews in Bollywood",
+                    "url": "https://bollyspice.com/category/music",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 15,
+                    "match_type": "tavily",
+                    "title": "“Sorry Bhai! is a very sweet film, but its characters are spunky”-Shabana Azmi | BollySpice.com – The latest movies, interviews in Bollywood",
+                    "url": "https://bollyspice.com/sorry-bhai-is-a-very-sweet-film-but-its-characters-are-spunky-shabana-azmi",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 16,
+                    "match_type": "tavily",
+                    "title": "“Sorry Bhai is a clean, fun and romantic film with an interesting twist.” -Sanjay Suri | BollySpice.com – The latest movies, interviews in Bollywood",
+                    "url": "https://bollyspice.com/sorry-bhai-is-a-clean-fun-and-romantic-film-with-an-interesting-twist-sanjay-suri",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 18,
+                    "match_type": "tavily",
+                    "title": "Main Tera Hero Movie Review | BollySpice.com – The latest movies, interviews in Bollywood",
+                    "url": "https://bollyspice.com/main-tera-hero-movie-review",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 19,
+                    "match_type": "tavily",
+                    "title": "A new melodious song ‘Tera Mera Saath’ from Do Deewane Seher Mein out now! | BollySpice.com – The latest movies, interviews in Bollywood",
+                    "url": "https://bollyspice.com/a-new-melodious-song-tera-mera-saath-from-do-deewane-seher-mein-out-now",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                }
+            ]
         },
         {
             "publisher_id": "business-standard",
             "publisher_name": "Business Standard",
-            "results": []
+            "results": [
+                {
+                    "rank": 1,
+                    "match_type": "ddgs-specific",
+                    "title": "Ramayana to Dhurandhar 2: 10 Indian films that ruled 2026 box ...",
+                    "url": "https://www.business-standard.com/entertainment/india-s-10-highest-grossing-films-of-2026-ramayana-dhurandhar-2-to-jailer-2-nc-126122100412_1.html",
+                    "timestamp": "2026-12-28T16:27:39.827869+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-specific",
+                    "title": "Lights, camera, comeback - and the great attention scramble ...",
+                    "url": "https://www.business-standard.com/entertainment/lights-camera-comeback-and-the-great-attention-scramble-of-2026-126122500706_1.html",
+                    "timestamp": "2026-12-28T16:27:39.827869+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-specific",
+                    "title": "Cybersecurity in 2026: How AI, scams and cyberattacks eroded ...",
+                    "url": "https://www.business-standard.com/technology/tech-news/cybersecurity-in-2026-how-ai-scams-and-cyberattacks-eroded-digital-trust-126122200829_1.html",
+                    "timestamp": "2026-12-28T16:27:39.827869+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-specific",
+                    "title": "Dubai under fire in 2026: Why Indian workers, students still ...",
+                    "url": "https://www.business-standard.com/immigration/dubai-under-fire-in-2026-why-indian-workers-students-still-trust-the-uae-126122100683_1.html",
+                    "timestamp": "2026-12-28T16:27:39.827869+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-specific",
+                    "title": "Box-office bonanza: 2026 may be best year for Indian movie ...",
+                    "url": "https://www.business-standard.com/industry/news/box-office-bonanza-2026-may-be-best-year-for-indian-movie-business-126071701241_1.html",
+                    "timestamp": "2026-12-28T16:27:39.827869+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-specific",
+                    "title": "GTA VI arrives after 13 years, unlocking a business world ...",
+                    "url": "https://www.business-standard.com/technology/tech-news/gta-vi-arrives-after-13-years-unlocking-a-business-world-beyond-gaming-126111800950_1.html",
+                    "timestamp": "2026-12-28T16:27:39.827869+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-specific",
+                    "title": "Dhurandhar 2 box office collection day 8: Ranveer's film ...",
+                    "url": "https://www.business-standard.com/entertainment/dhurandhar-2-box-office-collection-day-8-ranveer-s-film-crosses-600-cr-in-india-nc-126032600768_1.html",
+                    "timestamp": "2026-12-28T16:27:39.827869+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-generic",
+                    "title": "Airtel overtakes HDFC Bank to become India's most valuable ...",
+                    "url": "https://www.business-standard.com/companies/news/airtel-overtakes-hdfc-bank-to-become-india-s-most-valuable-brand-kantar-126111901500_1.html",
+                    "timestamp": "2026-12-28T16:27:39.827869+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-generic",
+                    "title": "Criminal mastermind or maths whizz? How AI confounded us all ...",
+                    "url": "https://www.business-standard.com/technology/tech-news/criminal-mastermind-or-maths-whizz-how-ai-confounded-us-all-in-2026-126122600011_1.html",
+                    "timestamp": "2026-12-28T16:27:39.827869+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-generic",
+                    "title": "Infosys, TCS new H-1B approvals jump in FY26, but ...",
+                    "url": "https://www.business-standard.com/industry/news/infosys-tcs-new-h-1b-approvals-jump-in-fy26-but-registrations-fall-90-126122600268_1.html",
+                    "timestamp": "2026-12-28T16:27:39.827869+00:00",
+                    "is_review": "N"
+                }
+            ]
         },
         {
             "publisher_id": "cinema-express",
@@ -118,7 +522,96 @@
         {
             "publisher_id": "cinetales",
             "publisher_name": "Cinetales",
-            "results": []
+            "results": [
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-specific",
+                    "title": "Bihu Attack Movie Review: A Thoughtful Take On Extremism And ...",
+                    "url": "https://www.cine-tales.com/bihu-attack-movie-review-arbaaz-daisy-hiten/",
+                    "timestamp": "2026-12-28T16:27:49.129588+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-specific",
+                    "title": "Ramayana Part 1 Movie Review: Ranbir Kapoor Shines, Yash ...",
+                    "url": "https://www.cine-tales.com/ramayana-part-1-movie-review-ranbir-kapoor-yash/",
+                    "timestamp": "2026-12-28T16:27:49.129588+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-specific",
+                    "title": "Bhabiji Ghar Par Hain Trailer Review: Shubhangi Atre, Aasif ...",
+                    "url": "https://www.cine-tales.com/bhabiji-ghar-par-hain-movie-trailer-review/",
+                    "timestamp": "2026-12-28T16:27:49.129588+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-specific",
+                    "title": "Haiwaan Movie Review: Saif Ali Khan And Akshay Kumar Elevate ...",
+                    "url": "https://www.cine-tales.com/haiwaan-movie-review-saif-ali-khan-akshay-kumar/",
+                    "timestamp": "2026-12-28T16:27:49.129588+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-specific",
+                    "title": "Brahmastra Review: Ranbir Kapoor Alia Bhatt’s Astraverse Is A ...",
+                    "url": "https://www.cine-tales.com/brahmastra-review-ranbir-kapoor-alia-bhatt/",
+                    "timestamp": "2026-12-28T16:27:49.129588+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-specific",
+                    "title": "Tum Mere Ho Movie Review: Gurmeet Choudhary And Isha Malviya ...",
+                    "url": "https://www.cine-tales.com/tum-mere-ho-movie-review-gurmeet-choudhary-isha/",
+                    "timestamp": "2026-12-28T16:27:49.129588+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-generic",
+                    "title": "Tera Kya Hoga Lovely (TKHL) Movie Review: Ileana D’Cruz ...",
+                    "url": "https://www.cine-tales.com/tera-kya-hoga-lovely-tkhl-movie-review/",
+                    "timestamp": "2026-12-28T16:27:49.129588+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-generic",
+                    "title": "Ye Prem Mol Liya Movie Review: Ayushmann Khurrana And ...",
+                    "url": "https://www.cine-tales.com/ye-prem-mol-liya-movie-review-sooraj-barjatya/",
+                    "timestamp": "2026-12-28T16:27:49.129588+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-generic",
+                    "title": "Tauba Tera Jalwa Movie Review: An Entertaining Film Filled ...",
+                    "url": "https://www.cine-tales.com/tauba-tera-jalwa-movie-review/",
+                    "timestamp": "2026-12-28T16:27:49.129588+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-generic",
+                    "title": "Jhaad Phoonk Movie Review: Sumbul Touqeer Khan And Yashpal ...",
+                    "url": "https://www.cine-tales.com/jhaad-phoonk-movie-review-jiohotstar/",
+                    "timestamp": "2026-12-28T16:27:49.129588+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-generic",
+                    "title": "Sirf Ek Bandaa Kaafi Hai Review: This Courtroom Drama Is An ...",
+                    "url": "https://www.cine-tales.com/sirf-ek-bandaa-kaafi-hai-review-manoj-bajpayee/",
+                    "timestamp": "2026-12-28T16:27:49.129588+00:00",
+                    "is_review": "N"
+                }
+            ]
         },
         {
             "publisher_id": "dainik-bhaskar",
@@ -151,12 +644,182 @@
         {
             "publisher_id": "deccan-chronicle",
             "publisher_name": "Deccan Chronicle",
-            "results": []
+            "results": [
+                {
+                    "rank": 1,
+                    "match_type": "ddgs-specific",
+                    "title": "Adarsha Kutumbham Review: A Disappointing Mix of Family & Crime",
+                    "url": "https://www.deccanchronicle.com/entertainment/adarsha-kutumbham-review-a-disappointing-mix-of-family-crime-2000251",
+                    "timestamp": "2026-12-28T16:27:53.711219+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-specific",
+                    "title": "Naga Chaitanya's Vrushakarma OTT Release Date - Deccan Chronicle",
+                    "url": "https://www.deccanchronicle.com/entertainment/ott/naga-chaitanyas-vrushakarma-ott-release-date-2016330",
+                    "timestamp": "2026-12-28T16:27:53.711219+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-specific",
+                    "title": "Review: Hai Jawani Toh Ishq Hona Hai Delivers Chaos and Comedy",
+                    "url": "https://www.deccanchronicle.com/entertainment/david-dhawan-delivers-a-colourful-comedy-packed-with-chaos-and-laughter-1961514",
+                    "timestamp": "2026-12-28T16:27:53.711219+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-specific",
+                    "title": "Hanuman Ansh Review:A Cinematic Journey of Introspection ...",
+                    "url": "https://www.deccanchronicle.com/entertainment/hanuman-ansh-review-a-cinematic-experience-that-encourages-introspection-faith-inner-peace-1975200",
+                    "timestamp": "2026-12-28T16:27:53.711219+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-specific",
+                    "title": "King Movie Review: Shah Rukh Khan Rules the Screen, But Story ...",
+                    "url": "https://www.deccanchronicle.com/entertainment/king-movie-review-shah-rukh-khan-rules-the-screen-but-story-falls-short-2017090",
+                    "timestamp": "2026-12-28T16:27:53.711219+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-specific",
+                    "title": "Bhogi’s Portrayal Of Chinnamasta Devi Triggers Debate Over ...",
+                    "url": "https://www.deccanchronicle.com/entertainment/tollywood/bhogis-portrayal-of-chinnamasta-devi-triggers-debate-over-divine-imagery-2008759",
+                    "timestamp": "2026-12-28T16:27:53.711219+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-specific",
+                    "title": "Tommy Wirkola On Returning For ‘Violent Night 2’",
+                    "url": "https://www.deccanchronicle.com/entertainment/hollywood/tommy-wirkola-on-returning-for-violent-night-2-2006156",
+                    "timestamp": "2026-12-28T16:27:53.711219+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-generic",
+                    "title": "Biggest Telugu Hits & Flops 2026 - Deccan Chronicle",
+                    "url": "https://www.deccanchronicle.com/tabloid/hyderabad-chronicle/biggest-telugu-hits-flops-2026-2016810",
+                    "timestamp": "2026-12-28T16:27:53.711219+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-generic",
+                    "title": "Mrityunjay Movie Review: An Illogical and Implausible Crime ...",
+                    "url": "https://www.deccanchronicle.com/entertainment/mrityunjay-movie-review-an-illogical-and-implausible-crime-thriller-1941896",
+                    "timestamp": "2026-12-28T16:27:53.711219+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-generic",
+                    "title": "From a 2003 Classic to An 8K Cinematic Experience",
+                    "url": "https://www.deccanchronicle.com/entertainment/bollywood/prasad-corp-restores-rajkumar-hiranis-munna-bhai-mbbs-for-its-theatrical-re-release-2008198",
+                    "timestamp": "2026-12-28T16:27:53.711219+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-generic",
+                    "title": "Chiranjeevi and Kamal Haasan to Make Christmas Special on Netflix",
+                    "url": "https://www.deccanchronicle.com/entertainment/ott/chiranjeevi-and-kamal-haasan-to-make-christmas-special-on-netflix-2016627",
+                    "timestamp": "2026-12-28T16:27:53.711219+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 20,
+                    "match_type": "tavily",
+                    "title": "Tera Intezaar movie review: Even Leone can't salvage it! | Tera Intezaar movie review: Even Leone can't salvage it!",
+                    "url": "https://www.deccanchronicle.com/entertainment/movie-reviews/021217/tera-intezaar-movie-review-even-leone-cant-salvage-it.html",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                }
+            ]
         },
         {
             "publisher_id": "deccan-herald",
             "publisher_name": "Deccan Herald",
-            "results": []
+            "results": [
+                {
+                    "rank": 1,
+                    "match_type": "ddgs-specific",
+                    "title": "'Aakasamlo Oka Tara' movie review: A lighthearted, likeable movie",
+                    "url": "https://www.deccanherald.com/entertainment/aakasamlo-oka-tara-movie-review-a-lighthearted-likeable-movie-4225790",
+                    "timestamp": "2026-12-28T16:28:16.263610+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-specific",
+                    "title": "Eetha movie review: Shraddha Kapoor film is a flat melodrama",
+                    "url": "https://www.deccanherald.com/entertainment/eetha-movie-review-this-tamasha-needs-a-little-less-tamasha-4242127",
+                    "timestamp": "2026-12-28T16:28:16.263610+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-specific",
+                    "title": "'King' movie review: The Christmas gift when Santa hates you",
+                    "url": "https://www.deccanherald.com/entertainment/king-movie-review-the-christmas-gift-when-santa-hates-you-4266801",
+                    "timestamp": "2026-12-28T16:28:16.263610+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-specific",
+                    "title": "'Itihasa: Ramayana Beyond Borders with Shashi Tharoor' review ...",
+                    "url": "https://www.deccanherald.com/entertainment/itihasa-ramayana-beyond-borders-with-shashi-tharoor-review-a-rich-epic-short-on-execution-4250889",
+                    "timestamp": "2026-12-28T16:28:16.263610+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-specific",
+                    "title": "Unaccustomed Earth review: Absorbing Netflix drama about ...",
+                    "url": "https://www.deccanherald.com/entertainment/unaccustomed-earth-webseries-review-absorbing-drama-about-flawed-lives-4259710",
+                    "timestamp": "2026-12-28T16:28:16.263610+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-specific",
+                    "title": "'Naza' documentary review | Investigative journalism at its ...",
+                    "url": "https://www.deccanherald.com/entertainment/naza-documentary-review-investigative-journalism-at-its-finest-4250888",
+                    "timestamp": "2026-12-28T16:28:16.263610+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-specific",
+                    "title": "Raghav Juyal: Actor hits back over NEET-UG paper leak ...",
+                    "url": "https://www.deccanherald.com/entertainment/ask-questions-where-it-matters-raghav-juyal-fires-back-at-journalist-over-neet-ug-paper-leak-row-4086883",
+                    "timestamp": "2026-12-28T16:28:16.263610+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-generic",
+                    "title": "Salman Khan: Actor slams AI and VFX backlash over war drama ...",
+                    "url": "https://www.deccanherald.com/entertainment/focus-on-our-soldiers-not-ai-and-vfx-salman-khan-slams-online-backlash-over-maatrubhumi-may-war-rest-in-peace-4226388",
+                    "timestamp": "2026-12-28T16:28:16.263610+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 17,
+                    "match_type": "tavily",
+                    "title": "Maatrubhumi movie review: Apoorva Lakhia film trades war for Salman Khan aura",
+                    "url": "https://www.deccanherald.com/entertainment/maatrubhumi-may-war-rest-in-peace-movie-review-may-the-screenplay-rest-in-peace-4242418",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                }
+            ]
         },
         {
             "publisher_id": "filmfare",
@@ -175,7 +838,88 @@
         {
             "publisher_id": "firstpost",
             "publisher_name": "Firstpost",
-            "results": []
+            "results": [
+                {
+                    "rank": 1,
+                    "match_type": "ddgs-specific",
+                    "title": "'Bhabiji Ghar Par Hain! Fun On The Run' Movie Review: Ravi ...",
+                    "url": "https://www.firstpost.com/entertainment/bhabiji-ghar-par-hain-fun-on-the-run-movie-review-ravi-kishan-and-aasif-sheikhs-comedy-proves-why-some-things-are-best-left-for-the-small-screen-13976849.html",
+                    "timestamp": "2026-12-28T16:28:20.905328+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-specific",
+                    "title": "'Return of the Jungle' Movie — A heartwarming adventure ...",
+                    "url": "https://www.firstpost.com/entertainment/return-of-the-jungle-movie-review-a-heartwarming-adventure-powered-by-entertainment-and-emotions-14017388.html",
+                    "timestamp": "2026-12-28T16:28:20.905328+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-specific",
+                    "title": "'Hai Jawani To Ishq Hona Hai' Movie Review: David Dhawan ...",
+                    "url": "https://www.firstpost.com/entertainment/hai-jawani-to-ishq-hona-hai-movie-review-david-dhawan-varun-dhawan-reunite-for-one-of-worst-films-of-2026-so-far-14018973.html",
+                    "timestamp": "2026-12-28T16:28:20.905328+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-specific",
+                    "title": "Toxic Movie Review: Yash owns the screen, but ... - Firstpost",
+                    "url": "https://www.firstpost.com/lifestyle/toxic-movie-review-yash-owns-the-screen-but-geetu-mohandas-gets-lost-14040744.html",
+                    "timestamp": "2026-12-28T16:28:20.905328+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-specific",
+                    "title": "Aliya Basu Gayab Hai review: Salim Diwan shines ... - Firstpost",
+                    "url": "https://www.firstpost.com/entertainment/aliya-basu-gayab-hai-review-salim-diwan-shines-in-a-gripping-thriller-with-vinay-pathak-raima-sen-13802716.html",
+                    "timestamp": "2026-12-28T16:28:20.905328+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-specific",
+                    "title": "'Dhurandhar 2', 'Border 2' and 'Main Vaapas Aaunga': The ...",
+                    "url": "https://www.firstpost.com/entertainment/dhurandhar-2-border-2-and-main-vaapas-aaunga-the-success-stories-of-bollywood-in-2026-so-far-14027263.html",
+                    "timestamp": "2026-12-28T16:28:20.905328+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-specific",
+                    "title": "Hrithik Roshan, Alia Bhatt announce new ventures, Rakesh Bedi ...",
+                    "url": "https://www.firstpost.com/entertainment/hrithik-roshan-alia-bhatt-announce-new-ventures-rakesh-bedi-returns-post-dhurandhar-2-wave-heres-what-to-expect-from-prime-videos-2026-slate-13991208.html",
+                    "timestamp": "2026-12-28T16:28:20.905328+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 1,
+                    "match_type": "ddgs-generic",
+                    "title": "'Dhurandhar 2' Movie Review: Ranveer Singh, R. Madhavan ...",
+                    "url": "https://www.firstpost.com/entertainment/ranveer-singhs-dhurandhar-2-movie-review-the-film-gets-sharper-engaging-and-more-entertaining-13990990.html",
+                    "timestamp": "2026-12-28T16:28:20.905328+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-generic",
+                    "title": "King Review: SRK charms, Suhana impresses, but Siddharth ...",
+                    "url": "https://www.firstpost.com/lifestyle/king-review-srk-charms-suhana-impresses-but-siddharth-anands-film-proves-too-tedious-for-its-own-good-14068776.html",
+                    "timestamp": "2026-12-28T16:28:20.905328+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-generic",
+                    "title": "Dhurandhar ending explained: What the post credit scene ...",
+                    "url": "https://www.firstpost.com/entertainment/dhurandhar-ending-post-credit-scene-explained-what-is-the-real-identity-of-ranveer-singhs-hamza-13957342.html",
+                    "timestamp": "2026-12-28T16:28:20.905328+00:00",
+                    "is_review": "N"
+                }
+            ]
         },
         {
             "publisher_id": "free-press-journal",
@@ -218,7 +962,104 @@
         {
             "publisher_id": "hindustan",
             "publisher_name": "Hindustan",
-            "results": []
+            "results": [
+                {
+                    "rank": 1,
+                    "match_type": "ddgs-specific",
+                    "title": "2026 की एक ऐसी फिल्म जिसे बताया गया था फ्लॉप, दूसरे हफ्ते में ...",
+                    "url": "https://www.livehindustan.com/entertainment/bollywood/2026-movie-main-vaapas-aaunga-considered-flop-2nd-week-box-office-collections-changed-everything-201797387714425.html",
+                    "timestamp": "2026-12-28T16:28:25.638506+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-specific",
+                    "title": "Film Reviews in Hindi (मूवी रिव्यू) - Movie Reviews in Hindi ...",
+                    "url": "https://www.livehindustan.com/entertainment/film-review/news",
+                    "timestamp": "2026-12-28T16:28:25.638506+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-specific",
+                    "title": "IIFA Awards 2026 Winners: धुरंधर की आंधी में सब झुके, रणवीर ...",
+                    "url": "https://www.livehindustan.com/entertainment/bollywood/iifa-awards-2026-winners-dhurandhar-wins-maximum-awards-ranveer-singh-aneet-padda-wins-best-actor-actress-awards-201793372370919.html",
+                    "timestamp": "2026-12-28T16:28:25.638506+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-specific",
+                    "title": "Happy Bhai Dooj Wishes 2026: भाई दूज की बधाई के लिए बेस्ट हैं ...",
+                    "url": "https://www.livehindustan.com/astrology/happy-bhai-dooj-wishes-2026-send-these-to-your-brother-and-sister-bhai-dooj-ki-hardik-shubhkamnaye-201794288458938.html",
+                    "timestamp": "2026-12-28T16:28:25.638506+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-specific",
+                    "title": "Haiwaan Review: अक्षय कुमार की ‘हैवान’ देखने से पहले पढ़ें यह ...",
+                    "url": "https://www.livehindustan.com/entertainment/film-review/haiwaan-review-in-hindi-akshay-kumar-saif-ali-khan-crime-thriller-film-with-mohanlal-cameo-201789101227947.html",
+                    "timestamp": "2026-12-28T16:28:25.638506+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-specific",
+                    "title": "OTT: साल 2026 की फिल्म, 25 करोड़ में बनी और कमाए 330.93 करोड़ ...",
+                    "url": "https://www.livehindustan.com/entertainment/web-series/romantic-movie-bethlehem-kudumba-unit-released-in-2026-becam-blockbuster-streaming-on-ott-jiohotstar-201793243937773.html",
+                    "timestamp": "2026-12-28T16:28:25.638506+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-specific",
+                    "title": "Ott Watch : बिहार के बालिका गृह कांड से प्रेरित ये फिल्म ...",
+                    "url": "https://www.livehindustan.com/entertainment/web-series/ott-watch-this-movie-based-on-bihar-shelter-home-will-blow-your-mind-with-7-rating-201794334806025.html",
+                    "timestamp": "2026-12-28T16:28:25.638506+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 1,
+                    "match_type": "ddgs-generic",
+                    "title": "Review: 'मिर्जापुर द मूवी' का रिव्यू, 3 घंटे 15 मिनट का भौकाल ...",
+                    "url": "https://www.livehindustan.com/entertainment/film-review/mirzapur-the-movie-review-in-hindi-know-how-is-kaleen-bhai-munna-tripathi-guddu-pandit-film-201788510874898.html",
+                    "timestamp": "2026-12-28T16:28:25.638506+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-generic",
+                    "title": "Happy New Year: साल 2026 की सबसे बड़ी हॉरर फिल्में, एक ने तो ...",
+                    "url": "https://www.livehindustan.com/entertainment/bollywood/happy-new-year-biggest-horror-films-of-2026-imdb-rating-worldwide-box-office-collection-where-to-watch-on-ott-201798018086507.html",
+                    "timestamp": "2026-12-28T16:28:25.638506+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-generic",
+                    "title": "Bhai Dooj 2026: भाई दूज कब है, 11 या 12 नवंबर? जानें सही ...",
+                    "url": "https://www.livehindustan.com/astrology/bhai-dooj-2026-date-shubh-muhurat-tilak-time-puja-vidhi-and-yama-dwitiya-story-201794199110557.html",
+                    "timestamp": "2026-12-28T16:28:25.638506+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-generic",
+                    "title": "Bhai dooj Muhurat 2026: भाई दूज आज, ये है तिलक करने का सबसे ...",
+                    "url": "https://www.livehindustan.com/astrology/when-is-bhai-dooj-2026-tilak-karne-ka-shubh-muhurat-11-november-ko-manana-kyu-manaye-201794274358348.html",
+                    "timestamp": "2026-12-28T16:28:25.638506+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-generic",
+                    "title": "दादासाहेब फाल्के इंटरनेशनल फिल्म फेस्टिवल 2026 विनर्स लिस्ट ...",
+                    "url": "https://www.livehindustan.com/entertainment/dadasaheb-phalke-international-film-festival-awards-2026-winners-dhurandhar-kantara-chapter-1-samay-raina-check-list-201795230240017.html",
+                    "timestamp": "2026-12-28T16:28:25.638506+00:00",
+                    "is_review": "N"
+                }
+            ]
         },
         {
             "publisher_id": "hindustan-times",
@@ -252,6 +1093,78 @@
                     "title": "Niharika NM shares why ‘Bhai Tera Star Hai’ stood out for her amid today’s comedies",
                     "url": "https://ianslive.in/niharika-nm-shares-why-bhai-tera-star-hai-stood-out-for-her-amid-todays-comedies--20260721154203",
                     "timestamp": "2026-12-28T15:20:32.216232+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 1,
+                    "match_type": "ddgs-specific",
+                    "title": "Kaali Kheti Review: Jackie Shroff Shines in a Rural Horror ...",
+                    "url": "https://ianslive.in/kaali-kheti-review-jackie-shroff-shines-in-a-rural-horror-story-haris-imtiyaz-khan-delivers-a-promising-debut--20261119111416",
+                    "timestamp": "2026-12-28T16:28:30.244814+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-specific",
+                    "title": "Raghav Juyal calls his ‘Bhai Tera Star Hai’ character ...",
+                    "url": "https://ianslive.in/raghav-juyal-calls-his-bhai-tera-star-hai-character-is-unapologetically-over-the-top-endlessly-entertaining--20260709114823",
+                    "timestamp": "2026-12-28T16:28:30.244814+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-specific",
+                    "title": "'Bhai Tera Star Hai' actress Niharika NM reveals why Sai ...",
+                    "url": "https://ianslive.in/bhai-tera-star-hai-actress-niharika-nm-reveals-why-sai-pallavi-inspires-her--20260731155403",
+                    "timestamp": "2026-12-28T16:28:30.244814+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-specific",
+                    "title": "Screening of Bhai Tera Star Hai - ianslive.in",
+                    "url": "https://ianslive.in/webstories/screening-of-bhai-tera-star-hai",
+                    "timestamp": "2026-12-28T16:28:30.244814+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-specific",
+                    "title": "Raghav Juyal, Sanjay Kapoor, Chandan Roy Sanyal to star in ...",
+                    "url": "https://ianslive.in/raghav-juyal-sanjay-kapoor-chandan-roy-sanyal-to-star-in-comic-entertainer-bhai-tera-star-hai--20260707152045",
+                    "timestamp": "2026-12-28T16:28:30.244814+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-specific",
+                    "title": "Raghav Juyal hopes to bring back Govinda-style humour through ...",
+                    "url": "https://ianslive.in/raghav-juyal-hopes-to-bring-back-govinda-style-humour-through-bhai-tera-star-hai--20260723105403",
+                    "timestamp": "2026-12-28T16:28:30.244814+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-generic",
+                    "title": "Sanjay Mishra calls playing Sai Baba in 'Tera Sai’ an ...",
+                    "url": "https://ianslive.in/sanjay-mishra-calls-playing-sai-baba-in-tera-sai-an-emotion-and-responsibility--20261221105702",
+                    "timestamp": "2026-12-28T16:28:30.244814+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 13,
+                    "match_type": "tavily",
+                    "title": "PoK: JAAC says voluntary strike continues, urges people to join protest on July 23",
+                    "url": "https://ianslive.in/pok-jaac-says-voluntary-strike-continues-urges-people-to-join-protest-on-july-23--20260721134310",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 17,
+                    "match_type": "tavily",
+                    "title": "PM Modi, Australian counterpart Albanese hold delegation-level talks in Melbourne",
+                    "url": "https://ianslive.in/pm-modi-australian-counterpart-albanese-hold-delegation-level-talks-in-melbourne--20260709104245",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
                     "is_review": "N"
                 }
             ]
@@ -319,12 +1232,182 @@
         {
             "publisher_id": "lensmen-reviews",
             "publisher_name": "Lensmen Reviews",
-            "results": []
+            "results": [
+                {
+                    "rank": 1,
+                    "match_type": "ddgs-specific",
+                    "title": "Udta Teer Review | This Potential Dhurandhar Antidote Settles ...",
+                    "url": "https://lensmenreviews.com/udta-teer-hindi-movie-review-2026/",
+                    "timestamp": "2026-12-28T16:28:39.361308+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-specific",
+                    "title": "Many Many Happy Returns Review | A Flawed Treatment and a ...",
+                    "url": "https://lensmenreviews.com/many-many-happy-returns-malayalam-movie-review-2026/",
+                    "timestamp": "2026-12-28T16:28:39.361308+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-specific",
+                    "title": "Love Bite Review | The Comedy in This Santhanam Movie Is More ...",
+                    "url": "https://lensmenreviews.com/love-bite-tamil-movie-review-2026/",
+                    "timestamp": "2026-12-28T16:28:39.361308+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-specific",
+                    "title": "Thevar Review | One More Movie That Harris Basheer Would Have ...",
+                    "url": "https://lensmenreviews.com/thevar-malayalam-movie-review-2026/",
+                    "timestamp": "2026-12-28T16:28:39.361308+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-specific",
+                    "title": "Bhishmar Review | East Coast Vijayan, Dhyan, and Vishnu ...",
+                    "url": "https://lensmenreviews.com/bhishmar-malayalam-movie-review-2026/",
+                    "timestamp": "2026-12-28T16:28:39.361308+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-specific",
+                    "title": "Dhurandhar: The Revenge Review | Aditya Dhar’s Masterclass in ...",
+                    "url": "https://lensmenreviews.com/dhurandhar-2-the-revenge-hindi-movie-review-2026/",
+                    "timestamp": "2026-12-28T16:28:39.361308+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-specific",
+                    "title": "Gunmaaster G9 Review | Emraan Hashmi’s Wannabe Rajinikanth ...",
+                    "url": "https://lensmenreviews.com/gunmaaster-g9-hindi-movie-review-2026/",
+                    "timestamp": "2026-12-28T16:28:39.361308+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-generic",
+                    "title": "Maatrubhumi Review | Chinese Army Joins the Elite List of ...",
+                    "url": "https://lensmenreviews.com/maatrubhumi-may-war-rest-in-peace-hindi-movie-review-2026/",
+                    "timestamp": "2026-12-28T16:28:39.361308+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-generic",
+                    "title": "King Review | Siddharth Anand’s Film Is the Movie Equivalent ...",
+                    "url": "https://lensmenreviews.com/king-hinid-movie-review-2026/",
+                    "timestamp": "2026-12-28T16:28:39.361308+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-generic",
+                    "title": "Bouma Review | This Gothic Thriller Is a Mix of Generic Beats ...",
+                    "url": "https://lensmenreviews.com/bouma-malayalam-movie-review-2026/",
+                    "timestamp": "2026-12-28T16:28:39.361308+00:00",
+                    "is_review": "N"
+                }
+            ]
         },
         {
             "publisher_id": "lokmat",
             "publisher_name": "Lokmat",
-            "results": []
+            "results": [
+                {
+                    "rank": 1,
+                    "match_type": "ddgs-specific",
+                    "title": "Bollywood & Marathi Movie Reviews | Expert Reviews & Box ...",
+                    "url": "https://www.lokmat.com/filmy/reviews/",
+                    "timestamp": "2026-12-28T16:28:43.990811+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-specific",
+                    "title": "इंटिमेट सीनमुळे चित्रपटाची ऑफर नाकारली अन्...; बॉलिवूड ...",
+                    "url": "https://www.lokmat.com/filmy/bollywood/bhai-tera-star-hai-movie-fame-niharika-nm-reveals-about-rejecting-films-because-intimate-scene-says-a-a991/",
+                    "timestamp": "2026-12-28T16:28:43.990811+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-specific",
+                    "title": "\"त्या अभिनेत्यामुळे मला चित्रपटातून काढलं...\" राघव जुयालने ...",
+                    "url": "https://www.lokmat.com/filmy/bollywood/bhai-tera-star-hai-fame-actor-raghav-juyal-reveals-once-he-was-removed-from-a-film-because-hero-demand-shares-her-experience-a-a991/",
+                    "timestamp": "2026-12-28T16:28:43.990811+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-specific",
+                    "title": "अनुष्का शर्माचा 'चकदा एक्सप्रेस' झाला डबाबंद? सिनेमातील ...",
+                    "url": "https://www.lokmat.com/filmy/bollywood/actor-dibyendu-bhattacharya-talks-about-anushka-sharma-starrer-chakda-express-movie-jhulan-goswami-biopic-a-a945/",
+                    "timestamp": "2026-12-28T16:28:43.990811+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-specific",
+                    "title": "प्रसिद्ध अभिनेत्रीने सांगितलं इंडस्ट्रीतलं वास्तव, म्हणाली ...",
+                    "url": "https://www.lokmat.com/filmy/bollywood/actress-nauheed-cyrusi-talks-about-reality-of-the-film-industry-why-she-is-not-doing-films-a-a945/",
+                    "timestamp": "2026-12-28T16:28:43.990811+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-specific",
+                    "title": "थंडबस्त्यात गेला अनुष्का शर्माचा 'चकदा एक्सप्रेस' सिनेमा ...",
+                    "url": "https://www.lokmat.com/filmy/bollywood/anushka-sharmas-chakda-express-goes-on-hiatus-renuka-shahane-said-i-was-shocked-a-a603/",
+                    "timestamp": "2026-12-28T16:28:43.990811+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-specific",
+                    "title": "\"नोटबंदी नंतरही पुलवामा हल्ला झाला...\", 'धुरंधर २ ...",
+                    "url": "https://www.lokmat.com/filmy/bollywood/dhurandhar-2-bollywood-singer-vishal-dadlani-critisized-aditya-dhar-said-demonization-did-not-stop-terror-attack-a-a971/",
+                    "timestamp": "2026-12-28T16:28:43.990811+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 1,
+                    "match_type": "ddgs-generic",
+                    "title": "Tera Intezaar Movie Review:भरकटलेल्या कथेत फक्त सनी लिओनीचा ...Shoaib Akhtar On India U19 Over Aggressive Celebrations ...प्रसिद्ध अभिनेत्रीने सांगितलं इंडस्ट्रीतलं वास्तव, म्हणाली ...Bollywood & Marathi Movie Reviews | Expert Reviews & Box ...अनुष्का शर्माचा 'चकदा एक्सप्रेस' झाला डबाबंद? सिनेमातील ...",
+                    "url": "https://www.lokmat.com/filmy/reviews/tera-intezaar-movie-review-only-sunny-leones-wonders-in-the-lost-stories/",
+                    "timestamp": "2026-12-28T16:28:43.990811+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-generic",
+                    "title": "Shoaib Akhtar On India U19 Over Aggressive Celebrations ...",
+                    "url": "https://www.lokmat.com/cricket/news/u19-asia-cup-2026-pakistan-was-far-superior-shoaib-akhtar-sends-message-to-india-u19-over-aggressive-celebrations-a1004/",
+                    "timestamp": "2026-12-28T16:28:43.990811+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 18,
+                    "match_type": "tavily",
+                    "title": "मुंबईत १० मुलांसोबत एका खोलीत राहिला, वडापाव खाऊन काढले दिवस; देहरादूनचा 'हा' मुलगा गाजवतोय बॉलिवूड - Marathi News | bollywood actor bhai tera star hai movie fame raghav juyal struggle know about her film industry journey | Latest Filmy News at Lokmat.com",
+                    "url": "https://www.lokmat.com/photos/filmy/bollywood-actor-bhai-tera-star-hai-movie-fame-raghav-juyal-struggle-know-about-her-film-industry-journey-a-a991",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 19,
+                    "match_type": "tavily",
+                    "title": "सिनेमा मराठी बातम्या | cinema, Latest News & Live Updates in Marathi | Marathi News (ताज्या मराठी बातम्या) at Lokmat.com",
+                    "url": "https://www.lokmat.com/topics/cinema",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                }
+            ]
         },
         {
             "publisher_id": "mid-day",
@@ -374,6 +1457,86 @@
                     "title": "Bhai Tera Star Hai Twitter review: Raghav Juyal delivers sincere performance; but the movie… | Mint",
                     "url": "https://www.livemint.com/entertainment/bhai-tera-star-hai-twitter-review-raghav-juyal-delivers-sincere-performance-but-the-movie/amp-11785420710380.html",
                     "timestamp": "2026-12-28T15:20:32.216232+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-specific",
+                    "title": "Bhai Dooj 2026 date & time: Check shubh muhurat, history ...",
+                    "url": "https://www.livemint.com/news/trends/bhai-dooj-2026-date-time-check-shubh-muhurat-history-significance-more-11794197050783.html",
+                    "timestamp": "2026-12-28T16:28:53.269376+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-specific",
+                    "title": "‘O.M: Operation Mole’ review: Meandering, generic thriller ...",
+                    "url": "https://www.livemint.com/mint-lounge/art-and-culture/om-operation-mole-review-film-dhanush-sai-pallavi-mammootty-rajkumar-periasamy-11795242705898.html",
+                    "timestamp": "2026-12-28T16:28:53.269376+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-specific",
+                    "title": "Mohammed Shami retires: Star bowler announces ... - Mint",
+                    "url": "https://www.livemint.com/sports/cricket-news/mohammed-shami-retires-star-bowler-announces-retirement-from-test-cricket-in-emotional-instagram-post-11793987583845.html",
+                    "timestamp": "2026-12-28T16:28:53.269376+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-specific",
+                    "title": "‘Ramayana: Part 1’ review: Cautious storytelling on an epic ...",
+                    "url": "https://www.livemint.com/mint-lounge/art-and-culture/ramayana-part-1-film-review-ranbir-kapoor-yash-sai-pallavi-nitesh-tiwari-epic-11793865066464.html",
+                    "timestamp": "2026-12-28T16:28:53.269376+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-specific",
+                    "title": "Bhai Dooj 2026: 6 financial gifts you as a brother can gift ...",
+                    "url": "https://www.livemint.com/money/personal-finance/bhai-dooj-2026-6-financial-gifts-you-as-a-brother-can-gift-to-your-sister-on-diwali-to-make-her-financially-stronger-11794140816076.html",
+                    "timestamp": "2026-12-28T16:28:53.269376+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-specific",
+                    "title": "Grand Theft Auto 6 review out: Biggest disappointment in ...",
+                    "url": "https://www.livemint.com/news/trends/grand-theft-auto-6-review-out-biggest-disappointment-in-gaming-history-netizens-says-gta-5-was-better-after-13-years-11795025488336.html",
+                    "timestamp": "2026-12-28T16:28:53.269376+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-generic",
+                    "title": "‘Prahaar’ review: Legal drama is overwhelmed by the larger ...",
+                    "url": "https://www.livemint.com/mint-lounge/art-and-culture/prahaar-film-review-rajkummar-rao-wamiqa-gabbi-mumbai-terror-attacks-11792213343666.html",
+                    "timestamp": "2026-12-28T16:28:53.269376+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-generic",
+                    "title": "Tu Meri Main Tera Main Tera Tu Meri review: कार्तिक आर्यन और ...",
+                    "url": "https://www.livemint.com/hindi/trends/know-about-kartik-aaryan-and-ananya-panday-film-tu-meri-main-tera-main-tera-tu-meri-movie-review-241766650400586.html",
+                    "timestamp": "2026-12-28T16:28:53.269376+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-generic",
+                    "title": "Film Review | Main Tera Hero",
+                    "url": "https://www.livemint.com/Leisure/DKrFAfAOWUUIQ6ezT0q9KO/Film-Review--Main-Tera-Hero.html",
+                    "timestamp": "2026-12-28T16:28:53.269376+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-generic",
+                    "title": "Miss Universe India controversy: Anushri Satavlekar alleges ...",
+                    "url": "https://www.livemint.com/news/trends/miss-universe-india-controversy-anushri-satavlekar-alleges-pageant-was-planned-nikhil-anand-responds-11794052087264.html",
+                    "timestamp": "2026-12-28T16:28:53.269376+00:00",
                     "is_review": "N"
                 }
             ]
@@ -531,7 +1694,176 @@
         {
             "publisher_id": "outlook",
             "publisher_name": "Outlook",
-            "results": []
+            "results": [
+                {
+                    "rank": 1,
+                    "match_type": "ddgs-specific",
+                    "title": "Bhai Tera Star Hai First Look: Raghav Juyal's New Film ...",
+                    "url": "https://www.outlookindia.com/art-entertainment/bhai-tera-star-hai-first-look-raghav-juyals-bollywood-dreamer-ajay-singh-shines-in-london-set-entertainer",
+                    "timestamp": "2026-12-28T16:29:02.431484+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-specific",
+                    "title": "Bhai Tera Star Hai Trailer: Raghav Juyal Stars in New Comedy ...",
+                    "url": "https://www.outlookindia.com/art-entertainment/bhai-tera-star-hai-trailer-raghav-juyal-stars-in-new-comedy",
+                    "timestamp": "2026-12-28T16:29:02.431484+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-specific",
+                    "title": "Dhurandhar: The Revenge Review | Aditya Dhar’s Bloated Spy ...",
+                    "url": "https://www.outlookindia.com/art-entertainment/movie-review/dhurandhar-the-revenge-review-aditya-dhars-bloated-spy-sequel-centring-ranveer-singh-is-more-jingoist-than-thou",
+                    "timestamp": "2026-12-28T16:29:02.431484+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-specific",
+                    "title": "Yeh Prem Mol Liya Review | Sooraj Barjatya’s Progressive ...",
+                    "url": "https://www.outlookindia.com/art-entertainment/movie-review/yeh-prem-mol-liya-review-sooraj-barjatyas-progressive-premise-is-undone-by-old-fashioned-family-values",
+                    "timestamp": "2026-12-28T16:29:02.431484+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-specific",
+                    "title": "Patriot Review | Mammootty-Mohanlal Anchor A Slick, High ...",
+                    "url": "https://www.outlookindia.com/art-entertainment/movie-review/patriot-review-mammootty-mohanlal-anchor-a-slick-high-stakes-data-invasion-spy-thriller",
+                    "timestamp": "2026-12-28T16:29:02.431484+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-specific",
+                    "title": "India's BIS Game Age Rating Standard: What It Means | Outlook ...",
+                    "url": "https://respawn.outlookindia.com/gaming/gaming-originals/indias-first-game-rating-standard-real-need-or-overreach",
+                    "timestamp": "2026-12-28T16:29:02.431484+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-specific",
+                    "title": "Dhurandhar: The Revenge: International Critics Slam Ranveer ...",
+                    "url": "https://www.outlookindia.com/art-entertainment/dhurandhar-the-revenge-international-critics-slam-ranveer-singhs-film",
+                    "timestamp": "2026-12-28T16:29:02.431484+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-generic",
+                    "title": "Bhai Dooj 2026: Festive Fashion Trends Inspired By Celebrity ...",
+                    "url": "https://luxe.outlookindia.com/people/bhai-dooj-2026-festive-fashion-trends-inspired-by-celebrity-style",
+                    "timestamp": "2026-12-28T16:29:02.431484+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-generic",
+                    "title": "John Abraham Turns 54: How Bollywood's Fittest Star Defines ...",
+                    "url": "https://luxe.outlookindia.com/fashion-beauty/couture/john-abraham-turns-54-how-bollywoods-fittest-star-defines-ageless-style",
+                    "timestamp": "2026-12-28T16:29:02.431484+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-generic",
+                    "title": "BTS Comeback 2026: New Album Release and Global World Tour ...",
+                    "url": "https://respawn.outlookindia.com/pop-culture/pop-culture-news/bts-comeback-2026-full-length-album-massive-world-tour-confirmed",
+                    "timestamp": "2026-12-28T16:29:02.431484+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-generic",
+                    "title": "BTS Arirang 2026 World Tour to Gross $1 Billion | Outlook Respawn",
+                    "url": "https://respawn.outlookindia.com/pop-culture/pop-culture-news/bts-arirang-tour-everything-we-know-about-the-1-billion-comeback",
+                    "timestamp": "2026-12-28T16:29:02.431484+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-generic",
+                    "title": "Udta Teer Movie Review: Ayushmann Khurrana’s Spy Comedy ...",
+                    "url": "https://www.outlookindia.com/art-entertainment/movie-review/udta-teer-review-ayushmann-khurranas-film-makes-light-of-an-identity-crisis",
+                    "timestamp": "2026-12-28T16:29:02.431484+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 8,
+                    "match_type": "tavily",
+                    "title": "Welcome To The Jungle Review | Akshay Kumar-Led Loudest Comedy Is Equal Parts Funny and Frustrating | Outlook India",
+                    "url": "https://www.outlookindia.com/art-entertainment/movie-review/welcome-to-the-jungle-movie-review",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 9,
+                    "match_type": "tavily",
+                    "title": "Sanjay Kapoor | Latest News, Updates & Articles on Sanjay Kapoor - Outlook India",
+                    "url": "https://www.outlookindia.com/topic/sanjay-kapoor",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 10,
+                    "match_type": "tavily",
+                    "title": "Raghav Juyal | Latest News, Updates & Articles on Raghav Juyal - Outlook India",
+                    "url": "https://www.outlookindia.com/topic/raghav-juyal",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 11,
+                    "match_type": "tavily",
+                    "title": "The Beginnings Of Dev Anand: Experimental, Debonair With A Streak Of Protest | Outlook India",
+                    "url": "https://www.outlookindia.com/art-entertainment/the-beginnings-of-dev-anand-experimental-debonair-with-a-streak-of-protest",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 12,
+                    "match_type": "tavily",
+                    "title": "From Housewives to Heroes: Celebrating Women's Day 2024 in Bollywood Movies | Outlook India",
+                    "url": "https://www.outlookindia.com/brand-studio/womens-day-2024-celebrating-the-change-from-housewives-to-heroes-in-bollywood-movies",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 14,
+                    "match_type": "tavily",
+                    "title": "Obsession Star Michael Johnston Circling The Mummy 4 | Outlook India",
+                    "url": "https://www.outlookindia.com/art-entertainment/hollywood/obsession-star-michael-johnston-circling-the-mummy-4",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 15,
+                    "match_type": "tavily",
+                    "title": "Gurudwaras Screen Diljit Dosanjh's Satluj After ZEE5 Takedown | Outlook India",
+                    "url": "https://www.outlookindia.com/art-entertainment/satluj-sikh-institutions-organise-gurudwara-screenings-of-diljit-dosanjhs-film-across-five-states",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 16,
+                    "match_type": "tavily",
+                    "title": "Bhumi Pednekar On 'Animal': I Don't Enjoy Hyper-Masculine Films | Outlook India",
+                    "url": "https://www.outlookindia.com/art-entertainment/bhakshak-star-bhumi-pednekar-on-sandeep-reddy-vangas-animal-i-dont-enjoy-hyper-masculine-films",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 20,
+                    "match_type": "tavily",
+                    "title": "All About Ma Dong-seok, The Korean Actor Rumoured To Play Villain In Prabhas' 'Spirit' | Outlook India",
+                    "url": "https://www.outlookindia.com/art-entertainment/south-cinema/everything-you-need-to-know-about-ma-dong-seok-the-korean-actor-rumoured-to-play-villain-in-prabhas-spirit",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                }
+            ]
         },
         {
             "publisher_id": "peepingmoon",
@@ -551,6 +1883,134 @@
                     "title": "‘Bhai Tera Star Hai’ Trailer Out Now: Raghav Juyal Brings Comedy And Chaos To The Big Screen",
                     "url": "https://www.peepingmoon.com/entertainment-news/news/82168/Bhai-Tera-Star-Hai-Trailer-Out-Now-Raghav-Juyal-Brings-Comedy-And-Chaos-To-The-Big-Screen.html",
                     "timestamp": "2026-12-28T15:20:32.216232+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-specific",
+                    "title": "Raghav Juyal’s Bhai Tera Star Hai Trailer to Release Tomorrow",
+                    "url": "https://www.peepingmoon.com/entertainment-news/news/82166/Raghav-Juyals-Bhai-Tera-Star-Hai-Trailer-to-Release-Tomorrow.html",
+                    "timestamp": "2026-12-28T16:29:11.770011+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-specific",
+                    "title": "RAGHAV JUYAL LED COMEDY BHAI TERA STAR HAI GOES ON FLOORS IN ...",
+                    "url": "https://www.peepingmoon.com/entertainment-news/news/81656/RAGHAV-JUYAL-LED-COMEDY-BHAI-TERA-STAR-HAI-GOES-ON-FLOORS-IN-LONDON.html",
+                    "timestamp": "2026-12-28T16:29:11.770011+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-specific",
+                    "title": "’Bhai Tera Star Hai’ introduces its vibrant ensemble cast ...",
+                    "url": "https://www.peepingmoon.com/entertainment-news/news/82162/Bhai-Tera-Star-Hai-introduces-its-vibrant-ensemble-cast-featuring-Raghav-Juyal-Sanjay-Kapoor-Barkha-Singh-and-more.html",
+                    "timestamp": "2026-12-28T16:29:11.770011+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-specific",
+                    "title": "Vivek B Agrawal Unveil First Poster of Bhai Tera Star Hai ...",
+                    "url": "https://www.peepingmoon.com/entertainment-news/news/82130/Vivek-B-Agrawal-Unveil-First-Poster-of-Bhai-Tera-Star-Hai-Talent-Loading.html",
+                    "timestamp": "2026-12-28T16:29:11.770011+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-specific",
+                    "title": "Raghav Juyal promises an entertaining ride with his most ...",
+                    "url": "https://www.peepingmoon.com/entertainment-news/news/82148/Raghav-Juyal-promises-an-entertaining-ride-with-his-most-delightfully-delusional-character-directed-by-Vivek-B-Agrawal-Bhai-Tera-Star-Hai-teaser-out-now.html",
+                    "timestamp": "2026-12-28T16:29:11.770011+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "tavily",
+                    "title": "The monsoon just found its anthem! ‘Aankhon Se Tune 2.0’ from Bhai Tera Star Hai revives a timeless classic with a fresh romantic twist",
+                    "url": "https://www.peepingmoon.com/entertainment-news/news/82198/The-monsoon-just-found-its-anthem-Aankhon-Se-Tune--from-Bhai-Tera-Star-Hai-revives-a-timeless-classic-with-a-fresh-romantic-twist.html",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 8,
+                    "match_type": "tavily",
+                    "title": "Niki Walia On Reuniting With Sanjay Kapoor In Bhai Tera Star Hai: 'He's One Of The Most Fun Co-stars To Work With'",
+                    "url": "https://www.peepingmoon.com/entertainment-news/news/82232/Niki-Walia-On-Reuniting-With-Sanjay-Kapoor-In-Bhai-Tera-Star-Hai-Hes-One-Of-The-Most-Fun-Co-stars-To-Work-With.html",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 10,
+                    "match_type": "tavily",
+                    "title": "Women’s Day Special: Taapsee Pannu - The Fearless Force Redefining Womanhood",
+                    "url": "https://www.peepingmoon.com/entertainment-news/news/81668/Womens-Day-Special-Taapsee-Pannu-The-Fearless-Force-Redefining-Womanhood.html",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 13,
+                    "match_type": "tavily",
+                    "title": "-bollywood-buzz",
+                    "url": "https://www.peepingmoon.com/tag/-bollywood-buzz",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 14,
+                    "match_type": "tavily",
+                    "title": "Bollywood News, Entertainment News, TV News and Gossip - peepingmoon.com",
+                    "url": "https://www.peepingmoon.com/author/Tanmayi_Savadi/6304",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 15,
+                    "match_type": "tavily",
+                    "title": "Govinda Naam Mera Review: Vicky Kaushal, Kiara Advani and Bhumi Pednekar serve a crackling entertainer with unforeseen twists and turns",
+                    "url": "https://www.peepingmoon.com/webcast-reviews/news/67608/Govinda-Naam-Mera-Review-Vicky-Kaushal-Kiara-Advani-and-Bhumi-Pednekar-serve-a-crackling-entertainer-with-unforeseen-twists-and-turns.html",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 16,
+                    "match_type": "tavily",
+                    "title": "10 years of Akshay Kumar, Riteish Deshmukh and Sajid Khan's Housefull - Sajid Nadiadwala's blockbuster franchise that has lived on",
+                    "url": "https://www.peepingmoon.com/featured/news/44295/-years-of-Akshay-Kumar-Riteish-Deshmukh-and-Sajid-Khans-Housefull-Sajid-Nadiadwalas-blockbuster-franchise-that-has-lived-on.html",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 17,
+                    "match_type": "tavily",
+                    "title": "Asur 2 Review: Arshad Warsi and Barun Sobti's mythology-infused thriller shocks, satisfies and captivates with its complexity",
+                    "url": "https://www.peepingmoon.com/webcast-reviews/news/70529/Asur-Review-Arshad-Warsi-and-Barun-Sobtis-mythology-infused-thriller-shocks-satisfies-and-captivates-with-its-complexity.html",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 18,
+                    "match_type": "tavily",
+                    "title": "Richard Madden may replace Daniel Craig to play James Bond",
+                    "url": "https://www.peepingmoon.com/news/news/25652/Richard-Madden-may-replace-Daniel-Craig-to-play-James-Bond.html",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 19,
+                    "match_type": "tavily",
+                    "title": "Alia Bhatt: The unstoppable content queen of bollywood set to thrill audiences with her bold role in 'Jigra'",
+                    "url": "https://www.peepingmoon.com/featured/news/78492/Alia-Bhatt-The-unstoppable-content-queen-of-bollywood-set-to-thrill-audiences-with-her-bold-role-in-Jigra.html",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 20,
+                    "match_type": "tavily",
+                    "title": "Smriti Irani to become 'saas', daughter Shanelle Irani gets engaged to Arjun Bhalla",
+                    "url": "https://www.peepingmoon.com/entertainment-news/news/61154/Smriti-Irani-to-become-saas-daughter-ShanelleIrani-gets-engaged-to-Arjun-Bhalla.html",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
                     "is_review": "N"
                 }
             ]
@@ -602,12 +2062,158 @@
         {
             "publisher_id": "south-asian-herald",
             "publisher_name": "South Asian Herald",
-            "results": []
+            "results": [
+                {
+                    "rank": 1,
+                    "match_type": "ddgs-specific",
+                    "title": "Film Review: Udta Teer Heads Straight to its Target of ...",
+                    "url": "https://southasianherald.com/film-review-udta-teer-heads-straight-to-its-target-of-amusing-audiences/",
+                    "timestamp": "2026-12-28T16:29:25.425216+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-specific",
+                    "title": "Film Review: Does Awarapan 2 Confirm That the Dark Hero is ...",
+                    "url": "https://southasianherald.com/film-review-does-awarapan-2-confirm-that-the-dark-hero-is-the-new-box-office-dependable/",
+                    "timestamp": "2026-12-28T16:29:25.425216+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-specific",
+                    "title": "Film Review: Eetha Scores in Its Depiction of Marathi Culture",
+                    "url": "https://southasianherald.com/film-review-eetha-scores-in-its-depiction-of-marathi-culture/",
+                    "timestamp": "2026-12-28T16:29:25.425216+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-specific",
+                    "title": "Film Review: \"Nagabandham\" The Secret Treasure Makes Up in ...",
+                    "url": "https://southasianherald.com/film-review-nagabandham-the-secret-treasure-makes-up-in-scale-and-dedication-for-its-overlong-length/",
+                    "timestamp": "2026-12-28T16:29:25.425216+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-specific",
+                    "title": "Film Review: Dalimb is a Bizarre Thriller - South Asian Herald",
+                    "url": "https://southasianherald.com/film-review-dalimb-is-a-bizarre-thriller/",
+                    "timestamp": "2026-12-28T16:29:25.425216+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-specific",
+                    "title": "Film Review: Yeh Prem Mol Liya is a Sweet and Progressive ...",
+                    "url": "https://southasianherald.com/film-review-yeh-prem-mol-liya-is-a-sweet-and-progressive-drama-that-gets-unreal-in-places/",
+                    "timestamp": "2026-12-28T16:29:25.425216+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-specific",
+                    "title": "Film Review: Alpha is a Mixed Bag of Thrills and Fantasy",
+                    "url": "https://southasianherald.com/film-review-alpha-is-a-mixed-bag-of-thrills-and-fantasy/",
+                    "timestamp": "2026-12-28T16:29:25.425216+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-generic",
+                    "title": "Film Review: Afratafri (Marathi) is About Relationships ...",
+                    "url": "https://southasianherald.com/film-review-afratafri-marathi-is-about-relationships-moneys-and-the-resultant-chaos/",
+                    "timestamp": "2026-12-28T16:29:25.425216+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-generic",
+                    "title": "Film Review: The Taj Story Investigates, Illustrates ...",
+                    "url": "https://southasianherald.com/film-review-the-taj-story-investigates-illustrates-instructs-but/",
+                    "timestamp": "2026-12-28T16:29:25.425216+00:00",
+                    "is_review": "N"
+                }
+            ]
         },
         {
             "publisher_id": "the-economic-times",
             "publisher_name": "The Economic Times",
-            "results": []
+            "results": [
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-specific",
+                    "title": "Bhai Dooj 2026 Images: Best 40+ wishes, greeting cards, HD ...",
+                    "url": "https://economictimes.indiatimes.com/news/new-updates/bhai-dooj-2026-images-best-40-wishes-greeting-cards-hd-photos-messages-and-greetings-to-share-with-your-siblings/articleshow/135718720.cms",
+                    "timestamp": "2026-12-28T16:29:30.204179+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-specific",
+                    "title": "Bhai Dooj 2026 date and time: When is Bhaiya Dooj? Check ...",
+                    "url": "https://economictimes.indiatimes.com/news/new-updates/bhai-dooj-2026-date-and-time-when-is-bhaiya-dooj-check-shubh-muhurat-tilak-timings-puja-rituals-and-the-story-of-lord-yama-and-yamuna/articleshow/135670100.cms",
+                    "timestamp": "2026-12-28T16:29:30.204179+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-specific",
+                    "title": "Hanuman Ansh made Rs 453 crore at box office, gets two OTT ...",
+                    "url": "https://economictimes.indiatimes.com/magazines/panache/hanuman-ansh-made-rs-453-crore-at-box-office-gets-two-ott-releases-but-its-hero-receives-no-film-offers-why-shobhinaw-satyaa-compares-his-journey-to-shah-rukh-khans-fauji/articleshow/136258222.cms",
+                    "timestamp": "2026-12-28T16:29:30.204179+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-specific",
+                    "title": "Prahaar OTT release and platform details: When and where to ...",
+                    "url": "https://economictimes.indiatimes.com/magazines/panache/prahaar-ott-release-and-platform-details-when-and-where-to-watch-rajkummar-raos-legal-drama-online-after-its-theatrical-run/articleshow/135200962.cms",
+                    "timestamp": "2026-12-28T16:29:30.204179+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-specific",
+                    "title": "Baththa OTT release date announced: When and where to stream ...",
+                    "url": "https://economictimes.indiatimes.com/magazines/panache/baththa-ott-release-date-announced-when-and-where-to-stream-vijay-sethupathis-tamil-comedy-drama/articleshow/135186199.cms",
+                    "timestamp": "2026-12-28T16:29:30.204179+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-generic",
+                    "title": "Experience Dakhni Cuisine at the New Sharief Bhai Flagship ...",
+                    "url": "https://hospitality.economictimes.indiatimes.com/news/restaurants/experience-dakhni-cuisine-at-the-new-sharief-bhai-flagship-store-in-bengaluru/121689522",
+                    "timestamp": "2026-12-28T16:29:30.204179+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-generic",
+                    "title": "Happy Bhai Dooj 2026: 110+ Wishes, Messages, Quotes, Hindi ...",
+                    "url": "https://economictimes.indiatimes.com/astrology/others/happy-bhai-dooj-2026-110-wishes-messages-quotes-hindi-greetings-whatsapp-status-and-instagram-captions-to-share-with-your-brother-and-sister-today/articleshow/135722400.cms",
+                    "timestamp": "2026-12-28T16:29:30.204179+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-generic",
+                    "title": "Bhai Dooj 2026: Traditional Tilak Colours, Meanings and ...",
+                    "url": "https://economictimes.indiatimes.com/astrology/others/bhai-dooj-2026-traditional-tilak-colours-and-their-religious-significance-what-do-red-yellow-and-sandalwood-tilaks-symbolise/articleshow/135489101.cms",
+                    "timestamp": "2026-12-28T16:29:30.204179+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 12,
+                    "match_type": "tavily",
+                    "title": "Meet Bengaluru techie-actress who Avengers Doomday star Chris Hemsworth invited for surfing class. Who is Niharika NM? She once turned down Google job offer - The Economic Times",
+                    "url": "https://economictimes.indiatimes.com/entertainment/bollywood/meet-bengaluru-techie-actress-who-avengers-doomday-star-chris-hemsworth-invited-for-surfing-class-who-is-niharika-nm-she-once-turned-down-google-job-offer/articleshow/136781113.cms",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                }
+            ]
         },
         {
             "publisher_id": "the-federal",
@@ -626,7 +2232,64 @@
         {
             "publisher_id": "the-hindu",
             "publisher_name": "The Hindu",
-            "results": []
+            "results": [
+                {
+                    "rank": 1,
+                    "match_type": "ddgs-specific",
+                    "title": "‘Idhayam Murali’ movie review: Atharvaa and gang charm ...",
+                    "url": "https://www.thehindu.com/entertainment/movies/idhayam-murali-movie-review-atharvaa-and-gang-charm-through-a-breezy-yet-underwritten-film/article71206458.ece",
+                    "timestamp": "2026-12-28T16:29:34.840348+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-specific",
+                    "title": "‘Blast’ movie review: An unlikely family packs a punch in ...",
+                    "url": "https://www.thehindu.com/entertainment/movies/blast-movie-review-arjun-preity-mukundhan-abhirami-ravi-basrur/article71036533.ece",
+                    "timestamp": "2026-12-28T16:29:34.840348+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-specific",
+                    "title": "Ba****ds of Bollywood Review: Aryan Khan’s Hollow Satire",
+                    "url": "https://frontline.thehindu.com/columns/bads-bollywood-aryan-khan-review-shah-rukh-khan/article70092133.ece",
+                    "timestamp": "2026-12-28T16:29:34.840348+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-specific",
+                    "title": "'Bhogi’ movie review: Sharwanand’s revenge drama is all blood ...",
+                    "url": "https://www.thehindu.com/entertainment/movies/bhogi-movie-review-sharwanands-revenge-drama-is-all-blood-and-no-fresh-ideas/article71749830.ece",
+                    "timestamp": "2026-12-28T16:29:34.840348+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-specific",
+                    "title": "‘Baththa’ movie review: Balaji Tharaneetharan returns with a ...",
+                    "url": "https://www.thehindu.com/entertainment/movies/baththa-baththa-review-vijay-sethupathi-balaji-tharaneetharan-delightful-comedy-drama-baththa-tamil-movie/article71532194.ece",
+                    "timestamp": "2026-12-28T16:29:34.840348+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-specific",
+                    "title": "‘O.M Operation Mole’ movie review: Dhanush, Sai Pallavi score ...",
+                    "url": "https://www.thehindu.com/entertainment/movies/om-operation-mole-movie-review-dhanush-mammootty-sai-pallavi-rajkumar-periasamy-sai-abhyankkar/article71723539.ece",
+                    "timestamp": "2026-12-28T16:29:34.840348+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-specific",
+                    "title": "‘Aadarsha Kutumbam-House No.47’ movie review: Venkatesh ...",
+                    "url": "https://www.thehindu.com/entertainment/movies/aadarsha-kutumbam-house-no47-movie-review-venkatesh-anchors-trivikrams-family-drama/article71641841.ece",
+                    "timestamp": "2026-12-28T16:29:34.840348+00:00",
+                    "is_review": "N"
+                }
+            ]
         },
         {
             "publisher_id": "the-indian-express",
@@ -645,12 +2308,166 @@
         {
             "publisher_id": "the-quint",
             "publisher_name": "The Quint",
-            "results": []
+            "results": [
+                {
+                    "rank": 1,
+                    "match_type": "ddgs-specific",
+                    "title": "‘Mere Husband KI Biwi’ Review: A Shadow of the Film It Could ...‘King’ Review: Sizzling SRK Star Worship Lost In A Bloated ...'Daayra' Review: A Powerful Climax Redeems Meghna Gulzar's ...'Accused' Review: A Bafflingly Shoddy MeToo Thriller From Netflix'Maa Behen' Review: Madhuri Dixit, Triptii Dimri Shine in a ...'Hai Jawani Toh Ishq Hona Hai' Review: An Irritating, Unfunny ...Honest Review of Salman Khan’s ‘Radhe’ (Ft. Every Bhai Fan Ever)",
+                    "url": "https://www.thequint.com/entertainment/movie-reviews/mere-husband-ki-biwi-movie-full-film-review-bhumi-pednekar-arjun-kapoor-rakul-preet-singh-mudassir-aziz-comedy",
+                    "timestamp": "2026-12-28T16:29:53.135396+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-specific",
+                    "title": "‘King’ Review: Sizzling SRK Star Worship Lost In A Bloated ...",
+                    "url": "https://www.thequint.com/entertainment/movie-reviews/king-review-shah-rukh-khan-deepika-suhana",
+                    "timestamp": "2026-12-28T16:29:53.135396+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-specific",
+                    "title": "'Daayra' Review: A Powerful Climax Redeems Meghna Gulzar's ...",
+                    "url": "https://www.thequint.com/entertainment/movie-reviews/daayra-review-kareena-kapoor-khan-prithviraj-meghna-gulzar",
+                    "timestamp": "2026-12-28T16:29:53.135396+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-specific",
+                    "title": "'Accused' Review: A Bafflingly Shoddy MeToo Thriller From Netflix",
+                    "url": "https://www.thequint.com/entertainment/movie-reviews/accused-review-konkana-sensharma-pratibha-ranta-netflix",
+                    "timestamp": "2026-12-28T16:29:53.135396+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-specific",
+                    "title": "'Maa Behen' Review: Madhuri Dixit, Triptii Dimri Shine in a ...",
+                    "url": "https://www.thequint.com/entertainment/movie-reviews/maa-behen-review-madhuri-dixit-triptii-dimri-netflix",
+                    "timestamp": "2026-12-28T16:29:53.135396+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-specific",
+                    "title": "'Hai Jawani Toh Ishq Hona Hai' Review: An Irritating, Unfunny ...",
+                    "url": "https://www.thequint.com/entertainment/movie-reviews/hai-jawani-toh-ishq-hona-hai-varun-dhawan-david-dhawan-unfunny",
+                    "timestamp": "2026-12-28T16:29:53.135396+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-specific",
+                    "title": "Honest Review of Salman Khan’s ‘Radhe’ (Ft. Every Bhai Fan Ever)",
+                    "url": "https://www.thequint.com/neon/now-rolling/salman-khan-prabhu-deva-disha-patani-radhe-your-most-wanted-bhai-honest-review",
+                    "timestamp": "2026-12-28T16:29:53.135396+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 1,
+                    "match_type": "ddgs-generic",
+                    "title": "Film review: ‘Tiger Zinda Hai’ Will Make Bhai Fans Cheer ...‘King’ Review: Sizzling SRK Star Worship Lost In A Bloated ...Honest Review of Salman Khan’s ‘Radhe’ (Ft. Every Bhai Fan Ever)Radhe: Your Most Wanted Bhai Full Movie Review: Salman Khan’s ...'Maatrubhoomi' Fails to Capture the Difficult Realities of ...'Daayra' Review: A Powerful Climax Redeems Meghna Gulzar's ...'Raakh' Review: Ali Fazal, Sonali Bendre in a Mystery ...",
+                    "url": "https://www.thequint.com/entertainment/tiger-zinda-hai-film-review",
+                    "timestamp": "2026-12-28T16:29:53.135396+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-generic",
+                    "title": "Radhe: Your Most Wanted Bhai Full Movie Review: Salman Khan’s ...'Maatrubhoomi' Fails to Capture the Difficult Realities of ...'Daayra' Review: A Powerful Climax Redeems Meghna Gulzar's ...'Raakh' Review: Ali Fazal, Sonali Bendre in a Mystery ...",
+                    "url": "https://www.thequint.com/entertainment/movie-reviews/salman-khan-disha-patani-prabhu-deva-radhe-movie-review",
+                    "timestamp": "2026-12-28T16:29:53.135396+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-generic",
+                    "title": "'Raakh' Review: Ali Fazal, Sonali Bendre in a Mystery ...",
+                    "url": "https://www.thequint.com/entertainment/movie-reviews/raakh-amazon-prime-ali-fazal-sonali-bendre-review",
+                    "timestamp": "2026-12-28T16:29:53.135396+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-generic",
+                    "title": "'Maatrubhoomi' Fails to Capture the Difficult Realities of ...",
+                    "url": "https://www.thequint.com/opinion/former-army-officers-review-of-salman-khans-maatrubhumi-fails-to-depict-military-life-in-true-light",
+                    "timestamp": "2026-12-28T16:29:53.135396+00:00",
+                    "is_review": "N"
+                }
+            ]
         },
         {
             "publisher_id": "the-telegraph",
             "publisher_name": "The Telegraph",
-            "results": []
+            "results": [
+                {
+                    "rank": 1,
+                    "match_type": "ddgs-specific",
+                    "title": "We Were Here review | Pranav Bhasin’s quirky short tells a ...",
+                    "url": "https://www.telegraphindia.com/entertainment/pranav-bhasins-quirky-short-tells-a-human-story-in-the-age-of-ai/cid/2193827",
+                    "timestamp": "2026-12-28T16:29:57.800891+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 2,
+                    "match_type": "ddgs-specific",
+                    "title": "Bhai Tera Star Hai trailer | ‘Bhai Tera Star Hai’ trailer ...",
+                    "url": "https://www.telegraphindia.com/entertainment/bhai-tera-star-hai-trailer-raghav-juyal-lands-a-chance-to-play-salman-khans-brother/cid/2169331",
+                    "timestamp": "2026-12-28T16:29:57.800891+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 3,
+                    "match_type": "ddgs-specific",
+                    "title": "Satluj review | ‘Satluj’ review - A powerful reminder that ...",
+                    "url": "https://www.telegraphindia.com/entertainment/satluj-review-a-powerful-reminder-that-democracy-dies-when-accountability-disappears/cid/2168694",
+                    "timestamp": "2026-12-28T16:29:57.800891+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 4,
+                    "match_type": "ddgs-specific",
+                    "title": "‘Akka’ review: Keerthy Suresh, Radhika Apte lead a bloody ...",
+                    "url": "https://www.telegraphindia.com/entertainment/keerthy-suresh-radhika-apte-lead-a-bloody-battle-of-ambition-and-legacy/cid/2187192",
+                    "timestamp": "2026-12-28T16:29:57.800891+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "ddgs-specific",
+                    "title": "Goodbye Mountain | Indrasis Acharya’s film starring Indraneil ...",
+                    "url": "https://www.telegraphindia.com/entertainment/indrasis-acharyas-film-starring-indraneil-sengupta-rituparna-sengupta-deals-with-weight-of-memory-and-regrets/cid/2115230",
+                    "timestamp": "2026-12-28T16:29:57.800891+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 6,
+                    "match_type": "ddgs-specific",
+                    "title": "Oscars 2027 shortlist | Priyanka Chopra celebrates as Pranav ...",
+                    "url": "https://www.telegraphindia.com/entertainment/priyanka-chopra-celebrates-as-pranav-bhasins-we-were-here-makes-it-to-oscars-shortlist/cid/2194612",
+                    "timestamp": "2026-12-28T16:29:57.800891+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 7,
+                    "match_type": "ddgs-specific",
+                    "title": "Priyanka Chopra Jonas We Were Here | Priyanka Chopra Jonas, V ...",
+                    "url": "https://www.telegraphindia.com/entertainment/priyanka-chopra-jonas-v-back-pranav-bhasins-oscar-qualified-short-film-we-were-here/cid/2186995",
+                    "timestamp": "2026-12-28T16:29:57.800891+00:00",
+                    "is_review": "N"
+                },
+                {
+                    "rank": 5,
+                    "match_type": "tavily",
+                    "title": "Raghav Juyal King | Raghav Juyal dismisses rumours of playing young antagonist in Shah Rukh Khan’s ‘King’ - Telegraph India",
+                    "url": "https://www.telegraphindia.com/entertainment/raghav-juyal-dismisses-rumours-of-playing-young-antagonist-in-shah-rukh-khans-king/cid/2172702",
+                    "timestamp": "2026-12-28T16:30:11.677525+00:00",
+                    "is_review": "N"
+                }
+            ]
         },
         {
             "publisher_id": "the-times-of-india",

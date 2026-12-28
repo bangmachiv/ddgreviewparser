@@ -360,5 +360,21 @@
                 "clean_title": "More madness than amusement"
             }
         }
+    },
+    "2026-12-28T16:32:40.641914+00:00": {
+        "earlier_completed": 21,
+        "earlier_pending": 1,
+        "processed": 1,
+        "success": 1,
+        "failure": 0,
+        "new_completed": 22,
+        "new_pending": 0,
+        "publisher_details": {
+            "ndtv": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Raghav Juyal Shines, But The Comedy Falls Flat"
+            }
+        }
     }
 }

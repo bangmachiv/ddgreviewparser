@@ -288,5 +288,96 @@
                 "reason": "No deterministic title match"
             }
         }
+    },
+    "2026-12-28T16:30:15.601146+00:00": {
+        "earlier_completed": 22,
+        "earlier_pending": 20,
+        "processed": 20,
+        "success": 0,
+        "failure": 20,
+        "new_completed": 22,
+        "new_pending": 20,
+        "publisher_details": {
+            "aaj-tak": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "abp": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "bollyspice": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "business-standard": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "cinetales": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "deccan-chronicle": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "deccan-herald": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "firstpost": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "hindustan": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "ians-live": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "lensmen-reviews": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "lokmat": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "mint": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "outlook": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "peepingmoon": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "south-asian-herald": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "the-economic-times": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "the-hindu": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "the-quint": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "the-telegraph": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            }
+        }
     }
 }

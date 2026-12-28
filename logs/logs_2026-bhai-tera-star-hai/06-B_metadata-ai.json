@@ -320,5 +320,142 @@
                 "star_rating": "2"
             }
         }
+    },
+    "2026-12-28T16:38:48.005839+00:00": {
+        "earlier_completed": 18,
+        "earlier_pending": 4,
+        "processed": 4,
+        "success": 0,
+        "failure": 4,
+        "new_completed": 18,
+        "new_pending": 4,
+        "publisher_details": {
+            "amar-ujala": {
+                "status": "Not processed- both already found",
+                "critic_name": "Kiran Vinod Kumar Jain",
+                "star_rating": "1"
+            },
+            "bollywood-hungama": {
+                "status": "Not processed- both already found",
+                "critic_name": "Bollywood Hungama News Network",
+                "star_rating": "1.5"
+            },
+            "cinema-express": {
+                "status": "Not processed- both already found",
+                "critic_name": "BH Harsh",
+                "star_rating": "2"
+            },
+            "dainik-bhaskar": {
+                "status": "Processed- rating to find",
+                "result": "failure",
+                "model": "gemini-3.5-flash-lite",
+                "discovered": {
+                    "ai_star_rating": null,
+                    "ai_critic_name": null
+                }
+            },
+            "dainik-jagran": {
+                "status": "Not processed- both already found",
+                "critic_name": "Rinki Tiwari",
+                "star_rating": "3"
+            },
+            "filmfare": {
+                "status": "Not processed- both already found",
+                "critic_name": "Devesh Sharma",
+                "star_rating": "2.5"
+            },
+            "free-press-journal": {
+                "status": "Not processed- both already found",
+                "critic_name": "Satish Sundaresan",
+                "star_rating": "1.5"
+            },
+            "hindustan-times": {
+                "status": "Not processed- both already found",
+                "critic_name": "Rishabh Suri",
+                "star_rating": "1.5"
+            },
+            "india-today": {
+                "status": "Not processed- both already found",
+                "critic_name": "Anisha Rao",
+                "star_rating": "1"
+            },
+            "koimoi": {
+                "status": "Not processed- both already found",
+                "critic_name": "Rajiv Vijayakar",
+                "star_rating": "1"
+            },
+            "mid-day": {
+                "status": "Processed- rating to find",
+                "result": "failure",
+                "model": "gemini-3.5-flash-lite",
+                "discovered": {
+                    "ai_star_rating": null,
+                    "ai_critic_name": null
+                }
+            },
+            "moneycontrol": {
+                "status": "Not processed- both already found",
+                "critic_name": "Abhishek Srivastava",
+                "star_rating": "1.5"
+            },
+            "movie-talkies": {
+                "status": "Not processed- both already found",
+                "critic_name": "Sameer Ahire",
+                "star_rating": "1"
+            },
+            "navbharat-times": {
+                "status": "Not processed- both already found",
+                "critic_name": "रेखा खान",
+                "star_rating": "2"
+            },
+            "ndtv": {
+                "status": "Not processed- both already found",
+                "critic_name": "Saibal Chatterjee",
+                "star_rating": "2"
+            },
+            "news18-showsha": {
+                "status": "Not processed- both already found",
+                "critic_name": "Titas Chowdhury",
+                "star_rating": "2.5"
+            },
+            "rediff": {
+                "status": "Not processed- both already found",
+                "critic_name": "MAYUR SANAP",
+                "star_rating": "1.5"
+            },
+            "scroll-in": {
+                "status": "Processed- rating to find",
+                "result": "failure",
+                "model": "gemini-3.5-flash-lite",
+                "discovered": {
+                    "ai_star_rating": null,
+                    "ai_critic_name": null
+                }
+            },
+            "the-federal": {
+                "status": "Processed- rating to find",
+                "result": "failure",
+                "model": "gemini-3.5-flash-lite",
+                "discovered": {
+                    "ai_star_rating": null,
+                    "ai_critic_name": null
+                }
+            },
+            "the-indian-express": {
+                "status": "Not processed- both already found",
+                "critic_name": "Shubhra Gupta",
+                "star_rating": "1.5"
+            },
+            "the-times-of-india": {
+                "status": "Not processed- both already found",
+                "critic_name": "Ronak Kotecha",
+                "star_rating": "2.0"
+            },
+            "the-tribune": {
+                "status": "Not processed- both already found",
+                "critic_name": "Nonika Singh",
+                "star_rating": "2"
+            }
+        }
     }
 }

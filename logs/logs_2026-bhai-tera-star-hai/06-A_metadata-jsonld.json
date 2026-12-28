@@ -284,5 +284,15 @@
                 "jsonld_star_rating": "2"
             }
         }
+    },
+    "2026-12-28T16:32:57.156536+00:00": {
+        "earlier_completed": 22,
+        "earlier_pending": 0,
+        "processed": 0,
+        "success": 0,
+        "failure": 0,
+        "new_completed": 22,
+        "new_pending": 0,
+        "publisher_details": {}
     }
 }

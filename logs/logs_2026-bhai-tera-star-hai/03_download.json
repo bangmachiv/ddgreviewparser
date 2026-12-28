@@ -284,5 +284,22 @@
                 "bytes": 671366
             }
         }
+    },
+    "2026-12-28T16:32:20.043146+00:00": {
+        "earlier_completed": 22,
+        "earlier_pending": 1,
+        "processed": 1,
+        "success": 1,
+        "failure": 0,
+        "new_completed": 23,
+        "new_pending": 0,
+        "publisher_details": {
+            "abp": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_abp_2026-bhai-tera-star-hai.html",
+                "bytes": 174223
+            }
+        }
     }
 }

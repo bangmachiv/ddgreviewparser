@@ -516,5 +516,152 @@
                 "total_results": 0
             }
         }
+    },
+    "2026-12-28T16:30:11.514943+00:00": {
+        "publishers_attempted": 20,
+        "publishers_succeeded": 20,
+        "publishers_failed": 0,
+        "publisher_details": {
+            "aaj-tak": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_specific_added": 7,
+                "new_generic_added": 3,
+                "total_results": 10
+            },
+            "abp": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_specific_added": 7,
+                "new_generic_added": 0,
+                "total_results": 7
+            },
+            "bollyspice": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_specific_added": 7,
+                "new_generic_added": 2,
+                "total_results": 9
+            },
+            "business-standard": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_specific_added": 7,
+                "new_generic_added": 3,
+                "total_results": 10
+            },
+            "cinetales": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_specific_added": 6,
+                "new_generic_added": 5,
+                "total_results": 11
+            },
+            "deccan-chronicle": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_specific_added": 7,
+                "new_generic_added": 4,
+                "total_results": 11
+            },
+            "deccan-herald": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_specific_added": 7,
+                "new_generic_added": 1,
+                "total_results": 8
+            },
+            "firstpost": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_specific_added": 7,
+                "new_generic_added": 3,
+                "total_results": 10
+            },
+            "hindustan": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_specific_added": 7,
+                "new_generic_added": 5,
+                "total_results": 12
+            },
+            "ians-live": {
+                "status": "SUCCESS",
+                "prior_results": 1,
+                "new_specific_added": 6,
+                "new_generic_added": 1,
+                "total_results": 8
+            },
+            "lensmen-reviews": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_specific_added": 7,
+                "new_generic_added": 3,
+                "total_results": 10
+            },
+            "lokmat": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_specific_added": 7,
+                "new_generic_added": 2,
+                "total_results": 9
+            },
+            "mint": {
+                "status": "SUCCESS",
+                "prior_results": 2,
+                "new_specific_added": 6,
+                "new_generic_added": 4,
+                "total_results": 12
+            },
+            "outlook": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_specific_added": 7,
+                "new_generic_added": 5,
+                "total_results": 12
+            },
+            "peepingmoon": {
+                "status": "SUCCESS",
+                "prior_results": 2,
+                "new_specific_added": 5,
+                "new_generic_added": 0,
+                "total_results": 7
+            },
+            "south-asian-herald": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_specific_added": 7,
+                "new_generic_added": 2,
+                "total_results": 9
+            },
+            "the-economic-times": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_specific_added": 5,
+                "new_generic_added": 3,
+                "total_results": 8
+            },
+            "the-hindu": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_specific_added": 7,
+                "new_generic_added": 0,
+                "total_results": 7
+            },
+            "the-quint": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_specific_added": 7,
+                "new_generic_added": 4,
+                "total_results": 11
+            },
+            "the-telegraph": {
+                "status": "SUCCESS",
+                "prior_results": 0,
+                "new_specific_added": 7,
+                "new_generic_added": 0,
+                "total_results": 7
+            }
+        }
     }
 }

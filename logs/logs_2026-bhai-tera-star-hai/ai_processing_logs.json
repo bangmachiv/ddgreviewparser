@@ -1,7 +1,7 @@
 {
     "aaj-tak": {
         "02-B_identify-ai": "PENDING",
-        "02-B_classify-ai": "2026-12-27T18:46:30.545026+00:00",
+        "02-B_classify-ai": "2026-12-28T16:30:29.886390+00:00",
         "04-B_adjudicate": "PENDING",
         "05-B_clean": "PENDING",
         "05-C_highlight": "PENDING",
@@ -10,7 +10,7 @@
     },
     "abp": {
         "02-B_identify-ai": "PENDING",
-        "02-B_classify-ai": "2026-12-27T18:46:44.015136+00:00",
+        "02-B_classify-ai": "2026-12-28T16:30:43.718555+00:00",
         "04-B_adjudicate": "PENDING",
         "05-B_clean": "PENDING",
         "05-C_highlight": "PENDING",
@@ -37,7 +37,7 @@
     },
     "bollyspice": {
         "02-B_identify-ai": "PENDING",
-        "02-B_classify-ai": "2026-12-27T18:47:02.705042+00:00",
+        "02-B_classify-ai": "2026-12-28T16:30:57.332299+00:00",
         "04-B_adjudicate": "PENDING",
         "05-B_clean": "PENDING",
         "05-C_highlight": "PENDING",
@@ -154,7 +154,7 @@
     },
     "ians-live": {
         "02-B_identify-ai": "PENDING",
-        "02-B_classify-ai": "2026-12-28T15:20:50.829306+00:00",
+        "02-B_classify-ai": "2026-12-28T16:31:12.203021+00:00",
         "04-B_adjudicate": "PENDING",
         "05-B_clean": "PENDING",
         "05-C_highlight": "PENDING",
@@ -190,7 +190,7 @@
     },
     "lokmat": {
         "02-B_identify-ai": "PENDING",
-        "02-B_classify-ai": "2026-12-27T18:47:33.684662+00:00",
+        "02-B_classify-ai": "2026-12-28T16:31:26.428057+00:00",
         "04-B_adjudicate": "PENDING",
         "05-B_clean": "PENDING",
         "05-C_highlight": "PENDING",
@@ -246,7 +246,7 @@
         "02-B_identify-ai": "PENDING",
         "02-B_classify-ai": "PENDING",
         "04-B_adjudicate": "PENDING",
-        "05-B_clean": "FAILED",
+        "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "qwen/qwen3.8-27b",
         "06-B_metadata-ai": "PENDING",
         "06-C_label": "PENDING"
@@ -262,7 +262,7 @@
     },
     "outlook": {
         "02-B_identify-ai": "PENDING",
-        "02-B_classify-ai": "2026-12-27T18:48:01.665413+00:00",
+        "02-B_classify-ai": "2026-12-28T16:31:39.958331+00:00",
         "04-B_adjudicate": "PENDING",
         "05-B_clean": "PENDING",
         "05-C_highlight": "PENDING",
@@ -271,7 +271,7 @@
     },
     "peepingmoon": {
         "02-B_identify-ai": "PENDING",
-        "02-B_classify-ai": "2026-12-28T15:21:44.635129+00:00",
+        "02-B_classify-ai": "2026-12-28T16:31:55.122834+00:00",
         "04-B_adjudicate": "PENDING",
         "05-B_clean": "PENDING",
         "05-C_highlight": "PENDING",
@@ -352,7 +352,7 @@
     },
     "the-telegraph": {
         "02-B_identify-ai": "PENDING",
-        "02-B_classify-ai": "2026-12-27T18:48:31.943632+00:00",
+        "02-B_classify-ai": "2026-12-28T16:32:08.683084+00:00",
         "04-B_adjudicate": "PENDING",
         "05-B_clean": "PENDING",
         "05-C_highlight": "PENDING",

@@ -1,0 +1,49 @@
+=============================================
+ SUMMARY: 2026-bhai-tera-star-hai
+=============================================
+Script No & Name
+HTD | PRO | FAI | SUC
+---------------------------------------------
+01. 01-A_search-ddgs
+20 | 20 | 00 | 20
+02. 01-B_search-travily
+20 | 20 | 00 | 20
+03. 02-A_identify-deterministic
+20 | 20 | 20 | 00
+04. 02-B_identify-ai
+08 | 08 | 07 | 01
+05. 03_download
+01 | 01 | 00 | 01
+06. 04-A_content
+01 | 01 | 00 | 01
+07. 04-B_adjudicate
+01 | 01 | 00 | 01
+08. 05-A_titles
+00 | 00 | 00 | 00
+09. 05-B_clean
+01 | 01 | 00 | 01
+10. 05-C_highlight
+01 | 01 | 00 | 01
+11. 06-A_metadata-jsonld
+00 | 00 | 00 | 00
+12. 06-B_metadata-ai
+04 | 04 | 04 | 00
+13. 06-C_label
+00 | 00 | 00 | 00
+14. 07-A_wsap
+42 | 42 | 20 | 22
+15. 07-B_summary
+42 | 42 | 20 | 22
+
+=============================================
+ FINAL NEWS STATUS
+=============================================
+Urls identified       : 22
+Html Downloaded       : 22
+Extracted titles      : 22
+Cleaned titles        : 22
+Highlight titles      : 22
+Jsonld rated          : 12
+Ai rated              : 06
+Ai labeled            : 04
+=============================================

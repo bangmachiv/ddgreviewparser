@@ -50,5 +50,21 @@
                 "characters": 8464
             }
         }
+    },
+    "2026-12-28T16:32:20.248687+00:00": {
+        "earlier_completed": 1,
+        "earlier_pending": 1,
+        "processed": 1,
+        "success": 1,
+        "failure": 0,
+        "new_completed": 2,
+        "new_pending": 0,
+        "publisher_details": {
+            "abp": {
+                "status": "SUCCESS",
+                "file": "content_abp_2026-bhai-tera-star-hai.txt",
+                "characters": 2908
+            }
+        }
     }
 }

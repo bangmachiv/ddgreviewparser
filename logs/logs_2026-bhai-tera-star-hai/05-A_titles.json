@@ -196,5 +196,15 @@
                 "article_title": "‘Bhai Tera Star Hai’: More madness than amusement - The Tribune"
             }
         }
+    },
+    "2026-12-28T16:32:29.407236+00:00": {
+        "earlier_completed": 22,
+        "earlier_pending": 0,
+        "processed": 0,
+        "success": 0,
+        "failure": 0,
+        "new_completed": 22,
+        "new_pending": 0,
+        "publisher_details": {}
     }
 }
