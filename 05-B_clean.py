@@ -32,6 +32,22 @@ PROMPT_FILE = os.path.join(BASE_DIR, "prompts", "prompt_clean_titles.txt")
 REVIEWS_DIR = os.path.join(BASE_DIR, "data", "reviews")
 LOGS_DIR = os.path.join(BASE_DIR, "logs")
 
+HINDI_PUBLISHERS = {
+    "amar-ujala",
+    "dainik-bhaskar",
+    "dainik-jagran",
+    "navbharat-times"
+}
+
+REVIEW_PHRASES = sorted([
+    "review", "movie review", "film review", "hindi review",
+    "hindi movie review", "movie review and rating", "review and rating",
+    "रिव्यू", "समीक्षा", "मूवी रिव्यू", "मूवी समीक्षा",
+    "फिल्म रिव्यू", "फिल्म समीक्षा", "हिंदी रिव्यू"
+], key=len, reverse=True)
+
+ALPHANUM_RE = re.compile(r'[a-z0-9\u0900-\u097F]')
+
 # ---------------------------------------------------------------------------
 # Gemini API Setup
 # ---------------------------------------------------------------------------
@@ -80,7 +96,7 @@ class PipelineTracker:
         print("=" * 125 + "\n")
 
 # ---------------------------------------------------------------------------
-# Eligibility & Validation Helpers
+# Eligibility, Pre/Post-Cleaning & Validation Helpers
 # ---------------------------------------------------------------------------
 def is_publisher_eligible(pub):
     review_url = pub.get("review_url", "PENDING")
@@ -94,10 +110,87 @@ def is_publisher_eligible(pub):
         return True
     return adjudication_status == "YES"
 
+def trim_outside_hindi_span(raw_title: str, pub_id: str) -> str:
+    """
+    Fix #1 (Pre-LLM): For Hindi publishers, keeps only the span from the first
+    Devanagari character to the last Devanagari character, preserving immediately
+    attached quotes or terminal punctuation.
+    """
+    if pub_id not in HINDI_PUBLISHERS or not raw_title:
+        return raw_title
+
+    match = re.search(r"['\"‘“]?[\u0900-\u097F].*[\u0900-\u097F]['\"’”!?।]*", raw_title)
+    return match.group(0).strip() if match else raw_title
+
+def compress_with_map(text: str):
+    """Returns (compressed_str, original_index_map) preserving Devanagari matras."""
+    chars, indices = [], []
+    for idx, ch in enumerate(text):
+        low = ch.lower()
+        if ALPHANUM_RE.match(low):
+            chars.append(low)
+            indices.append(idx)
+    return "".join(chars), indices
+
+def post_clean_title(cleaned: str, search_titles: list) -> str:
+    """
+    Fix #2 & #3 (Post-LLM):
+    - Issue #2: Strip unordered [movie + review_phrase] prefixes using 02-A style compression.
+    - Issue #3: If no review keyword, strip [movie + any special char] prefix.
+    - Trim leading special chars up to first alphanum/Devanagari char and capitalize Latin start.
+    """
+    if not cleaned:
+        return cleaned
+
+    text = cleaned.strip()
+    comp_text, idx_map = compress_with_map(text)
+
+    if comp_text and search_titles:
+        prefixes = []
+        for title in search_titles:
+            cm, _ = compress_with_map(title)
+            if not cm:
+                continue
+            for phrase in REVIEW_PHRASES:
+                cp, _ = compress_with_map(phrase)
+                prefixes.append(cm + cp)
+                prefixes.append(cp + cm)
+        prefixes.sort(key=len, reverse=True)
+
+        # Issue #2: Strip unordered [movie + review_phrase] prefix
+        matched = False
+        for pref in prefixes:
+            if comp_text.startswith(pref):
+                cut_pos = idx_map[len(pref) - 1] + 1
+                text = text[cut_pos:]
+                matched = True
+                break
+
+        # Issue #3: Strip [movie + any special char] prefix
+        if not matched:
+            for title in sorted(search_titles, key=len, reverse=True):
+                cm, _ = compress_with_map(title)
+                if cm and comp_text.startswith(cm):
+                    cut_pos = idx_map[len(cm) - 1] + 1
+                    remainder = text[cut_pos:]
+                    if re.match(r"^\s*[^a-zA-Z0-9\u0900-\u097F\s]", remainder):
+                        text = remainder
+                        break
+
+    # Trim all leading special chars up to first alphanum/Devanagari char
+    text = re.sub(r"^[^a-zA-Z0-9\u0900-\u097F]+", "", text)
+
+    # Capitalize first character if Latin letter
+    if text and text[0].isascii() and text[0].isalpha():
+        text = text[0].upper() + text[1:]
+
+    return text.strip()
+
 def extract_words(text):
+    """Fix #4: Devanagari-safe tokenization so matras (e.g. कॉमेडी vs कोमेडी) stay intact."""
     if not text:
         return []
-    return re.findall(r'\w+', text.lower(), re.UNICODE)
+    return re.findall(r'[a-z0-9\u0900-\u097F]+', text.lower())
 
 def validate_cleaned_title(cleaned_title, original_title):
     if not cleaned_title or not cleaned_title.strip():
@@ -115,20 +208,26 @@ def validate_cleaned_title(cleaned_title, original_title):
 # ---------------------------------------------------------------------------
 # Core Gemini Cleaning Logic
 # ---------------------------------------------------------------------------
-def clean_title_with_gemini(movie_name, raw_title, models_config, prompt_template):
+def clean_title_with_gemini(movie_name, search_titles, pub_id, raw_title, models_config, prompt_template):
     active_models = sorted(
         [m for m in models_config if m.get("enabled", True)],
         key=lambda x: x.get("priority", 999)
     )
 
+    # 1. Pre-LLM: HTML unescape + Hindi span trim
     unescaped_raw = html.unescape(raw_title)
-    prompt = prompt_template.format(movie_name=movie_name, raw_title=unescaped_raw)
+    prepped_raw = trim_outside_hindi_span(unescaped_raw, pub_id)
+    if prepped_raw != unescaped_raw:
+        print(f"      [Pre-Trim Hindi] {prepped_raw}")
+
+    prompt = prompt_template.format(movie_name=movie_name, raw_title=prepped_raw)
 
     for model_info in active_models:
         model_name = model_info["name"]
         print(f"      [Attempting Model: {model_name}]")
 
         try:
+            # 2. LLM Call
             response = client.models.generate_content(
                 model=model_name,
                 contents=prompt
@@ -139,7 +238,11 @@ def clean_title_with_gemini(movie_name, raw_title, models_config, prompt_templat
                 if (cleaned.startswith('"') and cleaned.endswith('"')) or (cleaned.startswith("'") and cleaned.endswith("'")):
                     cleaned = cleaned[1:-1].strip()
 
-                if validate_cleaned_title(cleaned, unescaped_raw):
+                # 3. Post-LLM: Issue #2 & #3 deterministic cleanup
+                cleaned = post_clean_title(cleaned, search_titles)
+
+                # 4. Sanity Check (Devanagari-safe word containment)
+                if validate_cleaned_title(cleaned, prepped_raw):
                     print(f"      [Success with {model_name}]")
                     return cleaned, model_name
                 else:
@@ -158,8 +261,9 @@ def clean_title_with_gemini(movie_name, raw_title, models_config, prompt_templat
 # ---------------------------------------------------------------------------
 # File Processing & Pipeline Integration
 # ---------------------------------------------------------------------------
-def get_live_movie_slugs():
-    slugs = []
+def get_live_movies_map():
+    """Returns dict mapping slug -> search_titles list from movies-live-today.json."""
+    movies_map = {}
     live_master_file = os.path.join(BASE_DIR, "data", "movies", "movies-live-today.json")
 
     if os.path.exists(live_master_file):
@@ -168,7 +272,9 @@ def get_live_movie_slugs():
             movie_list = data if isinstance(data, list) else data.get("movies", [])
             for movie in movie_list:
                 if isinstance(movie, dict) and "slug" in movie:
-                    slugs.append(movie["slug"])
+                    slug = movie["slug"]
+                    titles = movie.get("search_titles") or ([movie["name"]] if movie.get("name") else [])
+                    movies_map[slug] = titles
     else:
         search_path = os.path.join(BASE_DIR, "data", "movies", "*.json")
         for file_path in glob.glob(search_path):
@@ -176,13 +282,15 @@ def get_live_movie_slugs():
                 try:
                     data = json.load(f)
                     slug = data.get("slug") or data.get("movie", {}).get("slug")
+                    name = data.get("name") or data.get("movie", {}).get("name")
+                    titles = data.get("search_titles") or ([name] if name else [])
                     if slug:
-                        slugs.append(slug)
+                        movies_map[slug] = titles
                 except Exception:
                     pass
-    return list(set(slugs))
+    return movies_map
 
-def process_cleaning_for_movie(json_path, prompt_template):
+def process_cleaning_for_movie(json_path, prompt_template, search_titles):
     print("\n" + "=" * 80)
     print(f" CLEANING TITLES FOR LIVE MOVIE FILE: {os.path.basename(json_path)}")
     print("=" * 80)
@@ -193,6 +301,9 @@ def process_cleaning_for_movie(json_path, prompt_template):
     movie_name = data.get("movie", {}).get("name")
     movie_slug = data.get("movie", {}).get("slug")
     publishers = data.get("publishers", [])
+
+    if not search_titles and movie_name:
+        search_titles = [movie_name]
 
     movie_logs_dir = os.path.join(LOGS_DIR, f"logs_{movie_slug}")
     script_log_path = os.path.join(movie_logs_dir, "05-B_clean.json")
@@ -264,7 +375,9 @@ def process_cleaning_for_movie(json_path, prompt_template):
         print(f"      Raw Title: {raw_title}")
 
         movie_log_entry["processed"] += 1
-        cleaned, used_model = clean_title_with_gemini(movie_name, raw_title, MODEL_CONFIG, prompt_template)
+        cleaned, used_model = clean_title_with_gemini(
+            movie_name, search_titles, pub_id, raw_title, MODEL_CONFIG, prompt_template
+        )
 
         if pub_id not in ai_logs_data or not isinstance(ai_logs_data[pub_id], dict):
             ai_logs_data[pub_id] = {}
@@ -366,21 +479,17 @@ def main():
         prompt_template = pf.read()
 
     print("[STEP 2] Fetching live movies for title cleaning...")
-    live_slugs = get_live_movie_slugs()
+    live_movies_map = get_live_movies_map()
 
-    if not live_slugs:
+    if not live_movies_map:
         print("[ERROR] No live movies found. Exiting.")
         return
 
-    target_files = []
-    for slug in live_slugs:
+    print("\n[STEP 3] Running Gemini cleaning pipeline...")
+    for slug, search_titles in live_movies_map.items():
         review_file = os.path.join(BASE_DIR, "data", "reviews", f"reviews_{slug}.json")
         if os.path.exists(review_file):
-            target_files.append(review_file)
-
-    print("\n[STEP 3] Running Gemini cleaning pipeline...")
-    for json_path in target_files:
-        process_cleaning_for_movie(json_path, prompt_template)
+            process_cleaning_for_movie(review_file, prompt_template, search_titles)
 
 if __name__ == "__main__":
     main()
