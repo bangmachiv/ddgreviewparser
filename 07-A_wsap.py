@@ -2,11 +2,11 @@
 """
 07-A_wsap.py
 Generates a WhatsApp-formatted summary of movie reviews.
-Reads from the finalized reviews JSON schema.
-Cascades: 
+Enforces the Execution Gate and reads from the finalized reviews JSON schema.
+Cascades:
 - Rating: jsonld_star_rating -> ai_star_rating -> ai_sentiment_category (Unrated)
 - Critic: jsonld_critic_name -> ai_critic_name -> Blank
-Appends execution metrics to a structured JSON log file.
+Writes output to data/output/wsap/wsap_<slug>.txt and logs to logs/logs_<slug>/07-A_output-wsap.json.
 """
 
 import json
@@ -17,20 +17,41 @@ import math
 import traceback
 from datetime import datetime
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+LIVE_MOVIES_FILE = os.path.join(BASE_DIR, "data", "movies", "movies-live-today.json")
+REVIEWS_DIR = os.path.join(BASE_DIR, "data", "reviews")
+BAD_VALUES = {"", "NA", "NULL", "NONE", "FAILED", "PENDING", "NOT_NEEDED"}
+
+def is_publisher_eligible(pub):
+    review_url = pub.get("review_url", "PENDING")
+    download_status = pub.get("webpage_download", pub.get("webpage_extraction_successful", "PENDING"))
+    classified_by = pub.get("classified_by", "PENDING")
+    adjudication_status = pub.get("webpage_content_adjudication", "PENDING")
+
+    if download_status != "SUCCESS" or review_url in ["PENDING", "NA", "", None]:
+        return False
+    if classified_by != "AI":
+        return True
+    return adjudication_status == "YES"
+
 def parse_rating(val):
-    bad_values = [None, "", "Na", "NA", "null", "FAILED", "PENDING", "NOT_NEEDED"]
-    if val in bad_values or "could not find" in str(val).lower():
+    if val is None:
+        return None
+    val_str = str(val).strip()
+    if val_str.upper() in BAD_VALUES or "could not find" in val_str.lower():
         return None
     try:
-        return float(val)
+        return float(val_str)
     except ValueError:
         return None
 
 def parse_critic(val):
-    bad_values = [None, "", "Na", "NA", "null", "FAILED", "PENDING", "NOT_NEEDED"]
-    if val in bad_values or str(val).strip().upper() in bad_values:
+    if val is None:
         return ""
-    return str(val).strip()
+    val_str = str(val).strip()
+    if val_str.upper() in BAD_VALUES:
+        return ""
+    return val_str
 
 def format_subgroup_rating(rating):
     if rating == 0:
@@ -65,20 +86,18 @@ def generate_whatsapp_message(data):
     missing_highlight_pubs = []
 
     for pub in data.get("publishers", []):
-        url = pub.get("review_url")
+        if not is_publisher_eligible(pub):
+            continue
+
         raw_title = pub.get("clean_title")
-        
-        # Checking both potential keys for safety based on legacy schema vs new
-        highlighted_title = pub.get("highlighted_title", pub.get("clean_highlighted_title"))  
+        highlighted_title = pub.get("highlighted_title", pub.get("clean_highlighted_title"))
         ai_cat = str(pub.get("ai_sentiment_category", "")).strip().upper()
 
         # Normalize Publisher Name
         pub_name = str(pub.get("publisher_name", "")).strip()
         pub_name = re.sub(r'\s*\.\s*', ' . ', pub_name)
 
-        # Exclude invalid reviews
-        if not url or str(url).strip().upper() == "NA":
-            continue
+        # Exclude missing/failed clean titles
         if not raw_title or str(raw_title).strip().upper() in ["PENDING", "FAILED", ""]:
             continue
 
@@ -93,13 +112,11 @@ def generate_whatsapp_message(data):
         # --- CASCADING LOGIC: Critic Name ---
         ld_critic = parse_critic(pub.get("jsonld_critic_name"))
         ai_critic = parse_critic(pub.get("ai_critic_name"))
-        
         final_critic = ld_critic if ld_critic else ai_critic
 
         # --- CASCADING LOGIC: Star Rating ---
         ld_rating = parse_rating(pub.get("jsonld_star_rating"))
         ai_rating = parse_rating(pub.get("ai_star_rating"))
-        
         final_rating = ld_rating if ld_rating is not None else ai_rating
 
         # --- EXCLUSION RULE ---
@@ -129,7 +146,6 @@ def generate_whatsapp_message(data):
                 cat = "BAD"
                 ai_slotted_pubs.append(f"{pub_name} -> Slotted as BAD")
             else:
-                # Failsafe skip
                 continue
 
         valid_reviews.append({
@@ -240,18 +256,15 @@ def generate_whatsapp_message(data):
 
             for idx, r in enumerate(group):
                 lines.append(r['title'])
-                
-                # Format publisher and critic exactly as requested
+
                 if r['critic']:
                     lines.append(f"`{r['publisher']} | {r['critic']}`")
                 else:
                     lines.append(f"`{r['publisher']}`")
 
-                # 1 blank line between reviews
                 if idx < len(group) - 1:
                     lines.append("")
 
-            # 2 blank lines after subgroup finishes
             lines.extend(["", ""])
 
         # Print Unrated Subgroup
@@ -262,29 +275,20 @@ def generate_whatsapp_message(data):
 
             for idx, r in enumerate(unrated):
                 lines.append(r['title'])
-                
-                # Format publisher and critic exactly as requested
+
                 if r['critic']:
                     lines.append(f"`{r['publisher']} | {r['critic']}`")
                 else:
                     lines.append(f"`{r['publisher']}`")
 
-                # 1 blank line between reviews
                 if idx < len(unrated) - 1:
                     lines.append("")
 
-            # 2 blank lines after subgroup finishes
             lines.extend(["", ""])
 
     return "\n".join(lines).strip(), movie_slug, ai_slotted_pubs, missing_highlight_pubs, total_reviews
 
-def main():
-    if len(sys.argv) < 2:
-        sys.stderr.write("[ERROR] Missing JSON input path argument.\n")
-        sys.stderr.write("Usage: python 07-A_wsap.py <path_to_json>\n")
-        sys.exit(1)
-
-    input_path = sys.argv[1]
+def process_file(input_path):
     sys.stderr.write(f"\n[DEBUG] Starting processing for input file: {input_path}\n")
 
     try:
@@ -292,11 +296,9 @@ def main():
             json_data = json.load(f)
     except Exception as e:
         sys.stderr.write(f"[ERROR] Failed to read or parse input JSON: {str(e)}\n")
-        sys.exit(1)
+        return
 
     wsap_msg, slug, ai_slotted_pubs, missing_highlight_pubs, total_reviews = generate_whatsapp_message(json_data)
-
-    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
     # --- File Saving Logic (.txt format) ---
     try:
@@ -327,19 +329,18 @@ def main():
             except json.JSONDecodeError:
                 pass
 
-        # Append new timestamped run entry
         run_entry = {
             "movie_slug": slug,
             "total_reviews_formatted": total_reviews,
             "unrated_ai_slotted_publishers": ai_slotted_pubs,
             "missing_highlight_publishers": missing_highlight_pubs
         }
-        
+
         script_log_data[datetime.now().astimezone().isoformat()] = run_entry
 
         with open(json_log_path, "w", encoding="utf-8") as lf:
             json.dump(script_log_data, lf, ensure_ascii=False, indent=4)
-            
+
         sys.stderr.write(f"[SUCCESS] Run metrics appended to JSON log: {json_log_path}\n")
     except Exception as e:
         sys.stderr.write(f"[ERROR] Failed to save JSON log file!\n")
@@ -370,6 +371,33 @@ def main():
 
     # Output strict final WhatsApp message to standard out
     print(wsap_msg)
+
+def get_live_review_files():
+    if not os.path.exists(LIVE_MOVIES_FILE):
+        return []
+    with open(LIVE_MOVIES_FILE, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    movie_list = data if isinstance(data, list) else data.get("movies", [])
+    files = []
+    for movie in movie_list:
+        if isinstance(movie, dict) and "slug" in movie:
+            path = os.path.join(REVIEWS_DIR, f"reviews_{movie['slug']}.json")
+            if os.path.exists(path):
+                files.append(path)
+    return list(dict.fromkeys(files))
+
+def main():
+    if len(sys.argv) >= 2:
+        target_files = [sys.argv[1]]
+    else:
+        target_files = get_live_review_files()
+        if not target_files:
+            sys.stderr.write("[ERROR] No input path provided and no live movies found.\n")
+            sys.stderr.write("Usage: python 07-A_wsap.py [path_to_json]\n")
+            sys.exit(1)
+
+    for path in target_files:
+        process_file(path)
 
 if __name__ == "__main__":
     main()
