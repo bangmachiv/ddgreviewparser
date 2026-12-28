@@ -5,8 +5,7 @@ Semantically evaluates extracted article text via the Google Gemini API
 to verify if the content is a genuine movie review.
 Updates the publisher block with a YES 'webpage_content_adjudication' flag and
 preserves 'is_review': 'Y-AI' in searches_<slug>.json, or performs a precise
-rollback, flips 'is_review' to 'N', blacklists the title, and deletes the bad
-HTML/TXT files on a NO.
+rollback, flips 'is_review' to 'N', and deletes the bad HTML/TXT files on a NO.
 """
 
 import os
@@ -186,18 +185,6 @@ def process_single_movie(json_path: str, prompt_template: str, rate_limit_state:
     os.makedirs(movie_logs_dir, exist_ok=True)
 
     # -------------------------------------------------------------------------
-    # Load Negative Cache Ledger
-    # -------------------------------------------------------------------------
-    negative_searches_path = os.path.join(SEARCHES_DIR, f"negative_searches_{movie_slug}.json")
-    negative_data = {"movie": {"name": movie_name, "slug": movie_slug}, "publishers": {}}
-    if os.path.exists(negative_searches_path):
-        try:
-            with open(negative_searches_path, "r", encoding="utf-8") as nf:
-                negative_data = json.load(nf)
-        except json.JSONDecodeError:
-            pass
-
-    # -------------------------------------------------------------------------
     # Load Main Searches Ledger (To maintain 'Y-AI' / 'N' state machine)
     # -------------------------------------------------------------------------
     searches_path = os.path.join(SEARCHES_DIR, f"searches_{movie_slug}.json")
@@ -348,17 +335,7 @@ def process_single_movie(json_path: str, prompt_template: str, rate_limit_state:
                             save_json_atomic(searches_path, searches_data, "searches ledger")
                             print(f"      [SEARCH CACHE] Flipped rejected URL to 'N' in searches_{movie_slug}.json")
 
-                        # 2. BLACKLIST THE BAD TITLE
-                        bad_title = pub.get("review_title")
-                        if bad_title and bad_title not in ["PENDING", "NA", ""]:
-                            if pub_id not in negative_data["publishers"]:
-                                negative_data["publishers"][pub_id] = []
-                            if bad_title not in negative_data["publishers"][pub_id]:
-                                negative_data["publishers"][pub_id].append(bad_title)
-                                save_json_atomic(negative_searches_path, negative_data, "negative searches ledger")
-                                print(f"      [NEGATIVE CACHE] Appended bad title to negative_searches_{movie_slug}.json")
-
-                        # 3. PRECISE ROLLBACK OF STATE MACHINE (Flush BEFORE deleting files)
+                        # 2. PRECISE ROLLBACK OF STATE MACHINE (Flush BEFORE deleting files)
                         pub["review_url"] = "PENDING"
                         pub["review_title"] = "PENDING"
                         pub["review_source"] = "PENDING"
@@ -382,7 +359,7 @@ def process_single_movie(json_path: str, prompt_template: str, rate_limit_state:
 
                         save_json_atomic(json_path, data, "reviews file")
 
-                        # 4. DELETE PHYSICAL FILES AFTER STATE IS SAFELY PERSISTED
+                        # 3. DELETE PHYSICAL FILES AFTER STATE IS SAFELY PERSISTED
                         if os.path.exists(content_file):
                             os.remove(content_file)
                             print(f"      [FILE SYSTEM] Deleted bad text file: {os.path.basename(content_file)}")
@@ -397,7 +374,7 @@ def process_single_movie(json_path: str, prompt_template: str, rate_limit_state:
                             "status": "SUCCESS",
                             "adjudication": "NO",
                             "model": used_model,
-                            "action": "Rollback, Flipped to N, Blacklisted, Files Deleted"
+                            "action": "Rollback, Flipped to N, Files Deleted"
                         }
 
                     else:
