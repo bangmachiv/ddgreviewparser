@@ -2,8 +2,11 @@
 """
 05-B_clean.py
 Uses Google's Gemini API to clean raw article titles.
+Enforces the Execution Gate: Processes eligible publishers with extracted article_title,
+updates reviews_<slug>.json, logs to 05-B_clean.json, and updates ai_processing_logs.json.
 """
 
+import builtins
 import json
 import os
 import glob
@@ -13,6 +16,13 @@ import html
 from datetime import datetime
 from google import genai
 from google.genai import errors
+
+# ---------------------------------------------------------------------------
+# Global Print Override for Real-Time CI/CD Streaming
+# ---------------------------------------------------------------------------
+def print(*args, **kwargs):
+    kwargs['flush'] = True
+    builtins.print(*args, **kwargs)
 
 # ---------------------------------------------------------------------------
 # Configuration & Absolute Pathing
@@ -70,8 +80,20 @@ class PipelineTracker:
         print("=" * 125 + "\n")
 
 # ---------------------------------------------------------------------------
-# Validation Helpers
+# Eligibility & Validation Helpers
 # ---------------------------------------------------------------------------
+def is_publisher_eligible(pub):
+    review_url = pub.get("review_url", "PENDING")
+    download_status = pub.get("webpage_download", pub.get("webpage_extraction_successful", "PENDING"))
+    classified_by = pub.get("classified_by", "PENDING")
+    adjudication_status = pub.get("webpage_content_adjudication", "PENDING")
+
+    if download_status != "SUCCESS" or review_url in ["PENDING", "NA", ""]:
+        return False
+    if classified_by != "AI":
+        return True
+    return adjudication_status == "YES"
+
 def extract_words(text):
     if not text:
         return []
@@ -99,7 +121,8 @@ def clean_title_with_gemini(movie_name, raw_title, models_config, prompt_templat
         key=lambda x: x.get("priority", 999)
     )
 
-    prompt = prompt_template.format(movie_name=movie_name, raw_title=raw_title)
+    unescaped_raw = html.unescape(raw_title)
+    prompt = prompt_template.format(movie_name=movie_name, raw_title=unescaped_raw)
 
     for model_info in active_models:
         model_name = model_info["name"]
@@ -112,13 +135,13 @@ def clean_title_with_gemini(movie_name, raw_title, models_config, prompt_templat
             )
 
             if response and response.text:
-                cleaned = response.text.strip()
+                cleaned = html.unescape(response.text.strip())
                 if (cleaned.startswith('"') and cleaned.endswith('"')) or (cleaned.startswith("'") and cleaned.endswith("'")):
                     cleaned = cleaned[1:-1].strip()
 
-                if validate_cleaned_title(cleaned, raw_title):
+                if validate_cleaned_title(cleaned, unescaped_raw):
                     print(f"      [Success with {model_name}]")
-                    return cleaned
+                    return cleaned, model_name
                 else:
                     print(f"      [Output Rejected] Output failed strict word containment check.")
 
@@ -130,7 +153,7 @@ def clean_title_with_gemini(movie_name, raw_title, models_config, prompt_templat
         print("      [Waiting 5 seconds before model fallback attempt...]")
         time.sleep(5)
 
-    return None
+    return None, None
 
 # ---------------------------------------------------------------------------
 # File Processing & Pipeline Integration
@@ -173,7 +196,17 @@ def process_cleaning_for_movie(json_path, prompt_template):
 
     movie_logs_dir = os.path.join(LOGS_DIR, f"logs_{movie_slug}")
     script_log_path = os.path.join(movie_logs_dir, "05-B_clean.json")
+    ai_logs_path = os.path.join(movie_logs_dir, "ai_processing_logs.json")
     os.makedirs(movie_logs_dir, exist_ok=True)
+
+    # Load ai_processing_logs.json if present
+    ai_logs_data = {}
+    if os.path.exists(ai_logs_path) and os.path.getsize(ai_logs_path) > 0:
+        try:
+            with open(ai_logs_path, "r", encoding="utf-8") as af:
+                ai_logs_data = json.load(af)
+        except json.JSONDecodeError:
+            pass
 
     # -------------------------------------------------------------------------
     # Pre-Scan Metrics Calculation
@@ -182,10 +215,12 @@ def process_cleaning_for_movie(json_path, prompt_template):
     earlier_pending = 0
 
     for pub in publishers:
+        if not is_publisher_eligible(pub):
+            continue
+
         article_title = pub.get("article_title", "PENDING")
         clean_title = pub.get("clean_title", "PENDING")
 
-        # Candidates are publishers that have a raw article title successfully extracted
         if article_title not in ["PENDING", "FAILED", None, ""]:
             if clean_title not in ["PENDING", "FAILED", None, ""]:
                 earlier_completed += 1
@@ -209,6 +244,9 @@ def process_cleaning_for_movie(json_path, prompt_template):
     # Execution Loop
     # -------------------------------------------------------------------------
     for index, pub in enumerate(publishers, start=1):
+        if not is_publisher_eligible(pub):
+            continue
+
         pub_id = pub.get("publisher_id", f"publisher_{index}")
         raw_title = pub.get("article_title", "PENDING")
         existing_clean_title = pub.get("clean_title", "PENDING")
@@ -226,22 +264,25 @@ def process_cleaning_for_movie(json_path, prompt_template):
         print(f"      Raw Title: {raw_title}")
 
         movie_log_entry["processed"] += 1
-        cleaned = clean_title_with_gemini(movie_name, raw_title, MODEL_CONFIG, prompt_template)
+        cleaned, used_model = clean_title_with_gemini(movie_name, raw_title, MODEL_CONFIG, prompt_template)
+
+        if pub_id not in ai_logs_data or not isinstance(ai_logs_data[pub_id], dict):
+            ai_logs_data[pub_id] = {}
 
         if cleaned:
-            # Decode HTML entities right before assigning to the pub dictionary
-            cleaned = html.unescape(cleaned)
-
             pub["clean_title"] = cleaned
+            ai_logs_data[pub_id]["05-B_clean"] = used_model
             print(f"      [SUCCESS] Saved clean_title: {cleaned}")
             tracker.add_success()
             movie_log_entry["success"] += 1
             movie_log_entry["publisher_details"][pub_id] = {
                 "status": "SUCCESS",
+                "model": used_model,
                 "clean_title": cleaned
             }
         else:
             pub["clean_title"] = "FAILED"
+            ai_logs_data[pub_id]["05-B_clean"] = "FAILED"
             print(f"      [FAILED] Output invalid or null across all models.")
             tracker.add_failure()
             movie_log_entry["failure"] += 1
@@ -250,16 +291,22 @@ def process_cleaning_for_movie(json_path, prompt_template):
                 "reason": "Validation failed or API error"
             }
 
-        # Be nice to the API limits
-        print("      [Waiting 10 seconds before next API call...]")
-        time.sleep(10)
-
-        # Save reviews JSON incrementally
+        # Save reviews JSON & AI processing logs incrementally
         try:
             with open(json_path, "w", encoding="utf-8") as f:
                 json.dump(data, f, indent=4, ensure_ascii=False)
         except Exception as e:
             print(f"[ERROR] Could not save updated review file: {e}")
+
+        try:
+            with open(ai_logs_path, "w", encoding="utf-8") as af:
+                json.dump(ai_logs_data, af, indent=4, ensure_ascii=False)
+        except Exception as e:
+            print(f"[ERROR] Could not save ai_processing_logs.json: {e}")
+
+        # Be nice to the API limits
+        print("      [Waiting 10 seconds before next API call...]")
+        time.sleep(10)
 
     # Finalize log summary
     movie_log_entry["new_completed"] = earlier_completed + movie_log_entry["success"]
@@ -302,7 +349,6 @@ def main():
         else:
             files = os.listdir(prompt_dir)
             for f in files:
-                # Highlight anything that has 'prompt' in the name to catch typos
                 if "prompt" in f.lower():
                     print(f"    ---> SUSPECT FOUND: '{f}'")
                 else:
