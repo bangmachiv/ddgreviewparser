@@ -2,13 +2,24 @@
 """
 07-B_json_summary.py
 Extracts a clean, finalized JSON summary for each active movie.
-Filters out pending/failed publishers and cascades ratings and critic names.
+Enforces the Execution Gate, filters out pending/failed publishers, and
+cascades ratings and critic names.
 Outputs to: data/output/json/summary_<slug>.json
+Logs to: logs/logs_<slug>/07-B_json_summary.json
 """
 
+import builtins
 import json
 import os
 import glob
+from datetime import datetime
+
+# -----------------------------------------------------------------------------
+# Global Print Override for Real-Time CI/CD Streaming
+# -----------------------------------------------------------------------------
+def print(*args, **kwargs):
+    kwargs["flush"] = True
+    builtins.print(*args, **kwargs)
 
 # -----------------------------------------------------------------------------
 # Configuration
@@ -17,25 +28,44 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 REVIEWS_DIR = os.path.join(BASE_DIR, "data", "reviews")
 MOVIES_FILE = os.path.join(BASE_DIR, "data", "movies", "movies-live-today.json")
 OUTPUT_DIR = os.path.join(BASE_DIR, "data", "output", "json")
+LOGS_DIR = os.path.join(BASE_DIR, "logs")
 
-VALID_CATEGORIES = ["GOOD", "NEUTRAL", "BAD", "POSITIVE", "MIXED", "NEGATIVE"]
-BAD_VALUES = [None, "", "NA", "Na", "null", "FAILED", "PENDING", "NOT_NEEDED"]
+VALID_CATEGORIES = {"GOOD", "NEUTRAL", "BAD", "POSITIVE", "MIXED", "NEGATIVE"}
+BAD_VALUES = {"", "NA", "NULL", "NONE", "FAILED", "PENDING", "NOT_NEEDED"}
 
 # -----------------------------------------------------------------------------
-# Helper Functions
+# Eligibility & Helper Functions
 # -----------------------------------------------------------------------------
+def is_publisher_eligible(pub):
+    review_url = pub.get("review_url", "PENDING")
+    download_status = pub.get("webpage_download", pub.get("webpage_extraction_successful", "PENDING"))
+    classified_by = pub.get("classified_by", "PENDING")
+    adjudication_status = pub.get("webpage_content_adjudication", "PENDING")
+
+    if download_status != "SUCCESS" or review_url in ["PENDING", "NA", "", None]:
+        return False
+    if classified_by != "AI":
+        return True
+    return adjudication_status == "YES"
+
 def parse_rating(val):
-    if val in BAD_VALUES or "could not find" in str(val).lower():
+    if val is None:
+        return None
+    val_str = str(val).strip()
+    if val_str.upper() in BAD_VALUES or "could not find" in val_str.lower():
         return None
     try:
-        return float(val)
+        return float(val_str)
     except ValueError:
         return None
 
 def parse_critic(val):
-    if val in BAD_VALUES or str(val).strip().upper() in BAD_VALUES:
+    if val is None:
         return ""
-    return str(val).strip()
+    val_str = str(val).strip()
+    if val_str.upper() in BAD_VALUES:
+        return ""
+    return val_str
 
 def get_live_movie_slugs():
     slugs = []
@@ -47,11 +77,10 @@ def get_live_movie_slugs():
                 if isinstance(item, dict) and "slug" in item:
                     slugs.append(item["slug"])
     else:
-        # Fallback: process all reviews if live file is missing
         for p in glob.glob(os.path.join(REVIEWS_DIR, "reviews_*.json")):
             base = os.path.basename(p)
             slugs.append(base.replace("reviews_", "").replace(".json", ""))
-    return list(set(slugs))
+    return list(dict.fromkeys(slugs))
 
 # -----------------------------------------------------------------------------
 # Main Extraction Logic
@@ -76,12 +105,16 @@ def process_movie_summary(slug):
         "publishers": []
     }
 
+    source_counts = {"JSONLD": 0, "AI_HTML": 0, "AI_LABEL": 0}
+
     for pub in rdata.get("publishers", []):
+        if not is_publisher_eligible(pub):
+            continue
+
         # 1. Parse Potential Rating Data
         ld_rating = parse_rating(pub.get("jsonld_star_rating"))
         ai_rating = parse_rating(pub.get("ai_star_rating"))
         ai_cat = str(pub.get("ai_sentiment_category", "")).strip().upper()
-
         valid_cat = ai_cat in VALID_CATEGORIES
 
         # 2. Skip if absolutely no rating data exists
@@ -99,6 +132,8 @@ def process_movie_summary(slug):
             final_rating = ai_cat
             rating_source = "AI_LABEL"
 
+        source_counts[rating_source] += 1
+
         # 4. Cascade Critic
         ld_critic = parse_critic(pub.get("jsonld_critic_name"))
         ai_critic = parse_critic(pub.get("ai_critic_name"))
@@ -106,9 +141,9 @@ def process_movie_summary(slug):
 
         # 5. Get Best Available Review Title
         review_title = str(pub.get("clean_title", "")).strip()
-        if review_title in BAD_VALUES:
+        if review_title.upper() in BAD_VALUES:
             review_title = str(pub.get("article_title", "")).strip()
-            if review_title in BAD_VALUES:
+            if review_title.upper() in BAD_VALUES:
                 review_title = ""
 
         # 6. Append to Summary
@@ -128,7 +163,35 @@ def process_movie_summary(slug):
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(summary_data, f, indent=4, ensure_ascii=False)
 
-    print(f"[SUCCESS] Saved JSON summary for {slug} with {len(summary_data['publishers'])} valid publishers.")
+    print(
+        f"[SUCCESS] Saved JSON summary for {slug} with {len(summary_data['publishers'])} valid publishers "
+        f"(JSONLD: {source_counts['JSONLD']}, AI_HTML: {source_counts['AI_HTML']}, AI_LABEL: {source_counts['AI_LABEL']})."
+    )
+
+    # 8. Append Run Metrics to Structured Log
+    log_dir = os.path.join(LOGS_DIR, f"logs_{slug}")
+    os.makedirs(log_dir, exist_ok=True)
+    log_path = os.path.join(log_dir, "07-B_json_summary.json")
+
+    script_log_data = {}
+    if os.path.exists(log_path) and os.path.getsize(log_path) > 0:
+        try:
+            with open(log_path, "r", encoding="utf-8") as lf:
+                script_log_data = json.load(lf)
+        except json.JSONDecodeError:
+            pass
+
+    script_log_data[datetime.now().astimezone().isoformat()] = {
+        "movie_slug": slug,
+        "total_publishers": len(summary_data["publishers"]),
+        "rating_sources": source_counts
+    }
+
+    try:
+        with open(log_path, "w", encoding="utf-8") as lf:
+            json.dump(script_log_data, lf, ensure_ascii=False, indent=4)
+    except Exception as e:
+        print(f"[ERROR] Could not write log file {log_path}: {e}")
 
 def main():
     print("=" * 60)
