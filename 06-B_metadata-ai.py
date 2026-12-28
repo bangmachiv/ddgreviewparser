@@ -1,9 +1,10 @@
+
 #!/usr/bin/env python3
 """
 06-B_metadata-ai.py
-AI Fallback: Reads gaps from `jsonld_` fields.
-Strictly writes discovered metadata to `ai_critic_name` and `ai_star_rating`.
-Prints explicit, structured step-by-step logs and raw API responses.
+AI Fallback: Reads gaps from `jsonld_` fields for eligible publishers.
+Strictly writes discovered metadata to `ai_critic_name` and `ai_star_rating`,
+logs run details to 06-B_metadata-ai.json, and updates ai_processing_logs.json.
 """
 
 import builtins
@@ -71,22 +72,23 @@ class PipelineTracker:
         print("=" * 125 + "\n")
 
 # ---------------------------------------------------------------------------
-# Helpers
+# Eligibility & Helpers
 # ---------------------------------------------------------------------------
+def is_publisher_eligible(pub):
+    review_url = pub.get("review_url", "PENDING")
+    download_status = pub.get("webpage_download", pub.get("webpage_extraction_successful", "PENDING"))
+    classified_by = pub.get("classified_by", "PENDING")
+    adjudication_status = pub.get("webpage_content_adjudication", "PENDING")
+
+    if download_status != "SUCCESS" or review_url in ["PENDING", "NA", "", None]:
+        return False
+    if classified_by != "AI":
+        return True
+    return adjudication_status == "YES"
+
 def clean_html(html_content):
     """Strips massive base64 images to save tokens, keeps HTML/DOM intact."""
     return re.sub(r'data:image\/[^;]+;base64,[^"\'\s]+', '', html_content)
-
-def is_downloaded_successfully(pub):
-    val = pub.get(
-        "webpage_download",
-        pub.get("webpage_extraction_successful", pub.get("is_downloaded"))
-    )
-    if isinstance(val, bool):
-        return val
-    if isinstance(val, str):
-        return val.strip().upper() in ["Y", "YES", "TRUE", "SUCCESS"]
-    return False
 
 def extract_metadata_with_gemini(movie_name, html_text, prompt_template):
     prompt = prompt_template.replace("{movie_name}", str(movie_name)).replace("{webpage_text}", str(html_text))
@@ -188,30 +190,41 @@ def process_movie_file(json_path, prompt_template):
 
     movie_logs_dir = os.path.join(LOGS_DIR, f"logs_{movie_slug}")
     script_log_path = os.path.join(movie_logs_dir, "06-B_metadata-ai.json")
+    ai_logs_path = os.path.join(movie_logs_dir, "ai_processing_logs.json")
     os.makedirs(movie_logs_dir, exist_ok=True)
+
+    # Load ai_processing_logs.json if present
+    ai_logs_data = {}
+    if os.path.exists(ai_logs_path) and os.path.getsize(ai_logs_path) > 0:
+        try:
+            with open(ai_logs_path, "r", encoding="utf-8") as af:
+                ai_logs_data = json.load(af)
+        except json.JSONDecodeError:
+            pass
 
     # Core skip flags. "failed" handles the string written by 06-A.
     bad_values = ["na", "could not find from jsonld", "none", "null", "", "failed", "pending"]
 
-    # Calculate pre-run metric numbers
+    # Calculate pre-run metric numbers strictly for eligible publishers
     earlier_completed = 0
     earlier_pending = 0
 
     for pub in publishers:
-        has_webpage = is_downloaded_successfully(pub) and pub.get("review_url") not in [None, "NA", ""]
-        if has_webpage:
-            ld_critic = str(pub.get("jsonld_critic_name", "")).strip().lower()
-            ld_rating = str(pub.get("jsonld_star_rating", "")).strip().lower()
-            ai_critic = str(pub.get("ai_critic_name", "")).strip().lower()
-            ai_rating = str(pub.get("ai_star_rating", "")).strip().lower()
+        if not is_publisher_eligible(pub):
+            continue
 
-            critic_missing = (ld_critic in bad_values) and (ai_critic in bad_values or ai_critic == "not_needed")
-            rating_missing = (ld_rating in bad_values) and (ai_rating in bad_values or ai_rating == "not_needed")
+        ld_critic = str(pub.get("jsonld_critic_name", "")).strip().lower()
+        ld_rating = str(pub.get("jsonld_star_rating", "")).strip().lower()
+        ai_critic = str(pub.get("ai_critic_name", "")).strip().lower()
+        ai_rating = str(pub.get("ai_star_rating", "")).strip().lower()
 
-            if not critic_missing and not rating_missing:
-                earlier_completed += 1
-            else:
-                earlier_pending += 1
+        critic_missing = (ld_critic in bad_values) and (ai_critic in bad_values or ai_critic == "not_needed")
+        rating_missing = (ld_rating in bad_values) and (ai_rating in bad_values or ai_rating == "not_needed")
+
+        if not critic_missing and not rating_missing:
+            earlier_completed += 1
+        else:
+            earlier_pending += 1
 
     tracker = PipelineTracker("AI Metadata Extraction (Gemini)", earlier_completed, earlier_pending)
 
@@ -232,8 +245,10 @@ def process_movie_file(json_path, prompt_template):
 
     for index, pub in enumerate(publishers, start=1):
         pub_id = pub.get("publisher_id", f"publisher_{index}")
-        url = pub.get("review_url", "")
-        has_webpage = is_downloaded_successfully(pub) and url and url.strip().upper() != "NA"
+
+        # Case 1: Not eligible (non-webpage or failed adjudication)
+        if not is_publisher_eligible(pub):
+            continue
 
         ld_critic = str(pub.get("jsonld_critic_name", "")).strip()
         ld_rating = str(pub.get("jsonld_star_rating", "")).strip()
@@ -245,12 +260,6 @@ def process_movie_file(json_path, prompt_template):
         rating_missing = (ld_rating.lower() in bad_values) and (ai_rating.lower() in bad_values or ai_rating.lower() == "not_needed")
 
         print(f"\n  [{index}/{len(publishers)}] [{pub_id}]")
-
-        # Case 1: Non-webpage
-        if not has_webpage:
-            print("      Not processed- nonwebpage")
-            movie_log_entry["publisher_details"][pub_id] = {"status": "Not processed- nonwebpage"}
-            continue
 
         # Case 2: Both already found
         if not critic_missing and not rating_missing:
@@ -278,7 +287,6 @@ def process_movie_file(json_path, prompt_template):
             target_desc = "rating to find"
 
         print(f"      Processed- {target_desc}")
-        pub["ai_metadata_parsing_attempts"] = attempts + 1
         movie_log_entry["processed"] += 1
 
         html_path = os.path.join(html_dir, f"webpage_{pub_id}_{movie_slug}.html")
@@ -297,6 +305,8 @@ def process_movie_file(json_path, prompt_template):
                     "reason": "HTML file missing on disk"
                 }
                 continue
+
+        pub["ai_metadata_parsing_attempts"] = attempts + 1
 
         with open(html_path, "r", encoding="utf-8") as hf:
             raw_html = hf.read()
@@ -337,6 +347,9 @@ def process_movie_file(json_path, prompt_template):
                 print("      [All required target fields found. Halting remaining chunks.]")
                 break
 
+        if pub_id not in ai_logs_data or not isinstance(ai_logs_data[pub_id], dict):
+            ai_logs_data[pub_id] = {}
+
         if target_desc == "both to find":
             if discovered_author and discovered_rating:
                 result_str = "full success"
@@ -359,6 +372,8 @@ def process_movie_file(json_path, prompt_template):
                 result_str = "failure"
                 tracker.add_failure()
                 movie_log_entry["failure"] += 1
+
+        ai_logs_data[pub_id]["06-B_metadata-ai"] = used_model if (discovered_author or discovered_rating) else "FAILED"
 
         print(f"      Result - {result_str}")
 
@@ -383,8 +398,17 @@ def process_movie_file(json_path, prompt_template):
             }
         }
 
-        with open(json_path, "w", encoding="utf-8") as f:
-            json.dump(data, f, indent=4, ensure_ascii=False)
+        try:
+            with open(json_path, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=4, ensure_ascii=False)
+        except Exception as e:
+            print(f"[ERROR] Could not save updated review file: {e}")
+
+        try:
+            with open(ai_logs_path, "w", encoding="utf-8") as af:
+                json.dump(ai_logs_data, af, indent=4, ensure_ascii=False)
+        except Exception as e:
+            print(f"[ERROR] Could not save ai_processing_logs.json: {e}")
 
     movie_log_entry["new_completed"] = earlier_completed + movie_log_entry["success"]
     movie_log_entry["new_pending"] = earlier_pending - movie_log_entry["success"]
