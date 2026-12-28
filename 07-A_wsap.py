@@ -101,13 +101,12 @@ def generate_whatsapp_message(data):
         if not raw_title or str(raw_title).strip().upper() in ["PENDING", "FAILED", ""]:
             continue
 
-        # Logging Missing Highlights
+        # Logging Missing Highlights (keep *word* boldfacing as-is)
         if not highlighted_title or str(highlighted_title).strip().upper() in ["PENDING", "FAILED", ""]:
             missing_highlight_pubs.append(pub_name)
             display_title = str(raw_title).strip()
         else:
-            # Convert *word* to _word_ to use WhatsApp italics instead of bold
-            display_title = re.sub(r'\*(.*?)\*', r'_\1_', str(highlighted_title).strip())
+            display_title = str(highlighted_title).strip()
 
         # --- CASCADING LOGIC: Critic Name ---
         ld_critic = parse_critic(pub.get("jsonld_critic_name"))
@@ -258,7 +257,7 @@ def generate_whatsapp_message(data):
                 lines.append(r['title'])
 
                 if r['critic']:
-                    lines.append(f"`{r['publisher']} | {r['critic']}`")
+                    lines.append(f"`{r['publisher']} |` _{r['critic']}_")
                 else:
                     lines.append(f"`{r['publisher']}`")
 
@@ -277,7 +276,7 @@ def generate_whatsapp_message(data):
                 lines.append(r['title'])
 
                 if r['critic']:
-                    lines.append(f"`{r['publisher']} | {r['critic']}`")
+                    lines.append(f"`{r['publisher']} |` _{r['critic']}_")
                 else:
                     lines.append(f"`{r['publisher']}`")
 
