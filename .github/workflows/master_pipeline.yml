@@ -115,12 +115,8 @@ jobs:
       # 5. OUTPUT GENERATION
       # ----------------------------------------------------
       - name: 07-A - Generate WhatsApp Output
-        run: |
-          shopt -s nullglob
-          for file in data/reviews/reviews_*.json; do
-            echo "Generating WhatsApp output for $file"
-            python -u 07-A_wsap.py "$file"
-          done
+        if: always()
+        run: python -u 07-A_wsap.py
 
       - name: 07-B - JSON Summary Output
         if: always()
