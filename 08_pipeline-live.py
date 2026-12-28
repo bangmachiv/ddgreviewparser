@@ -32,7 +32,8 @@ PIPELINE_STAGES = [
     ("06-A_metadata-jsonld", "06-A_metadata-jsonld.json"),
     ("06-B_metadata-ai", "06-B_metadata-ai.json"),
     ("06-C_label", "06-C_label.json"),
-    ("07-A_wsap", "07-A_output-wsap.json")
+    ("07-A_wsap", "07-A_output-wsap.json"),
+    ("07-B_summary", "07-B_json_summary.json"),
 ]
 
 VALID_CATEGORIES = ["GOOD", "NEUTRAL", "BAD", "POSITIVE", "MIXED", "NEGATIVE"]
@@ -65,7 +66,7 @@ def get_live_movie_slugs():
         for p in glob.glob(os.path.join(REVIEWS_DIR, "reviews_*.json")):
             base = os.path.basename(p)
             slugs.append(base.replace("reviews_", "").replace(".json", ""))
-    return list(set(slugs))
+    return list(dict.fromkeys(slugs))
 
 def extract_latest_log_metrics(log_path, total_pubs=0, rdata=None, stage_name=""):
     run = {}
@@ -79,9 +80,16 @@ def extract_latest_log_metrics(log_path, total_pubs=0, rdata=None, stage_name=""
         except Exception:
             pass
 
-    # 1. 07-A Custom Parsing
+    # 1. 07-A & 07-B Custom Parsing
     if "total_reviews_formatted" in run:
         success = run.get("total_reviews_formatted", 0)
+        processed = total_pubs
+        had_to_do = total_pubs
+        failure = processed - success
+        return had_to_do, processed, failure, success
+
+    if "total_publishers" in run:
+        success = run.get("total_publishers", 0)
         processed = total_pubs
         had_to_do = total_pubs
         failure = processed - success
