@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
 06-C_label.py
-Classifies sentiment for UNRATED titles using Groq OSS models.
-Reads new schema fields to verify gaps, and writes to `ai_sentiment_category`.
+Classifies sentiment for UNRATED titles of eligible publishers using Groq OSS models.
+Reads new schema fields to verify gaps, writes to `ai_sentiment_category`,
+logs run details to 06-C_label.json, and updates ai_processing_logs.json.
 Uses (OSS1 -> OSS2) x 3 fallback loops with strict 15s TPM pacing.
 """
 
@@ -81,8 +82,20 @@ class PipelineTracker:
         print("=" * 125 + "\n")
 
 # ---------------------------------------------------------------------------
-# Helper Functions
+# Eligibility & Helper Functions
 # ---------------------------------------------------------------------------
+def is_publisher_eligible(pub):
+    review_url = pub.get("review_url", "PENDING")
+    download_status = pub.get("webpage_download", pub.get("webpage_extraction_successful", "PENDING"))
+    classified_by = pub.get("classified_by", "PENDING")
+    adjudication_status = pub.get("webpage_content_adjudication", "PENDING")
+
+    if download_status != "SUCCESS" or review_url in ["PENDING", "NA", "", None]:
+        return False
+    if classified_by != "AI":
+        return True
+    return adjudication_status == "YES"
+
 def is_missing_star_rating(val):
     """Determines if the star rating is genuinely missing from the new schema fields."""
     if val in (None, "", "Na", "NA", "null", "FAILED", "PENDING", "NOT_NEEDED") or "could not find" in str(val).lower():
@@ -116,18 +129,18 @@ def fetch_category_with_fallback(movie_name, clean_title, prompt_template):
 
     for attempt in range(1, max_attempts + 1):
         print(f"      [Attempt {attempt}/{max_attempts}]")
-        
+
         for model_name in [PRIMARY_MODEL, BACKUP_MODEL]:
             print(f"      [Attempting Model: {model_name}]")
             try:
                 response = client.chat.completions.create(
                     messages=[{"role": "user", "content": prompt.strip()}],
                     model=model_name,
-                    max_tokens=200,      
-                    temperature=0.0      
+                    max_tokens=200,
+                    temperature=0.0
                 )
 
-                if response and response.choices:
+                if response and response.choices and response.choices[0].message.content:
                     raw_text = response.choices[0].message.content.strip()
                     category = clean_ai_response(raw_text)
 
@@ -135,6 +148,8 @@ def fetch_category_with_fallback(movie_name, clean_title, prompt_template):
                         return category, model_name
                     else:
                         print(f"      [Validation Failed] '{category}' is not a valid category.")
+                else:
+                    print(f"      [Validation Failed] Empty response from {model_name}.")
             except Exception as e:
                 print(f"      [FAILED on {model_name}]: {str(e)}")
 
@@ -162,9 +177,9 @@ def get_live_movie_slugs():
 # Pipeline Execution
 # ---------------------------------------------------------------------------
 def process_movie_file(json_path, prompt_template):
-    print("\n" + "="*80)
+    print("\n" + "=" * 80)
     print(f" CLASSIFYING UNRATED TITLES FOR: {os.path.basename(json_path)}")
-    print("="*80)
+    print("=" * 80)
 
     with open(json_path, "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -175,19 +190,32 @@ def process_movie_file(json_path, prompt_template):
 
     movie_logs_dir = os.path.join(LOGS_DIR, f"logs_{movie_slug}")
     script_log_path = os.path.join(movie_logs_dir, "06-C_label.json")
+    ai_logs_path = os.path.join(movie_logs_dir, "ai_processing_logs.json")
     os.makedirs(movie_logs_dir, exist_ok=True)
+
+    # Load ai_processing_logs.json if present
+    ai_logs_data = {}
+    if os.path.exists(ai_logs_path) and os.path.getsize(ai_logs_path) > 0:
+        try:
+            with open(ai_logs_path, "r", encoding="utf-8") as af:
+                ai_logs_data = json.load(af)
+        except json.JSONDecodeError:
+            pass
 
     earlier_completed = 0
     earlier_pending = 0
 
-    # Calculate Tracker Metrics based strictly on valid titles needing classification
+    # Calculate Tracker Metrics strictly for eligible, unrated publishers with valid titles
     for pub in publishers:
+        if not is_publisher_eligible(pub):
+            continue
+
         clean_title = pub.get("clean_title")
         ld_rating = pub.get("jsonld_star_rating")
         ai_rating = pub.get("ai_star_rating")
-        
+
         rating_missing = is_missing_star_rating(ld_rating) and is_missing_star_rating(ai_rating)
-        
+
         if is_valid_title(clean_title) and rating_missing:
             current_category = str(pub.get("ai_sentiment_category", "PENDING")).strip().upper()
             if current_category in VALID_CATEGORIES:
@@ -208,23 +236,24 @@ def process_movie_file(json_path, prompt_template):
         "publisher_details": {}
     }
 
-    updated_file = False
+    for index, pub in enumerate(publishers, start=1):
+        if not is_publisher_eligible(pub):
+            continue
 
-    for pub in publishers:
-        pub_id = pub.get("publisher_id", "Unknown")
+        pub_id = pub.get("publisher_id", f"publisher_{index}")
         clean_title = pub.get("clean_title")
-        
+
         ld_rating = pub.get("jsonld_star_rating")
         ai_rating = pub.get("ai_star_rating")
         rating_missing = is_missing_star_rating(ld_rating) and is_missing_star_rating(ai_rating)
-        
+
         ai_category = str(pub.get("ai_sentiment_category", "PENDING")).strip().upper()
 
-        print(f"\n  [*] Processing [{pub_id}]")
+        print(f"\n  [{index}/{len(publishers)}] Processing [{pub_id}]")
 
-        # Skip non-webpages or placeholder titles
+        # Skip placeholder or failed titles
         if not is_valid_title(clean_title):
-            print("      Not processed- nonwebpage / title pending or failed")
+            print("      Not processed- title pending or failed")
             continue
 
         # Skip publishers that already have star ratings
@@ -237,15 +266,19 @@ def process_movie_file(json_path, prompt_template):
             print(f"      Not processed- already classified as {ai_category}")
             continue
 
-        print(f"      Processed- unrated title found")
+        print("      Processed- unrated title found")
         print(f"      Title: {clean_title}")
-        
+
         movie_log_entry["processed"] += 1
 
         category, used_model = fetch_category_with_fallback(movie_name, clean_title, prompt_template)
 
+        if pub_id not in ai_logs_data or not isinstance(ai_logs_data[pub_id], dict):
+            ai_logs_data[pub_id] = {}
+
         if category:
             pub["ai_sentiment_category"] = category
+            ai_logs_data[pub_id]["06-C_label"] = used_model
             print("      Result - full success")
             print(f"      found sentiment - {category}")
             tracker.add_success()
@@ -256,8 +289,9 @@ def process_movie_file(json_path, prompt_template):
                 "model": used_model,
                 "ai_sentiment_category": category
             }
-            updated_file = True
         else:
+            pub["ai_sentiment_category"] = "FAILED"
+            ai_logs_data[pub_id]["06-C_label"] = "FAILED"
             print("      Result - failure")
             print("      found none (API exhaust or invalid output)")
             tracker.add_failure()
@@ -268,13 +302,22 @@ def process_movie_file(json_path, prompt_template):
                 "reason": "API exhausted or failed validation"
             }
 
+        # Incremental saves
+        try:
+            with open(json_path, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=4, ensure_ascii=False)
+        except Exception as e:
+            print(f"[ERROR] Could not save updated review file: {e}")
+
+        try:
+            with open(ai_logs_path, "w", encoding="utf-8") as af:
+                json.dump(ai_logs_data, af, indent=4, ensure_ascii=False)
+        except Exception as e:
+            print(f"[ERROR] Could not save ai_processing_logs.json: {e}")
+
         # 15-second pacing completely resets Groq's 8,000 TPM limit
         print("      [Pacing] Waiting 15s to respect Groq TPM limits...")
         time.sleep(15)
-
-    if updated_file:
-        with open(json_path, "w", encoding="utf-8") as f:
-            json.dump(data, f, indent=4, ensure_ascii=False)
 
     movie_log_entry["new_completed"] = earlier_completed + movie_log_entry["success"]
     movie_log_entry["new_pending"] = earlier_pending - movie_log_entry["success"]
