@@ -177,5 +177,116 @@
                 "reason": "No deterministic title match"
             }
         }
+    },
+    "2026-12-28T15:20:36.123437+00:00": {
+        "earlier_completed": 0,
+        "earlier_pending": 42,
+        "processed": 25,
+        "success": 21,
+        "failure": 4,
+        "new_completed": 21,
+        "new_pending": 21,
+        "publisher_details": {
+            "amar-ujala": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_16"
+            },
+            "bollywood-hungama": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_5"
+            },
+            "cinema-express": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_7"
+            },
+            "dainik-bhaskar": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_11"
+            },
+            "dainik-jagran": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_9"
+            },
+            "filmfare": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_12"
+            },
+            "free-press-journal": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_7"
+            },
+            "hindustan-times": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_20"
+            },
+            "ians-live": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "india-today": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_14"
+            },
+            "koimoi": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_4"
+            },
+            "mid-day": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_3"
+            },
+            "mint": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "moneycontrol": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_1"
+            },
+            "movie-talkies": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_11"
+            },
+            "navbharat-times": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_4"
+            },
+            "ndtv": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_4"
+            },
+            "news18-showsha": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_3"
+            },
+            "peepingmoon": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "rediff": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_8"
+            },
+            "scroll-in": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_10"
+            },
+            "the-federal": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_1"
+            },
+            "the-indian-express": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_9"
+            },
+            "the-times-of-india": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_1"
+            },
+            "the-tribune": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            }
+        }
     }
 }
