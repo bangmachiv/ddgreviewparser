@@ -59,7 +59,7 @@
         "04-B_adjudicate": "PENDING",
         "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "qwen/qwen3.8-27b",
-        "06-B_metadata-ai": "PENDING",
+        "06-B_metadata-ai": "gemini-3.5-flash-lite",
         "06-C_label": "PENDING"
     },
     "cinetales": {
@@ -77,7 +77,7 @@
         "04-B_adjudicate": "PENDING",
         "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "qwen/qwen3.8-27b",
-        "06-B_metadata-ai": "PENDING",
+        "06-B_metadata-ai": "FAILED",
         "06-C_label": "PENDING"
     },
     "dainik-jagran": {
@@ -131,7 +131,7 @@
         "04-B_adjudicate": "PENDING",
         "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "qwen/qwen3.8-27b",
-        "06-B_metadata-ai": "PENDING",
+        "06-B_metadata-ai": "gemini-3.5-flash-lite",
         "06-C_label": "PENDING"
     },
     "hindustan": {
@@ -149,7 +149,7 @@
         "04-B_adjudicate": "PENDING",
         "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "qwen/qwen3.8-27b",
-        "06-B_metadata-ai": "PENDING",
+        "06-B_metadata-ai": "gemini-3.5-flash-lite",
         "06-C_label": "PENDING"
     },
     "ians-live": {
@@ -203,7 +203,7 @@
         "04-B_adjudicate": "PENDING",
         "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "qwen/qwen3.8-27b",
-        "06-B_metadata-ai": "PENDING",
+        "06-B_metadata-ai": "gemini-3.5-flash-lite",
         "06-C_label": "PENDING"
     },
     "mint": {
@@ -221,7 +221,7 @@
         "04-B_adjudicate": "PENDING",
         "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "qwen/qwen3.8-27b",
-        "06-B_metadata-ai": "PENDING",
+        "06-B_metadata-ai": "gemini-3.5-flash-lite",
         "06-C_label": "PENDING"
     },
     "movie-talkies": {
@@ -230,7 +230,7 @@
         "04-B_adjudicate": "PENDING",
         "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "qwen/qwen3.8-27b",
-        "06-B_metadata-ai": "PENDING",
+        "06-B_metadata-ai": "gemini-3.5-flash-lite",
         "06-C_label": "PENDING"
     },
     "navbharat-times": {
@@ -239,7 +239,7 @@
         "04-B_adjudicate": "PENDING",
         "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "qwen/qwen3.8-27b",
-        "06-B_metadata-ai": "PENDING",
+        "06-B_metadata-ai": "gemini-3.5-flash-lite",
         "06-C_label": "PENDING"
     },
     "ndtv": {
@@ -293,7 +293,7 @@
         "04-B_adjudicate": "PENDING",
         "05-B_clean": "gemini-3.5-flash-lite",
         "05-C_highlight": "qwen/qwen3.8-27b",
-        "06-B_metadata-ai": "PENDING",
+        "06-B_metadata-ai": "FAILED",
         "06-C_label": "PENDING"
     },
     "south-asian-herald": {
@@ -320,7 +320,7 @@
         "04-B_adjudicate": "PENDING",
         "05-B_clean": "gemini-3.1-flash-lite",
         "05-C_highlight": "qwen/qwen3.8-27b",
-        "06-B_metadata-ai": "PENDING",
+        "06-B_metadata-ai": "FAILED",
         "06-C_label": "PENDING"
     },
     "the-hindu": {
