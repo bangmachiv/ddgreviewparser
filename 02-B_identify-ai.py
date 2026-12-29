@@ -3,13 +3,18 @@
 02-B_identify-ai.py
 Semantic evaluation script utilizing Google Gemini text models.
 Reads search candidates (is_review == 'TBD') from Step 1 (DDGS / Tavily),
-filters out previously rejected titles/URLs, evaluates fresh candidates
-(structured JSON with title + URL) semantically to identify probable official
-editorial reviews via system_instruction and Structured Outputs,
-deprioritizes AMP URLs whenever a canonical non-AMP match is available,
-enforces the 2-state is_review invariant
-('Y-AI' / 'Y-DETERMINISTIC' + all others 'N', or all 'N') in searches_<slug>.json,
-and updates reviews_<slug>.json.
+evaluates fresh candidates (structured JSON with title + protocol-stripped URL)
+semantically via system_instruction and Structured Outputs, requiring a 0-100
+confidence score for EVERY input candidate (rejecting empty or incomplete
+outputs without mutating TBD states). Applies local thresholding (< 60 always
+rejected; >= max(60, AI_MIN_CONFIDENCE_THRESHOLD) admissible), deprioritizes
+AMP URLs whenever a canonical non-AMP match is available, and maintains pure
+TBD / Y / N states in searches_<slug>.json alongside classified_by in
+reviews_<slug>.json:
+  - 0 admissible matches: marks all evaluated candidates as 'N'
+  - 1 admissible match: marks winner as 'Y' and all others as 'N'
+  - Many admissible matches: marks winner as 'Y', keeps other admissible
+    runner-ups as 'TBD' for 04-B fallback, and marks all others as 'N'
 """
 
 import builtins
@@ -75,6 +80,9 @@ RESPONSE_SCHEMA = {
     }
 }
 
+# Hard non-review floor matching prompt rubric (anything < 60 is always marked 'N')
+NON_REVIEW_CUTOFF = 60
+
 # Load threshold from central config (supports new 02-B key with 02-C fallback)
 MIN_CONFIDENCE_THRESHOLD = 95
 if os.path.exists(CONFIG_FILE):
@@ -85,6 +93,8 @@ if os.path.exists(CONFIG_FILE):
             MIN_CONFIDENCE_THRESHOLD = script_config.get("AI_MIN_CONFIDENCE_THRESHOLD", 95)
     except Exception as e:
         print(f"[WARNING] Could not load config.json, defaulting to {MIN_CONFIDENCE_THRESHOLD}: {e}")
+
+EFFECTIVE_THRESHOLD = max(NON_REVIEW_CUTOFF, MIN_CONFIDENCE_THRESHOLD)
 
 # -----------------------------------------------------------------------------
 # Utility Functions
@@ -114,6 +124,12 @@ def create_reference_string(text):
     if not text:
         return ""
     return re.sub(r'[^a-zA-Z0-9]', '', str(text)).lower()
+
+def strip_url_protocol(url: str) -> str:
+    """Removes leading https:// or http:// from a URL before passing it to the LLM."""
+    if not url:
+        return ""
+    return re.sub(r'^https?://', '', url.strip(), flags=re.IGNORECASE)
 
 def is_amp_url(url: str) -> bool:
     """
@@ -147,12 +163,10 @@ def is_amp_url(url: str) -> bool:
 
     return False
 
-def reconcile_publisher_bucket(candidates, confirmed_url, marker):
+def reconcile_deterministic_bucket(candidates, confirmed_url):
     """
-    Enforces the 2-state invariant on a publisher's search results:
-    - If confirmed_url is provided: marks that URL with marker ('Y-DETERMINISTIC' or 'Y-AI')
-      and marks all other URLs as 'N'.
-    - Returns True if any item's is_review field was modified.
+    For deterministic 02-A matches (which skip 04-B): marks the confirmed URL
+    as 'Y' and marks all other URLs in the bucket as 'N'.
     """
     changed = False
     target_url = str(confirmed_url or "").strip()
@@ -160,11 +174,52 @@ def reconcile_publisher_bucket(candidates, confirmed_url, marker):
         if not isinstance(c, dict):
             continue
         c_url = str(c.get("url") or "").strip()
-        desired_state = marker if (target_url and c_url == target_url) else "N"
+        desired_state = "Y" if (target_url and c_url == target_url) else "N"
         if c.get("is_review") != desired_state:
             c["is_review"] = desired_state
             changed = True
     return changed
+
+def parse_and_validate_scores(raw_response, expected_count):
+    """
+    Validates that the LLM returned a non-empty JSON array covering EVERY
+    serial_number from 1..expected_count with an integer confidence in 0..100.
+    Returns (dict {serial_number: confidence}, None) on success, or (None, reason) on failure.
+    """
+    try:
+        raw_json = clean_json_response(raw_response)
+        parsed_payload = json.loads(raw_json)
+    except Exception as e:
+        return None, f"JSON parse error: {e}"
+
+    if not isinstance(parsed_payload, list):
+        return None, "Output is not a JSON array"
+
+    if len(parsed_payload) == 0:
+        return None, "Empty JSON array [] (unprocessed response)"
+
+    scores_by_sn = {}
+    for item in parsed_payload:
+        if not isinstance(item, dict):
+            continue
+        sn = item.get("serial_number")
+        conf = item.get("confidence")
+        try:
+            sn_int = int(sn)
+            conf_int = int(conf)
+        except (ValueError, TypeError):
+            continue
+
+        if 1 <= sn_int <= expected_count and 0 <= conf_int <= 100:
+            if sn_int not in scores_by_sn or conf_int > scores_by_sn[sn_int]:
+                scores_by_sn[sn_int] = conf_int
+
+    expected_sns = set(range(1, expected_count + 1))
+    missing_sns = sorted(expected_sns - set(scores_by_sn.keys()))
+    if missing_sns:
+        return None, f"Incomplete response; missing serial_number(s): {missing_sns}"
+
+    return scores_by_sn, None
 
 def run_gemini_evaluation(client, system_prompt, user_payload):
     """Executes structured JSON text generation call with fallback cascade and 5 RPM timegaps."""
@@ -219,7 +274,7 @@ def print_summary_table(global_stats):
 # -----------------------------------------------------------------------------
 def main():
     print("=" * 80)
-    print(f" 02-B: GEMINI SEMANTIC IDENTIFICATION (Threshold: {MIN_CONFIDENCE_THRESHOLD}%)")
+    print(f" 02-B: GEMINI SEMANTIC IDENTIFICATION (Threshold: {EFFECTIVE_THRESHOLD}% | Non-Review Cutoff: <{NON_REVIEW_CUTOFF}%)")
     print("=" * 80)
 
     if not os.path.exists(PROMPT_FILE):
@@ -250,7 +305,6 @@ def main():
 
         reviews_path = os.path.join(REVIEWS_DIR, f"reviews_{slug}.json")
         searches_path = os.path.join(SEARCHES_DIR, f"searches_{slug}.json")
-        negative_searches_path = os.path.join(SEARCHES_DIR, f"negative_searches_{slug}.json")
 
         movie_logs_dir = os.path.join(LOGS_DIR, f"logs_{slug}")
         ai_logs_path = os.path.join(movie_logs_dir, "ai_processing_logs.json")
@@ -270,15 +324,6 @@ def main():
                 except json.JSONDecodeError:
                     ai_logs = {}
 
-        if os.path.exists(negative_searches_path):
-            with open(negative_searches_path, "r", encoding="utf-8") as f:
-                try:
-                    negative_data = json.load(f)
-                except json.JSONDecodeError:
-                    negative_data = {"movie": {"name": movie_name, "slug": slug}, "publishers": {}}
-        else:
-            negative_data = {"movie": {"name": movie_name, "slug": slug}, "publishers": {}}
-
         with open(reviews_path, "r", encoding="utf-8") as f:
             rdata = json.load(f)
 
@@ -290,7 +335,6 @@ def main():
         data_changed = False
         searches_changed = False
         ai_logs_changed = False
-        negative_data_changed = False
 
         movie_stats = {
             "slug": slug,
@@ -307,20 +351,18 @@ def main():
             sc = pub.get("search_count", 0)
             candidates = search_results_map.get(pub_id, [])
 
-            # Already confirmed (by 02-A deterministic or prior 02-B AI):
-            # Enforce 1 Y-(marker) + all others N in searches_<slug>.json
+            # Already classified:
+            # - For SCRIPT (02-A deterministic): finalize bucket to Y + all others N.
+            # - For AI: preserve TBD runner-ups; 04-B closes the bucket on YES.
             if review_url_upper not in ["PENDING", "FAILED", "NA", ""]:
-                if candidates:
-                    classified_by = str(pub.get("classified_by") or "").strip().upper()
-                    marker = "Y-DETERMINISTIC" if classified_by == "SCRIPT" else "Y-AI"
-                    if reconcile_publisher_bucket(candidates, raw_review_url, marker):
+                classified_by = str(pub.get("classified_by") or "").strip().upper()
+                if candidates and classified_by == "SCRIPT":
+                    if reconcile_deterministic_bucket(candidates, raw_review_url):
                         searches_changed = True
                 continue
 
             # Execution Gate: Unresolved review_url with available search results
             if sc > 0 and candidates:
-                rejected_titles = set(negative_data["publishers"].get(pub_id, []))
-
                 compact_candidates = []
                 payload_candidates = []
                 idx = 1
@@ -333,36 +375,24 @@ def main():
                     if not isinstance(c, dict):
                         continue
 
-                    # Gate on is_review state machine (skip already classified Y/N URLs)
-                    if str(c.get("is_review", "TBD")).strip().upper() != "TBD":
+                    # Gate on is_review state machine (evaluate ONLY TBD candidates; skip Y and N)
+                    if str(c.get("is_review") or "TBD").strip().upper() != "TBD":
                         continue
 
                     title = str(c.get("title", "")).strip()
                     url = str(c.get("url", "")).strip()
 
-                    # Filter 1: Check negative cache
-                    if title in rejected_titles:
-                        c["is_review"] = "N"
-                        searches_changed = True
-                        continue
-
-                    # Filter 2: Baseline relevance check (check both title & URL slug so Hindi titles aren't dropped)
+                    # Baseline relevance check (check both title & URL slug so Hindi titles aren't dropped)
                     title_ref_string = create_reference_string(title)
                     url_ref_string = create_reference_string(url)
                     if movie_ref_string not in title_ref_string and movie_ref_string not in url_ref_string:
                         filtered_out_count += 1
                         c["is_review"] = "N"
                         searches_changed = True
-
-                        if pub_id not in negative_data["publishers"]:
-                            negative_data["publishers"][pub_id] = []
-                        if title and title not in negative_data["publishers"][pub_id]:
-                            negative_data["publishers"][pub_id].append(title)
-                            negative_data_changed = True
-
                         continue
 
                     clean_title_for_llm = " ".join(title.split())
+                    clean_url_for_llm = strip_url_protocol(url)
 
                     compact_candidates.append({
                         "title": title,
@@ -373,18 +403,18 @@ def main():
                     payload_candidates.append({
                         "serial_number": idx,
                         "title": clean_title_for_llm,
-                        "url": url
+                        "url": clean_url_for_llm
                     })
 
                     print(f"[{get_ordinal(idx)} Title] {title}")
-                    print(f"[{get_ordinal(idx)} URL]   {url}")
+                    print(f"[{get_ordinal(idx)} URL]   {clean_url_for_llm}")
                     idx += 1
 
                 if filtered_out_count > 0:
                     print(f"  -> [FILTERED] Dropped {filtered_out_count} candidate(s) missing movie name reference string.")
 
                 if not compact_candidates:
-                    print(f"  -> [SKIP] All available candidates were previously evaluated, rejected, or filtered out.")
+                    print(f"  -> [SKIP] No remaining TBD candidates to evaluate.")
                     continue
 
                 print(f"\n  -> [GEMINI EVAL] Analyzing {len(compact_candidates)} fresh search candidates...")
@@ -399,138 +429,112 @@ def main():
                     indent=2
                 )
 
-                raw_response = None
+                scores_by_sn = None
+                last_error = None
                 MAX_RETRIES = 2
 
                 for attempt in range(1, MAX_RETRIES + 1):
                     raw_response = run_gemini_evaluation(client, system_prompt, user_payload)
 
-                    if raw_response:
-                        break
+                    if not raw_response:
+                        last_error = "All cascade models failed to return text"
+                        print(f"     [API FAILURE] {last_error} on attempt {attempt}.")
                     else:
-                        print(f"     [API FAILURE] All cascade models failed on attempt {attempt}.")
-                        if attempt < MAX_RETRIES:
-                            print(f"     [RETRYING] Waiting 2 seconds before attempt {attempt + 1}...")
-                            time.sleep(2)
+                        scores_by_sn, last_error = parse_and_validate_scores(raw_response, len(compact_candidates))
+                        if scores_by_sn is not None:
+                            break
+                        print(f"     [INVALID / INCOMPLETE OUTPUT] Attempt {attempt}: {last_error}")
+
+                    if attempt < MAX_RETRIES:
+                        print(f"     [RETRYING] Waiting 2 seconds before attempt {attempt + 1}...")
+                        time.sleep(2)
 
                 if pub_id not in ai_logs:
                     ai_logs[pub_id] = {}
 
-                if raw_response:
-                    try:
-                        raw_json = clean_json_response(raw_response)
-                        parsed_payload = json.loads(raw_json)
+                if scores_by_sn is not None:
+                    current_iso_time = datetime.now().astimezone().isoformat()
+                    ai_logs[pub_id]["02-B_classify-ai"] = current_iso_time
+                    ai_logs_changed = True
+                    print(f"     [LOGGED] Recorded timestamp in ai_processing_logs: {current_iso_time}")
 
-                        is_valid_response = False
-                        valid_by_sn = {}
+                    admissible_matches = [
+                        {"serial_number": sn, "confidence": conf}
+                        for sn, conf in sorted(scores_by_sn.items())
+                        if conf >= EFFECTIVE_THRESHOLD
+                    ]
 
-                        if isinstance(parsed_payload, list):
-                            if len(parsed_payload) == 0:
-                                is_valid_response = True
-                            else:
-                                for item in parsed_payload:
-                                    if isinstance(item, dict):
-                                        sn = item.get("serial_number")
-                                        conf = item.get("confidence")
-                                        try:
-                                            sn_int = int(sn)
-                                            conf_int = int(conf)
-                                            if 1 <= sn_int <= len(compact_candidates) and 0 <= conf_int <= 100:
-                                                if sn_int not in valid_by_sn or conf_int > valid_by_sn[sn_int]:
-                                                    valid_by_sn[sn_int] = conf_int
-                                        except (ValueError, TypeError):
-                                            continue
-
-                                if len(valid_by_sn) > 0:
-                                    is_valid_response = True
-
-                        valid_parsed_candidates = [
-                            {"serial_number": sn, "confidence": conf}
-                            for sn, conf in valid_by_sn.items()
+                    if admissible_matches:
+                        admissible_matches.sort(key=lambda x: x["confidence"], reverse=True)
+                        eligible_matches = [
+                            (m["serial_number"], m["confidence"], compact_candidates[m["serial_number"] - 1])
+                            for m in admissible_matches
                         ]
 
-                        if is_valid_response:
-                            current_iso_time = datetime.now().astimezone().isoformat()
-                            ai_logs[pub_id]["02-B_classify-ai"] = current_iso_time
-                            ai_logs_changed = True
-                            print(f"     [LOGGED] Recorded timestamp in ai_processing_logs: {current_iso_time}")
+                        # Deprioritize AMP URLs when a canonical non-AMP match is present
+                        non_amp_eligible = [m for m in eligible_matches if not is_amp_url(m[2]["url"])]
+                        chosen_match = non_amp_eligible[0] if non_amp_eligible else eligible_matches[0]
 
-                            admissible_matches = [
-                                c for c in valid_parsed_candidates if c["confidence"] >= MIN_CONFIDENCE_THRESHOLD
-                            ]
+                        best_sn, best_conf, matched_item = chosen_match
+                        matched_url = matched_item["url"]
+                        matched_title = matched_item["title"]
+                        matched_source = matched_item["match_type"]
 
-                            matched_url = None
-                            matched_title = None
+                        print(f"     [SUCCESS] Admissible match (Confidence: {best_conf}% >= {EFFECTIVE_THRESHOLD}%): Serial #{best_sn}")
+                        print(f"     [URL]: {matched_url}")
 
-                            if admissible_matches:
-                                admissible_matches.sort(key=lambda x: x["confidence"], reverse=True)
-                                eligible_matches = [
-                                    (m["serial_number"], m["confidence"], compact_candidates[m["serial_number"] - 1])
-                                    for m in admissible_matches
-                                ]
+                        pub["review_url"] = matched_url
+                        pub["search_status"] = "SUCCESS"
+                        pub["review_source"] = matched_source
+                        pub["review_title"] = matched_title
+                        pub["classified_by"] = "AI"
 
-                                # Deprioritize AMP URLs when a canonical non-AMP match is present
-                                non_amp_eligible = [m for m in eligible_matches if not is_amp_url(m[2]["url"])]
-                                chosen_match = non_amp_eligible[0] if non_amp_eligible else eligible_matches[0]
+                        # Unlock Step 3/4 content extraction & adjudication for AI-classified reviews
+                        if pub.get("webpage_content_extraction") in [None, "", "NOT_NEEDED"]:
+                            pub["webpage_content_extraction"] = "PENDING"
+                        if pub.get("webpage_content_adjudication") in [None, "", "NOT_NEEDED"]:
+                            pub["webpage_content_adjudication"] = "PENDING"
 
-                                best_sn, best_conf, matched_item = chosen_match
-                                matched_url = matched_item["url"]
-                                matched_title = matched_item["title"]
-                                matched_source = matched_item["match_type"]
+                        # 1 match: winner -> Y, all others -> N
+                        # Many matches: winner -> Y, alternate admissible runner-ups stay TBD, all others -> N
+                        admissible_sns = {m["serial_number"] for m in admissible_matches}
+                        runner_ups_kept = 0
+                        marked_n_count = 0
+                        for cand_sn, cand in enumerate(compact_candidates, start=1):
+                            raw_ref = cand["raw_ref"]
+                            cand_score = scores_by_sn[cand_sn]
 
-                                print(f"     [SUCCESS] Admissible match (Confidence: {best_conf}% >= {MIN_CONFIDENCE_THRESHOLD}%): Serial #{best_sn}")
-                                print(f"     [URL]: {matched_url}")
-
-                                pub["review_url"] = matched_url
-                                pub["search_status"] = "SUCCESS"
-                                pub["review_source"] = matched_source
-                                pub["review_title"] = matched_title
-                                pub["classified_by"] = "AI"
-
-                                # Unlock Step 3/4 content extraction & adjudication for AI-classified reviews
-                                if pub.get("webpage_content_extraction") in [None, "", "NOT_NEEDED"]:
-                                    pub["webpage_content_extraction"] = "PENDING"
-                                if pub.get("webpage_content_adjudication") in [None, "", "NOT_NEEDED"]:
-                                    pub["webpage_content_adjudication"] = "PENDING"
-
-                                # Enforce 1 'Y-AI' + all others 'N' across the entire publisher bucket
-                                if reconcile_publisher_bucket(candidates, matched_url, "Y-AI"):
-                                    searches_changed = True
-
-                                data_changed = True
-                                movie_stats["found"] += 1
+                            if cand_sn == best_sn:
+                                desired_state = "Y"
+                            elif cand["url"] == matched_url:
+                                desired_state = "N"
+                                marked_n_count += 1
+                            elif cand_score < NON_REVIEW_CUTOFF or cand_sn not in admissible_sns:
+                                desired_state = "N"
+                                marked_n_count += 1
                             else:
-                                print(f"     [NOT ADMISSIBLE] No candidate met confidence threshold >= {MIN_CONFIDENCE_THRESHOLD}% (or returned empty). Remaining PENDING.")
-                                if reconcile_publisher_bucket(candidates, None, "N"):
-                                    searches_changed = True
-                                movie_stats["not_found"] += 1
+                                desired_state = "TBD"
+                                runner_ups_kept += 1
 
-                            # Cache all non-winning evaluated titles in negative_searches_<slug>.json
-                            newly_rejected_titles = [
-                                cand["title"] for cand in compact_candidates
-                                if cand["url"] != matched_url and cand["title"]
-                            ]
+                            if raw_ref.get("is_review") != desired_state:
+                                raw_ref["is_review"] = desired_state
+                                searches_changed = True
 
-                            if newly_rejected_titles:
-                                if pub_id not in negative_data["publishers"]:
-                                    negative_data["publishers"][pub_id] = []
+                        print(f"     [STATES] Winner: #{best_sn} (Y) | Runner-ups kept TBD: {runner_ups_kept} | Marked N: {marked_n_count}")
 
-                                existing_negatives = set(negative_data["publishers"][pub_id])
-                                for title in newly_rejected_titles:
-                                    if title not in existing_negatives:
-                                        negative_data["publishers"][pub_id].append(title)
-
-                                negative_data_changed = True
-                                print(f"     [NEGATIVE CACHE] Appended {len(newly_rejected_titles)} rejected title(s) to negative_searches_{slug}.json")
-
-                        else:
-                            print(f"     [INVALID OUTPUT] Model output was not a valid candidate array. Timestamp NOT recorded.")
-
-                    except Exception as e:
-                        print(f"     [JSON ERROR] Failed to parse output as valid JSON: {str(e)}")
-                        print(f"     [DEBUG RAW]: {raw_response}")
+                        data_changed = True
+                        movie_stats["found"] += 1
+                    else:
+                        # 0 admissible matches: mark all evaluated candidates as N
+                        print(f"     [NOT ADMISSIBLE] All {len(compact_candidates)} candidate(s) scored below {EFFECTIVE_THRESHOLD}%. Marking all as N; remaining PENDING.")
+                        for cand in compact_candidates:
+                            raw_ref = cand["raw_ref"]
+                            if raw_ref.get("is_review") != "N":
+                                raw_ref["is_review"] = "N"
+                                searches_changed = True
+                        movie_stats["not_found"] += 1
                 else:
-                    print(f"     [API FATAL] Publisher exhausted all retries. Moving to next publisher.")
+                    print(f"     [SKIPPED MUTATION] Exhausted retries ({last_error}). Leaving all {len(compact_candidates)} candidate(s) as TBD; timestamp NOT recorded.")
 
         if movie_stats["evaluated"] > 0:
             global_execution_stats.append(movie_stats)
@@ -568,10 +572,6 @@ def main():
             with open(ai_logs_path, "w", encoding="utf-8") as f:
                 json.dump(ai_logs, f, indent=4, ensure_ascii=False)
             print(f"  -> Saved updates to ai_processing_logs.json")
-
-        if negative_data_changed:
-            with open(negative_searches_path, "w", encoding="utf-8") as f:
-                json.dump(negative_data, f, indent=4, ensure_ascii=False)
 
     print_summary_table(global_execution_stats)
     print("\n[COMPLETE] 02-B Gemini Semantic Identification finished.")
