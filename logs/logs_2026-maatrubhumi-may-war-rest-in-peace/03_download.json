@@ -1,0 +1,199 @@
+{
+    "2026-12-29T14:31:04.609125+00:00": {
+        "earlier_completed": 0,
+        "earlier_pending": 31,
+        "processed": 31,
+        "success": 31,
+        "failure": 0,
+        "new_completed": 31,
+        "new_pending": 0,
+        "publisher_details": {
+            "aaj-tak": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_aaj-tak_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 478982
+            },
+            "abp": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_abp_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 504009
+            },
+            "amar-ujala": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_amar-ujala_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 1007275
+            },
+            "bollywood-hungama": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_bollywood-hungama_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 299207
+            },
+            "cinema-express": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_cinema-express_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 2327911
+            },
+            "cinetales": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_cinetales_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 700102
+            },
+            "dainik-bhaskar": {
+                "status": "SUCCESS",
+                "tier": "Tier 3 (Scrape.do)",
+                "file": "webpage_dainik-bhaskar_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 459028
+            },
+            "dainik-jagran": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_dainik-jagran_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 515244
+            },
+            "deccan-chronicle": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_deccan-chronicle_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 1315582
+            },
+            "deccan-herald": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_deccan-herald_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 1741805
+            },
+            "filmfare": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_filmfare_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 627874
+            },
+            "free-press-journal": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_free-press-journal_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 431717
+            },
+            "hindustan": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_hindustan_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 382719
+            },
+            "hindustan-times": {
+                "status": "SUCCESS",
+                "tier": "Tier 3 (Scrape.do)",
+                "file": "webpage_hindustan-times_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 540346
+            },
+            "ians-live": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_ians-live_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 47521
+            },
+            "india-today": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_india-today_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 848981
+            },
+            "koimoi": {
+                "status": "SUCCESS",
+                "tier": "Tier 3 (Scrape.do)",
+                "file": "webpage_koimoi_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 1052448
+            },
+            "lensmen-reviews": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_lensmen-reviews_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 680878
+            },
+            "mint": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_mint_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 316717
+            },
+            "movie-talkies": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_movie-talkies_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 356368
+            },
+            "ndtv": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_ndtv_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 740792
+            },
+            "news18-showsha": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_news18-showsha_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 826613
+            },
+            "outlook": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_outlook_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 273968
+            },
+            "peepingmoon": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_peepingmoon_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 152005
+            },
+            "rediff": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_rediff_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 99912
+            },
+            "scroll-in": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_scroll-in_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 188491
+            },
+            "the-hindu": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_the-hindu_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 291274
+            },
+            "the-indian-express": {
+                "status": "SUCCESS",
+                "tier": "Tier 3 (Scrape.do)",
+                "file": "webpage_the-indian-express_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 725253
+            },
+            "the-quint": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_the-quint_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 727112
+            },
+            "the-telegraph": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_the-telegraph_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 580445
+            },
+            "the-times-of-india": {
+                "status": "SUCCESS",
+                "tier": "Tier 3 (Scrape.do)",
+                "file": "webpage_the-times-of-india_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 470698
+            }
+        }
+    }
+}

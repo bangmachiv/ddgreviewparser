@@ -1,0 +1,788 @@
+{
+    "2026-12-29T14:23:12.491726+00:00": {
+        "publishers_attempted": 42,
+        "publishers_succeeded": 42,
+        "publishers_failed": 0,
+        "chunks_executed": 3,
+        "raw_results_count": 60,
+        "chunk_errors": [],
+        "raw_results": [
+            {
+                "chunk": 1,
+                "rank": 1,
+                "title": "Maatrubhumi: May War Rest In Peace Movie Review: Salman Khan's war film preaches peace but lacks punch",
+                "url": "https://timesofindia.indiatimes.com/entertainment/hindi/movie-reviews/maatrubhumi-may-war-rest-in-peace/movie-review/136445655.cms",
+                "matched_publisher": "the-times-of-india",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 2,
+                "title": "Maatrubhumi: May War Rest In Peace Movie: Showtimes, Review, Songs, Trailer, Posters, News & Videos | eTimes",
+                "url": "https://timesofindia.indiatimes.com/entertainment/Hindi/movie-details/Maatrubhumi:-May-War-Rest-In-Peace/movieshow/126273014.cms",
+                "matched_publisher": "the-times-of-india",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 3,
+                "title": "Maatrubhumi: May War Rest in Peace (2026) | Koimoi",
+                "url": "https://www.koimoi.com/movie/battle-of-galwan",
+                "matched_publisher": "koimoi",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 4,
+                "title": "Maatrubhumi Movie Review: Salman Khan fist-bumps for peace in tropey, exhausting war-drama",
+                "url": "https://www.cinemaexpress.com/hindi/review/2026/Dec/04/maatrubhumi-movie-review-salman-khan-fist-bumps-for-peace-in-tropey-exhausting-war-drama",
+                "matched_publisher": "cinema-express",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 5,
+                "title": "Maatrubhumi: May War Rest in Peace Works Where It Matters Most",
+                "url": "https://www.deccanchronicle.com/amp/entertainment/bollywood/maatrubhumi-may-war-rest-in-peace-works-where-it-matters-most-2010725",
+                "matched_publisher": "deccan-chronicle",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 6,
+                "title": "Maatrubhumi is not just about the war at the border. It is about the emotional battle that begins at home! : Bollywood News - Bollywood Hungama",
+                "url": "https://www.bollywoodhungama.com/news/features/maatrubhumi-is-not-just-about-the-war-at-the-border-it-is-about-the-emotional-battle-that-begins-at-home",
+                "matched_publisher": "bollywood-hungama",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 7,
+                "title": "Maatrubhumi Box Office Day 6: Salman Khan film earns only Rs 1.75 crore | Entertainment News - Business Standard",
+                "url": "https://www.business-standard.com/entertainment/maatrubhumi-box-office-day-6-salman-khan-film-earns-only-rs-1-75-crore-nc-126121000707_1.html",
+                "matched_publisher": "business-standard",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 8,
+                "title": "Maatrubhumi Trailer Review: Salman Khan Playing A Bihari Was Not On My List Ever - One Thing I Agree - This Film Will Be A Battle!",
+                "url": "https://www.koimoi.com/reviews/trailer-reviews/maatrubhumi-trailer-review-salman-khan-playing-a-bihari-was-not-on-my-list-ever-one-thing-i-agree-this-film-will-be-a-battle",
+                "matched_publisher": "koimoi",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 9,
+                "title": "Apoorva Lakhia's Shocking Revelations About Salman Khan's Maatrubhumi: 'Creativity Became A Casualty'",
+                "url": "https://www.cine-tales.com/apoorva-lakhia-maatrubhumi-release-revelations",
+                "matched_publisher": "cinetales",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 10,
+                "title": "Salman Khan returns in an action-packed avatar In Maatrubhumi: May War Rest In Peace, trailer out now : Bollywood News - Bollywood Hungama",
+                "url": "https://www.bollywoodhungama.com/amp/news/bollywood/salman-khan-returns-in-an-action-packed-avatar-in-maatrubhumi-may-war-rest-in-peace-trailer-out-now",
+                "matched_publisher": "bollywood-hungama",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 11,
+                "title": "Maatrubhumi: May War Rest in Peace Works Where It Matters Most",
+                "url": "https://www.deccanchronicle.com/entertainment/bollywood/maatrubhumi-may-war-rest-in-peace-works-where-it-matters-most-2010725",
+                "matched_publisher": "deccan-chronicle",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 12,
+                "title": "Maatrubhumi Movie Review Ft. Salman Khan: Too Much Bhai, Too Many Songs & Too Little Emotion!",
+                "url": "https://www.koimoi.com/bollywood-movies/movie-reviews/maatrubhumi-movie-review-ft-salman-khan-too-much-bhai-too-many-songs-too-little-emotion",
+                "matched_publisher": "koimoi",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 13,
+                "title": "‘Maatrubhumi’ First Review: Subhash Ghai Lauds Salman Khan’s Film As ‘Must Watch’",
+                "url": "https://news.abplive.com/entertainment/celebrities/maatrubhumi-first-review-subhash-ghai-lauds-salman-khan-s-film-as-must-watch-1846948",
+                "matched_publisher": "abp",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 14,
+                "title": "Chitrangda Singh on her role in ‘Maatrubhumi: May War Rest In Peace’: ‘Very different from women Sudhir Mishra would write’ | Hindi Movie News - Times of India",
+                "url": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/chitrangda-singh-on-her-role-in-salman-khan-led-maatrubhumi-may-war-rest-in-peace-very-different-from-the-women-sudhir-mishra-would-write/articleshow_new/130786552.cms",
+                "matched_publisher": "the-times-of-india",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 15,
+                "title": "Maatrubhumi Movie Review: MAATRUBHUMI is a film with commendable intentions.",
+                "url": "https://www.bollywoodhungama.com/movie/maatrubhumi/critic-review/maatrubhumi-movie-review/maatrubhumi-is-a-film-with-commendable-intentions",
+                "matched_publisher": "bollywood-hungama",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 16,
+                "title": "Maatrubhumi Movie Trailer: 'Maatrubhumi: May War Rest in Peace' trailer out: Salman Khan takes on Chinese troops in Galwan-inspired film; says, 'Let's sort this s**t, bro' | Hindi Movie News - The Times of India",
+                "url": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/maatrubhumi-may-war-rest-in-peace-trailer-out-salman-khan-takes-on-chinese-troops-in-galwan-inspired-film-says-lets-sort-this-st-bro/articleshow/135718140.cms",
+                "matched_publisher": "the-times-of-india",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 17,
+                "title": "Chitrangada Singh reveals Salman Khan’s idea behind Maatrubhumi tagline ‘May War Rest In Peace’ : Bollywood News - Bollywood Hungama",
+                "url": "https://www.bollywoodhungama.com/news/features/chitrangada-singh-reveals-salman-khans-idea-behind-maatrubhumi-tagline-may-war-rest-in-peace",
+                "matched_publisher": "bollywood-hungama",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 18,
+                "title": "'Maatrubhumi: May War Rest in Peace': Chitrangada Singh reveals Salman Khan wrote the film's tagline; 'It’s something he wanted to include' | Hindi Movie News - The Times of India",
+                "url": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/maatrubhumi-may-war-rest-in-peace-chitrangada-singh-reveals-salman-khan-wrote-the-films-tagline-its-something-he-wanted-to-include/articleshow/136581420.cms",
+                "matched_publisher": "the-times-of-india",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 19,
+                "title": "Eetha Vs Maatrubhumi advance booking: Which film is leading ahead of Dec 4 Box Office Day 1? | Entertainment News - Business Standard",
+                "url": "https://www.business-standard.com/entertainment/eetha-vs-maatrubhumi-advance-booking-which-film-is-leading-ahead-of-dec-4-nc-126120300666_1.html",
+                "matched_publisher": "business-standard",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 20,
+                "title": "Salman Khan Movie: Battle of Galwan Renamed to Maatrubhumi",
+                "url": "https://www.deccanherald.com/entertainment/salman-khans-battle-of-galwan-renamed-maatrubhumi-may-war-rest-in-peace-3933435",
+                "matched_publisher": "deccan-herald",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 1,
+                "title": "Maatrubhumi heavy crash on second Friday: Set to become Salman Khan's lowest grosser since London Dreams (2009) –",
+                "url": "https://www.movietalkies.com/news/maatrubhumi-salman-khan-lowest-grosser-since-2009-12901628",
+                "matched_publisher": "movie-talkies",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 2,
+                "title": "Maatrubhumi Review: Salman Khan's peaceful war flick has heart & emotions but falls short in execution –",
+                "url": "https://www.movietalkies.com/reviews/maatrubhumi-review-salman-khan-peaceful-war-flick-heart-emotions-falls-short-in-execution-12863642",
+                "matched_publisher": "movie-talkies",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 3,
+                "title": "‘Maatrubhumi: May War Rest in Peace’ review: Salman Khan delivers an emotionally charged stellar performance",
+                "url": "https://ianslive.in/maatrubhumi-may-war-rest-in-peace-review-salman-khan-delivers-an-emotionally-charged-stellar-performance--20261204142105",
+                "matched_publisher": "ians-live",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 4,
+                "title": "Maatrubhumi: May War Rest In Peace Review | Filmfare.com",
+                "url": "https://www.filmfare.com/reviews/bollywood-movies/maatrubhumi-may-war-rest-in-peace-review-87548.html",
+                "matched_publisher": "filmfare",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 5,
+                "title": "Maatrubhumi Trailer Review: Salman Khan packs a punch as an Indian soldier, asks Chinese soldiers to end enmity –",
+                "url": "https://www.movietalkies.com/news/salman-khan-maatrubhumi-trailer-review-12790087",
+                "matched_publisher": "movie-talkies",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 6,
+                "title": "Maatrubhumi review Salman Khan war film has the right message, but very little to fight for - India Today",
+                "url": "https://www.indiatoday.in/amp/movies/reviews/story/maatrubhumi-review-salman-khan-war-film-has-the-right-message-but-very-little-to-fight-for-3053669-2026-12-04",
+                "matched_publisher": "india-today",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 7,
+                "title": "Salman Khan skipped acclimatisation, shot in freezing rain, says Maatrubhumi director - India Today",
+                "url": "https://www.indiatoday.in/amp/movies/celebrities/story/salman-khan-skipped-acclimatisation-shot-in-freezing-rain-maatrubhumi-director-apoorva-lakhia-3038780-2026-11-14",
+                "matched_publisher": "india-today",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 8,
+                "title": "Fans Call Salman Khan’s Maatrubhumi: May War Rest In Peace A “Must-Watch” With Stadium-Like Climax | Filmfare.com",
+                "url": "https://www.filmfare.com/news/bollywood/fans-call-salman-khans-maatrubhumi-may-war-rest-in-peace-a-must-watch-with-stadium-like-climax-87538.html",
+                "matched_publisher": "filmfare",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 9,
+                "title": "Maatrubhumi box office collection Day 1: Salman Khan gets one of his lowest openings at ₹6 crore, earns half of what Kisi Ka Bhai Kisi Jaan made | Bollywood",
+                "url": "https://www.hindustantimes.com/entertainment/bollywood/maatrubhumi-box-office-collection-day-1-salman-khan-film-gets-his-lowest-openings-at-5-crore-lags-behind-shraddha-kapoor-eetha-101796382355626-amp.html",
+                "matched_publisher": "hindustan-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 10,
+                "title": "Exclusive| Director Apoorva Lakhia on the failure of Maatrubhumi: It’s a lesson one learns to live with | Hindustan Times",
+                "url": "https://www.hindustantimes.com/htcity/cinema/director-apoorva-lakhia-on-the-failure-of-maatrubhumi-it-s-a-lesson-one-learns-to-live-with-101798397491129.html",
+                "matched_publisher": "hindustan-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 11,
+                "title": "Maatrubhumi X review: Salman bhai in his element, but viewers have mixed reactions - India Today",
+                "url": "https://www.indiatoday.in/amp/movies/bollywood/story/maatrubhumi-x-review-salman-bhai-in-his-element-but-viewers-have-mixed-reactions-3053594-2026-12-04",
+                "matched_publisher": "india-today",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 12,
+                "title": "Maatrubhumi Review: Salman Khan Urges For Peace Throughout, But Clash Sequences Are Highlight Of The Movie",
+                "url": "https://www.freepressjournal.in/entertainment/maatrubhumi-review-salman-khan-urges-for-peace-throughout-but-clash-sequences-are-highlight-of-the-movie",
+                "matched_publisher": "free-press-journal",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 13,
+                "title": "Movies releasing in December 2026: Eetha, Doomsday, King and more –",
+                "url": "https://www.movietalkies.com/news/movie-releasing-in-december-2026-12856185",
+                "matched_publisher": "movie-talkies",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 14,
+                "title": "Salman Khan's Maatrubhumi trailer gets 50 million views; Shaurya Chakra, Army veterans praise war drama: 'These stories need to be told'",
+                "url": "https://www.moneycontrol.com/entertainment/salman-khan-s-maatrubhumi-trailer-gets-50-million-views-shaurya-chakra-army-veterans-praise-war-drama-these-stories-need-to-be-told-article-14078580.html",
+                "matched_publisher": "moneycontrol",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 15,
+                "title": "Maatrubhumi vs Eetha Movie Release and Review Live: Divided buzz in theatres - India Today",
+                "url": "https://www.indiatoday.in/movies/bollywood/story/maatrubhumi-vs-eetha-movie-release-and-review-live-updates-salman-khan-chitrangda-singh-shraddha-kapoor-randeep-hooda-film-3053491-2026-12-04",
+                "matched_publisher": "india-today",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 16,
+                "title": "Chitrangada Singh says Salman Khan came up with the tagline ‘may war rest in peace’ for Maatrubhumi and was clear about anti-war messaging | Bollywood",
+                "url": "https://www.hindustantimes.com/entertainment/bollywood/chitrangada-singh-says-salman-khan-came-up-with-the-tagline-may-war-rest-in-peace-for-maatrubhumi-and-was-clear-about-anti-war-messaging-101796741820706-amp.html",
+                "matched_publisher": "hindustan-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 17,
+                "title": "Salman Khan Says Maatrubhumi Celebrates Strength of Matrushakti Amid Women’s Reservation Push | Filmfare.com",
+                "url": "https://www.filmfare.com/news/bollywood/salman-khan-says-maatrubhumi-celebrates-strength-of-matrushakti-amid-womens-reservation-push-87555.html",
+                "matched_publisher": "filmfare",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 18,
+                "title": "Salman Khan brings quirky moves to Maatrubhumi song Madirapan, fans spot Jag Ghoomeya vibe - India Today",
+                "url": "https://www.indiatoday.in/amp/movies/bollywood/story/salman-khan-brings-quirky-moves-maatrubhumi-song-madirapan-fans-spot-jag-ghoomeya-vibe-3042560-2026-11-19",
+                "matched_publisher": "india-today",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 19,
+                "title": "Maatrubhumi trailer: Salman Khan's war drama divides viewers over length and AI visuals - India Today",
+                "url": "https://www.indiatoday.in/amp/movies/bollywood/story/maatrubhumi-trailer-salman-khans-war-drama-divides-viewers-over-length-and-ai-visuals-3036551-2026-11-11",
+                "matched_publisher": "india-today",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 20,
+                "title": "Maatrubhumi FIRST Review: Salman Khan's Film Gets Thumbs Up From Subhash Ghai, Says 'Touching Story Of Soldiers Of India & China...'",
+                "url": "https://www.freepressjournal.in/entertainment/maatrubhumi-first-review-salman-khans-film-gets-thumbs-up-from-subhash-ghai-says-touching-story-of-soldiers-of-india-china",
+                "matched_publisher": "free-press-journal",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 1,
+                "title": "Maatrubhumi Movie Review and Rating: Salman Khan makes love, not war, in the watered down film | Movie-review News - The Indian Express",
+                "url": "https://indianexpress.com/article/entertainment/movie-review/maatrubhumi-movie-review-rating-salman-khan-chitrangada-singh-10991261/lite",
+                "matched_publisher": "the-indian-express",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 2,
+                "title": "Maatrubhumi Movie Review and Release: Salman Khan, Chitrangada Singh Film, Audience Reactions and Day 1 Collection | Bollywood News - The Indian Express",
+                "url": "https://indianexpress.com/article/entertainment/bollywood/maatrubhumi-movie-review-release-live-updates-box-office-collection-10989741/lite",
+                "matched_publisher": "the-indian-express",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 3,
+                "title": "Maatrubhumi Movie Review and Release: Salman Khan, Chitrangada Singh Film, Audience Reactions and Day 1 Collection | Bollywood News - The Indian Express",
+                "url": "https://indianexpress.com/article/entertainment/bollywood/maatrubhumi-movie-review-release-live-updates-box-office-collection-10989741",
+                "matched_publisher": "the-indian-express",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 4,
+                "title": "Maatrubhumi Review: Salman Khan’s War Drama Fails To Make A Case For Peace | Outlook India",
+                "url": "https://www.outlookindia.com/art-entertainment/movie-review/maatrubhumi-review-salman-khans-war-drama-loses-its-way-in-a-battle-for-peace",
+                "matched_publisher": "outlook",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 5,
+                "title": "‘Maatrubhumi’ movie review: A leaner Salman Khan makes a fervent plea for peace - The Hindu",
+                "url": "https://www.thehindu.com/entertainment/movies/maatrubhumi-movie-review-a-leaner-salman-khan-makes-a-fervent-plea-for-peace/article71777118.ece/amp",
+                "matched_publisher": "the-hindu",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 6,
+                "title": "Salman Khan reveals shooting Maatrubhumi while father Salim Khan was on oxygen support: 'I'd come back and see him wearing an oxygen mask' - The Economic Times",
+                "url": "https://economictimes.indiatimes.com/entertainment/bollywood/salman-khan-reveals-shooting-maatrubhumi-while-father-salim-khan-was-on-oxygen-support-id-come-back-and-see-him-wearing-an-oxygen-mask/articleshow/136323827.cms",
+                "matched_publisher": "the-economic-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 7,
+                "title": "Salman Khan Breaks Silence On Maatrubhumi Box Office Failure: 'Bahar Galiyaan Bakte Hue Aye' | Bollywood News - News18",
+                "url": "https://www.news18.com/movies/bollywood/salman-khan-breaks-silence-on-maatrubhumi-box-office-failure-bahar-galiyaan-bakte-hue-aye-10464467.html",
+                "matched_publisher": "news18-showsha",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 8,
+                "title": "Review: Maatrubhumi — When The Nationalism Machine Eats Itself | Outlook India",
+                "url": "https://www.outlookindia.com/entertainment-spotlight/review-maatrubhumi-when-the-nationalism-machine-eats-itself",
+                "matched_publisher": "outlook",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 9,
+                "title": "Maatrubhumi Review, Cast And Plot: Everything You Need To Know About Salman Khan's Film | Bollywood News - News18",
+                "url": "https://www.news18.com/movies/bollywood/maatrubhumi-review-salman-khan-cast-and-plot-everything-you-need-to-know-about-battle-of-galwan-film-ws-l-10452062.html",
+                "matched_publisher": "news18-showsha",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 10,
+                "title": "Maatrubhumi X Review: 'Bhai Has Delivered', Say Netizens; Salman Khan's Film Gets Mixed Reactions | Bollywood News - News18",
+                "url": "https://www.news18.com/movies/bollywood/maatrubhumi-movie-twitter-review-bhai-has-delivered-say-netizens-salman-khans-film-gets-mixed-reactions-ws-t-10452626.html",
+                "matched_publisher": "news18-showsha",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 11,
+                "title": "'Maatrubhumi' Review : Salman Khan’s War Film Is a Boring, Old-Fashioned",
+                "url": "https://www.thequint.com/entertainment/movie-reviews/maatrubhumi-review-salman-khan",
+                "matched_publisher": "the-quint",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 12,
+                "title": "Salman Khan Films Dismisses Censor Trouble For Maatrubhumi | Outlook India",
+                "url": "https://www.outlookindia.com/art-entertainment/salman-khan-films-dismisses-censor-trouble-for-maatrubhumi",
+                "matched_publisher": "outlook",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 13,
+                "title": "Maatrubhumi Review: Salman Khan Does The Heavy Lifting In An Exhausting War Drama - 2 Stars",
+                "url": "https://www.ndtv.com/entertainment/maatrubhumi-review-salman-khan-does-the-heavy-lifting-in-an-exhausting-war-drama-2-stars-12416923",
+                "matched_publisher": "ndtv",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 14,
+                "title": "Maatrubhumi Review: Salman Khan Does The Heavy Lifting In An Exhausting War Drama",
+                "url": "https://www.ndtv.com/entertainment/maatrubhumi-review-salman-khan-does-the-heavy-lifting-in-an-exhausting-war-drama-2-stars-12416923/amp/1",
+                "matched_publisher": "ndtv",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 15,
+                "title": "Maatrubhumi Review: Salman Khan, It's Done, Bro! - Rediff.com",
+                "url": "https://www.rediff.com/movies/review/maatrubhumi-movie-review-salman-khans-war-drama-is-absurd/20261204.htm?print=true",
+                "matched_publisher": "rediff",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 16,
+                "title": "Maatrubhumi Movie Review: Salman Khan's War Drama Is Absurd - Rediff.com",
+                "url": "https://m.rediff.com/amp/movies/review/maatrubhumi-movie-review-salman-khans-war-drama-is-absurd/20261204.htm",
+                "matched_publisher": "rediff",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 17,
+                "title": "LIVE BLOG: Get Early Updates of Maatrubhumi: May War Rest in Peace Review | Rediff.com",
+                "url": "https://m.rediff.com/news/live-early-updates-of-maatrubhumi-may-war-rest-in-peace-review",
+                "matched_publisher": "rediff",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 18,
+                "title": "maatrubhumi may war rest in peace: Latest News & Videos, Photos about maatrubhumi may war rest in peace | The Economic Times - Page 1",
+                "url": "https://economictimes.indiatimes.com/topic/maatrubhumi-may-war-rest-in-peace",
+                "matched_publisher": "the-economic-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 19,
+                "title": "'100x Better Than Border 2': Internet Praises Salman Khan's Maatrubhumi Trailer",
+                "url": "https://www.ndtv.com/entertainment/100x-better-than-border-2-internet-praises-salman-khans-maatrubhumi-trailer-12311172",
+                "matched_publisher": "ndtv",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 20,
+                "title": "Maatrubhumi Movie Review: Salman Khan's War Drama Is Absurd - Rediff.com movies",
+                "url": "https://www.rediff.com/movies/review/maatrubhumi-movie-review-salman-khans-war-drama-is-absurd/20261204.htm",
+                "matched_publisher": "rediff",
+                "action": "DUPLICATE"
+            }
+        ],
+        "publisher_details": {
+            "aaj-tak": {
+                "status": "SUCCESS",
+                "prior_results": 13,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 13
+            },
+            "abp": {
+                "status": "SUCCESS",
+                "prior_results": 13,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 13
+            },
+            "amar-ujala": {
+                "status": "SUCCESS",
+                "prior_results": 10,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 10
+            },
+            "bollywood-hungama": {
+                "status": "SUCCESS",
+                "prior_results": 11,
+                "new_tavily_added": 2,
+                "duplicate_tavily_skipped": 2,
+                "total_results": 13
+            },
+            "bollyspice": {
+                "status": "SUCCESS",
+                "prior_results": 7,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 7
+            },
+            "business-standard": {
+                "status": "SUCCESS",
+                "prior_results": 4,
+                "new_tavily_added": 2,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 6
+            },
+            "cinema-express": {
+                "status": "SUCCESS",
+                "prior_results": 13,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 13
+            },
+            "cinetales": {
+                "status": "SUCCESS",
+                "prior_results": 8,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 8
+            },
+            "dainik-bhaskar": {
+                "status": "SUCCESS",
+                "prior_results": 6,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 6
+            },
+            "dainik-jagran": {
+                "status": "SUCCESS",
+                "prior_results": 13,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 13
+            },
+            "deccan-chronicle": {
+                "status": "SUCCESS",
+                "prior_results": 11,
+                "new_tavily_added": 1,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 12
+            },
+            "deccan-herald": {
+                "status": "SUCCESS",
+                "prior_results": 8,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 8
+            },
+            "filmfare": {
+                "status": "SUCCESS",
+                "prior_results": 12,
+                "new_tavily_added": 1,
+                "duplicate_tavily_skipped": 2,
+                "total_results": 13
+            },
+            "firstpost": {
+                "status": "SUCCESS",
+                "prior_results": 2,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 2
+            },
+            "free-press-journal": {
+                "status": "SUCCESS",
+                "prior_results": 9,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 2,
+                "total_results": 9
+            },
+            "hindustan": {
+                "status": "SUCCESS",
+                "prior_results": 10,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 10
+            },
+            "hindustan-times": {
+                "status": "SUCCESS",
+                "prior_results": 12,
+                "new_tavily_added": 3,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 15
+            },
+            "ians-live": {
+                "status": "SUCCESS",
+                "prior_results": 10,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 10
+            },
+            "india-today": {
+                "status": "SUCCESS",
+                "prior_results": 13,
+                "new_tavily_added": 5,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 18
+            },
+            "koimoi": {
+                "status": "SUCCESS",
+                "prior_results": 8,
+                "new_tavily_added": 1,
+                "duplicate_tavily_skipped": 2,
+                "total_results": 9
+            },
+            "lensmen-reviews": {
+                "status": "SUCCESS",
+                "prior_results": 9,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 9
+            },
+            "lokmat": {
+                "status": "SUCCESS",
+                "prior_results": 10,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 10
+            },
+            "mid-day": {
+                "status": "SUCCESS",
+                "prior_results": 8,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 8
+            },
+            "mint": {
+                "status": "SUCCESS",
+                "prior_results": 12,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 12
+            },
+            "moneycontrol": {
+                "status": "SUCCESS",
+                "prior_results": 9,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 9
+            },
+            "movie-talkies": {
+                "status": "SUCCESS",
+                "prior_results": 10,
+                "new_tavily_added": 1,
+                "duplicate_tavily_skipped": 3,
+                "total_results": 11
+            },
+            "navbharat-times": {
+                "status": "SUCCESS",
+                "prior_results": 7,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 7
+            },
+            "ndtv": {
+                "status": "SUCCESS",
+                "prior_results": 12,
+                "new_tavily_added": 2,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 14
+            },
+            "news18-showsha": {
+                "status": "SUCCESS",
+                "prior_results": 10,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 3,
+                "total_results": 10
+            },
+            "outlook": {
+                "status": "SUCCESS",
+                "prior_results": 14,
+                "new_tavily_added": 1,
+                "duplicate_tavily_skipped": 2,
+                "total_results": 15
+            },
+            "peepingmoon": {
+                "status": "SUCCESS",
+                "prior_results": 9,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 9
+            },
+            "rediff": {
+                "status": "SUCCESS",
+                "prior_results": 12,
+                "new_tavily_added": 3,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 15
+            },
+            "scroll-in": {
+                "status": "SUCCESS",
+                "prior_results": 4,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 4
+            },
+            "south-asian-herald": {
+                "status": "SUCCESS",
+                "prior_results": 6,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 6
+            },
+            "the-economic-times": {
+                "status": "SUCCESS",
+                "prior_results": 8,
+                "new_tavily_added": 2,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 10
+            },
+            "the-federal": {
+                "status": "SUCCESS",
+                "prior_results": 4,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 4
+            },
+            "the-hindu": {
+                "status": "SUCCESS",
+                "prior_results": 10,
+                "new_tavily_added": 1,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 11
+            },
+            "the-indian-express": {
+                "status": "SUCCESS",
+                "prior_results": 14,
+                "new_tavily_added": 2,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 16
+            },
+            "the-quint": {
+                "status": "SUCCESS",
+                "prior_results": 9,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 9
+            },
+            "the-telegraph": {
+                "status": "SUCCESS",
+                "prior_results": 12,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 12
+            },
+            "the-times-of-india": {
+                "status": "SUCCESS",
+                "prior_results": 15,
+                "new_tavily_added": 2,
+                "duplicate_tavily_skipped": 3,
+                "total_results": 17
+            },
+            "the-tribune": {
+                "status": "SUCCESS",
+                "prior_results": 5,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 5
+            }
+        }
+    }
+}

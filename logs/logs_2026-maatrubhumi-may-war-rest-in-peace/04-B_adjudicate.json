@@ -1,0 +1,18 @@
+{
+    "2026-12-29T14:31:06.667775+00:00": {
+        "earlier_completed": 0,
+        "earlier_pending": 1,
+        "processed": 1,
+        "success": 1,
+        "failure": 0,
+        "new_completed": 1,
+        "new_pending": 0,
+        "publisher_details": {
+            "deccan-chronicle": {
+                "status": "SUCCESS",
+                "adjudication": "YES",
+                "model": "gemini-3.5-flash-lite"
+            }
+        }
+    }
+}

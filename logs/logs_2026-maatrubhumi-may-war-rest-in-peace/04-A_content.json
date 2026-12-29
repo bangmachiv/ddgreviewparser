@@ -1,0 +1,18 @@
+{
+    "2026-12-29T14:31:04.982744+00:00": {
+        "earlier_completed": 0,
+        "earlier_pending": 1,
+        "processed": 1,
+        "success": 1,
+        "failure": 0,
+        "new_completed": 1,
+        "new_pending": 0,
+        "publisher_details": {
+            "deccan-chronicle": {
+                "status": "SUCCESS",
+                "file": "content_deccan-chronicle_2026-maatrubhumi-may-war-rest-in-peace.txt",
+                "characters": 9442
+            }
+        }
+    }
+}
