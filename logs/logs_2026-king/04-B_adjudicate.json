@@ -24,5 +24,31 @@
         "new_completed": 1,
         "new_pending": 0,
         "publisher_details": {}
+    },
+    "2026-12-29T13:57:12.716475+00:00": {
+        "earlier_completed": 0,
+        "earlier_pending": 3,
+        "processed": 3,
+        "success": 3,
+        "failure": 0,
+        "new_completed": 3,
+        "new_pending": 0,
+        "publisher_details": {
+            "bollyspice": {
+                "status": "SUCCESS",
+                "adjudication": "YES",
+                "model": "gemini-3.5-flash-lite"
+            },
+            "rediff": {
+                "status": "SUCCESS",
+                "adjudication": "YES",
+                "model": "gemini-3.5-flash-lite"
+            },
+            "the-tribune": {
+                "status": "SUCCESS",
+                "adjudication": "YES",
+                "model": "gemini-3.5-flash-lite"
+            }
+        }
     }
 }
