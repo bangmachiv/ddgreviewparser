@@ -784,5 +784,791 @@
                 "total_results": 11
             }
         }
+    },
+    "2026-12-29T12:28:16.447941+00:00": {
+        "publishers_attempted": 42,
+        "publishers_succeeded": 42,
+        "publishers_failed": 0,
+        "chunks_executed": 3,
+        "raw_results_count": 60,
+        "chunk_errors": [],
+        "raw_results": [
+            {
+                "chunk": 1,
+                "rank": 1,
+                "title": "King Movie Review Quicker: Raghav Juyal Terrified With Shah Rukh Khan’s Dehshat In The 1st Frame - What A Beginning To The End Of 2026!",
+                "url": "https://www.koimoi.com/bollywood/king-movie-review-quicker-raghav-juyal-terrified-with-shah-rukh-khans-dehshat-in-the-1st-frame-what-a-beginning-to-the-end-of-2026",
+                "matched_publisher": "koimoi",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 2,
+                "title": "King (2026) | Koimoi",
+                "url": "https://www.koimoi.com/movie/king",
+                "matched_publisher": "koimoi",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 3,
+                "title": "Shah Rukh Khan movie: SRK starrer King opens to massive fan applause",
+                "url": "https://www.deccanherald.com/entertainment/king-fdfs-king-sized-blockbuster-or-patience-testing-shah-rukh-khan-starrer-draws-mixed-fan-reactions-4265999",
+                "matched_publisher": "deccan-herald",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 4,
+                "title": "King Movie Reviews: 'King' Twitter reviews: Shah Rukh Khan's action film declared a 'blockbuster'; Fans applaud Suhana Khan, Abhisehk Bachchan and Anil Kapoor's standout performances | - The Times of India",
+                "url": "https://timesofindia.indiatimes.com/King-Twitter-reviews-Shah-Rukh-Khans-action-film-declared-a-blockbuster-Fans-applaud-Suhana-Khan-Abhisehk-Bachchan-and-Anil-Kapoors-standout-performances/articleshow/137000586.cms",
+                "matched_publisher": "the-times-of-india",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 5,
+                "title": "King Trailer Review: 'King' trailer social media review: Fans hail Shah Rukh Khan's screen presence, call Anil Kapoor and Abhishek Bachchan's never-seen avatars 'surreal' | Hindi Movie News - The Times of India",
+                "url": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/king-trailer-social-media-review-fans-hail-shah-rukh-khans-screen-presence-call-anil-kapoor-and-abhishek-bachchans-never-seen-avatars-surreal/articleshow/136751350.cms",
+                "matched_publisher": "the-times-of-india",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 6,
+                "title": "King Movie: Review | Release Date (2026) | Songs | Music | Images | Official Trailers | Videos | Photos | News - Bollywood Hungama",
+                "url": "https://www.bollywoodhungama.com?p=1782124",
+                "matched_publisher": "bollywood-hungama",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 7,
+                "title": "'King' movie review: The Christmas gift when Santa hates you",
+                "url": "https://www.deccanherald.com/entertainment/king-movie-review-the-christmas-gift-when-santa-hates-you-4266801",
+                "matched_publisher": "deccan-herald",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 8,
+                "title": "एक King पर भारी पड़े 6 खलनायक, Anil Kapoor ही नहीं इस एक्टर का लुक देख खड़े हो जाएंगे रोंगटे - king trailer anil kapoor to abhishek bachchan and raghav juyal 6 villain looks give tough competition to shah rukh khan",
+                "url": "https://www.jagran.com/entertainment/bollywood-king-trailer-anil-kapoor-to-abhishek-bachchan-and-raghav-juyal-6-villain-looks-give-tough-competition-to-shah-rukh-khan-40469738.html",
+                "matched_publisher": "dainik-jagran",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 9,
+                "title": "शाहरुख खान की 'किंग' ने ओपनिंग डे पर तोड़े रिकॉर्ड्स, बनी 2026 की बॉलीवुड की चौथी हाईएस्ट ओपनर | King Movie Box office Collection Shah Rukh Khan Film Becomes 2026 fourth biggest Opener",
+                "url": "https://www.abplive.com/entertainment/bollywood/king-movie-box-office-collection-shah-rukh-khan-film-becomes-2026-fourth-biggest-opener-3231341",
+                "matched_publisher": "abp",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 10,
+                "title": "King to be cut by 15 to 17 minutes; newer shots to be added with better VFX: Report",
+                "url": "https://www.cinemaexpress.com/hindi/news/2026/Dec/25/king-to-be-cut-by-15-to-17-minutes-newer-shots-to-be-added-with-better-vfx-report",
+                "matched_publisher": "cinema-express",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 11,
+                "title": "'किंग' ने वर्ल्डवाइड की धांसू ओपनिंग, 'दृश्यम 3' को पछाड़ा, बना दिया साल 2026 का इतना बड़ा रिकॉर्ड | King Box Office Collection Day 1 worldwide Shah Rukh Khan Film become third highest Opening movie of 2026 beat Drishyam 3",
+                "url": "https://www.abplive.com/entertainment/bollywood/king-box-office-collection-day-1-worldwide-shah-rukh-khan-film-become-third-highest-opening-movie-of-2026-beat-drishyam-3-3231473",
+                "matched_publisher": "abp",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 12,
+                "title": "King Movie: Review | Release Date (2026) | Songs | Music | Images | Official Trailers | Videos | Photos | News - Bollywood Hungama",
+                "url": "https://www.bollywoodhungama.com/movie/king",
+                "matched_publisher": "bollywood-hungama",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 13,
+                "title": "Shah Rukh Khan BREAKS SILENCE on controversial Durga Puja scene in King: “If any part of it has hurt anyone, that matters to us more than anything else” : Bollywood News - Bollywood Hungama",
+                "url": "https://www.bollywoodhungama.com/news/bollywood/shah-rukh-khan-breaks-silence-on-controversial-durga-puja-scene-in-king-if-any-part-of-it-has-hurt-anyone-that-matters-to-us-more-than-anything-else",
+                "matched_publisher": "bollywood-hungama",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 14,
+                "title": "Shah Rukh Khan starrer KING locks Christmas 2026 release; explosive new teaser take fan frenzy to the next level : Bollywood News - Bollywood Hungama",
+                "url": "https://www.bollywoodhungama.com/news/bollywood/shah-rukh-khan-starrer-king-locks-christmas-2026-release-explosive-new-teaser-take-fan-frenzy-next-level",
+                "matched_publisher": "bollywood-hungama",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 15,
+                "title": "King Durga Pandal Fight Scene Removed: दुर्गा पंडाल सीन पर बवाल के बाद सिद्धार्थ आनंद का बड़ा ऐलान, शाहरुख की 'किंग' से हटाया विवादित सीन - shah rukh khan king movie durga pandal fight scene removed siddharth anand announced 200 crore box office tmovf - AajTak",
+                "url": "https://www.aajtak.in/entertainment/bollywood-news/story/shah-rukh-khan-king-movie-durga-pandal-fight-scene-removed-siddharth-anand-announced-200-crore-box-office-tmovf-dskc-2731556-2026-12-26",
+                "matched_publisher": "aaj-tak",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 16,
+                "title": "King trailer out: SRK turns menacing, Suhana joins him in action thriller | Entertainment News - Business Standard",
+                "url": "https://www.business-standard.com/entertainment/shah-rukh-khan-king-trailer-out-now-daughter-suhana-also-geared-up-nc-126121500627_1.html",
+                "matched_publisher": "business-standard",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 17,
+                "title": "Shah Rukh Khan–Siddharth Anand’s King Set for Christmas 2026 Release",
+                "url": "https://www.deccanherald.com/entertainment/shah-rukh-khan-and-siddharth-anands-king-set-for-christmas-eve-release-3874973",
+                "matched_publisher": "deccan-herald",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 18,
+                "title": "King Cast List | King Movie Star Cast | Release Date | Movie Trailer | Review- Bollywood Hungama",
+                "url": "https://www.bollywoodhungama.com/movie/king/cast",
+                "matched_publisher": "bollywood-hungama",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 19,
+                "title": "King movie row: Suvendu Adhikari reacts to Durga Puja scene",
+                "url": "https://www.deccanherald.com/india/it-has-hurt-the-sentiments-of-sanatanis-bengal-cm-suvendu-reacts-to-king-row-opposes-protests-in-cinemas-4269032",
+                "matched_publisher": "deccan-herald",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 20,
+                "title": "Shah Rukh Khan’s King locks Christmas 2026 release, teaser sets the tone",
+                "url": "https://timesofindia.indiatimes.com/videos/etimes/bollywood/shah-rukh-khans-king-locks-christmas-2026-release-teaser-sets-the-tone/videoshow/130496639.cms",
+                "matched_publisher": "the-times-of-india",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 1,
+                "title": "King review and release live updates: Shah Rukh Khan and Suhana's ‘patience-testing’ film gets brutal first reactions | Bollywood",
+                "url": "https://www.hindustantimes.com/entertainment/bollywood/king-movie-release-review-live-updates-shah-rukh-khan-deepika-padukone-abhishek-bachchan-suhana-khan-box-office-101798083257481.html",
+                "matched_publisher": "hindustan-times",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 2,
+                "title": "King Movie Review LIVE updates: Shah Rukh Khan's action-packed thriller grosses Rs 42.18 crore in India by 7 PM | Moneycontrol News",
+                "url": "https://www.moneycontrol.com/entertainment/king-movie-review-live-updates-shah-rukh-khan-deepika-padukone-suhana-srk-king-review-and-box-office-collection-liveblog-14109237.html",
+                "matched_publisher": "moneycontrol",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 3,
+                "title": "King Twitter Review: Shah Rukh Khan's entry scene impresses, Suhana's acting, VFX get mixed reactions",
+                "url": "https://www.moneycontrol.com/entertainment/king-twitter-review-shah-rukh-khan-s-entry-scene-impresses-netizens-criticise-suhana-s-acting-pathetic-vfx-and-ai-usage-article-14110581.html",
+                "matched_publisher": "moneycontrol",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 4,
+                "title": "King Movie Review and Release highlights: Fan-fest with king-sized madness from SRK & family - India Today",
+                "url": "https://www.indiatoday.in/movies/bollywood/story/king-movie-release-and-review-live-updates-shah-rukh-khan-suhana-khan-deepika-padukone-film-3067844-2026-12-24",
+                "matched_publisher": "india-today",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 5,
+                "title": "Shah Rukh Khan's King: Siddharth Anand plans shorter cut with improved VFX - India Today",
+                "url": "https://www.indiatoday.in/amp/movies/bollywood/story/shah-rukh-khan-king-siddharth-anand-revised-cut-improved-vfx-3068714-2026-12-25",
+                "matched_publisher": "india-today",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 6,
+                "title": "King Review: SRK charms, Suhana impresses, but Siddharth Anand's film proves too tedious for its own good",
+                "url": "https://www.firstpost.com/lifestyle/king-review-srk-charms-suhana-impresses-but-siddharth-anands-film-proves-too-tedious-for-its-own-good-14068776.html",
+                "matched_publisher": "firstpost",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 7,
+                "title": "Karan Johar gives King trailer a roaring review, praises Shah Rukh and Suhana - India Today",
+                "url": "https://www.indiatoday.in/movies/celebrities/story/karan-johar-gives-king-trailer-a-roaring-review-praises-shah-rukh-khan-and-suhana-3061779-2026-12-15",
+                "matched_publisher": "india-today",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 8,
+                "title": "Fact Check: Salman fans target SRK's 'King' with fake reviews - India Today",
+                "url": "https://www.indiatoday.in/amp/fact-check/story/king-fact-check-old-srk-reviews-shared-by-salman-khan-fan-accounts-3068398-2026-12-24",
+                "matched_publisher": "india-today",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 9,
+                "title": "Fact Check: Salman fans target SRK's 'King' with fake reviews - India Today",
+                "url": "https://www.indiatoday.in/fact-check/story/king-fact-check-old-srk-reviews-shared-by-salman-khan-fan-accounts-3068398-2026-12-24",
+                "matched_publisher": "india-today",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 10,
+                "title": "Happy Patel: Khatarnaak Jasoos Movie Review: Vir Das turns absurdity into strength in a bold, unruly comedy",
+                "url": "https://www.moneycontrol.com/shorts/entertainment/happy-patel-khatarnaak-jasoos-movie-review-vir-das-turns-absurdity-into-strength-in-a-bold-unruly-comedy",
+                "matched_publisher": "moneycontrol",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 11,
+                "title": "King movie review: Shah Rukh Khan and Suhana Khan drive action-packed revenge drama - India Today",
+                "url": "https://www.indiatoday.in/movies/reviews/story/king-movie-review-shah-rukh-khan-suhana-khan-action-revenge-drama-fan-service-3067945-2026-12-24",
+                "matched_publisher": "india-today",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 12,
+                "title": "King box office collection Day 2 Shah Rukh Khan Suhana Khan film nears Rs 200 crore worldwide - India Today",
+                "url": "https://www.indiatoday.in/movies/bollywood/story/king-box-office-collection-day-2-shah-rukh-khan-suhana-khan-film-nears-rs-200-crore-worldwide-3068977-2026-12-26",
+                "matched_publisher": "india-today",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 13,
+                "title": "Shah Rukh Khan's King song Tu Mil Jaaye Twitter review: Fans slam Siddharth Anand’s 'recycled' formula and 'over-polished' CGI, Netizens ask, 'why real locations look like a green screen?'",
+                "url": "https://www.moneycontrol.com/entertainment/shah-rukh-khan-s-king-song-tu-mil-jaaye-twitter-review-fans-slam-siddharth-anand-s-recycled-formula-and-over-polished-cgi-netizens-ask-why-real-locations-look-like-a-green-screen-article-14066369.html",
+                "matched_publisher": "moneycontrol",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 14,
+                "title": "Shah Rukh Khan's King gets legal notice over Maa Durga fight sequence - India Today",
+                "url": "https://www.indiatoday.in/amp/movies/bollywood/story/king-shah-rukh-khan-legal-notice-fight-scene-women-dressed-maa-durga-3068987-2026-12-26",
+                "matched_publisher": "india-today",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 15,
+                "title": "The King movie review: Robert Pattinson’s unhinged performance outshines Netflix’s period drama | Hollywood",
+                "url": "https://www.hindustantimes.com/hollywood/the-king-movie-review-robert-pattinson-s-unhinged-performance-outshines-netflix-s-period-drama/story-IOaltg5nhis3G4enaANEaO.html",
+                "matched_publisher": "hindustan-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 16,
+                "title": "King Review | Siddharth Anand’s Film Is the Movie Equivalent of a Green Screen Garbage Can",
+                "url": "https://lensmenreviews.com/king-hinid-movie-review-2026",
+                "matched_publisher": "lensmen-reviews",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 17,
+                "title": "SRK's King isn't India's most anticipated film of 2026, read to know which movie tops the list",
+                "url": "https://www.moneycontrol.com/entertainment/srk-s-king-isn-t-india-s-most-anticipated-film-of-2026-read-to-know-which-movie-tops-the-list-article-13962134.html",
+                "matched_publisher": "moneycontrol",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 18,
+                "title": "'Jhoot Bol Rahe Hai': Raghav Juyal Denies Playing Antagonist In Shah Rukh Khan's King, Says Film Has A 'Very Unique Plot'",
+                "url": "https://www.freepressjournal.in/entertainment/jhoot-bol-rahe-hai-raghav-juyal-denies-playing-antagonist-in-shah-rukh-khans-king-says-film-has-a-very-unique-plot",
+                "matched_publisher": "free-press-journal",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 19,
+                "title": "The Woman King movie review: Viola Davis impresses as brave warrior general in historical action film | Hollywood",
+                "url": "https://www.hindustantimes.com/entertainment/hollywood/the-woman-king-review-a-splendid-viola-davis-leads-a-team-of-brave-warriors-101675426676266.html",
+                "matched_publisher": "hindustan-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 20,
+                "title": "Mufasa: The Lion King Movie Review | Filmfare.com",
+                "url": "https://www.filmfare.com/reviews/hollywood-movies/mufasa-the-lion-king-movie-review-70306.html",
+                "matched_publisher": "filmfare",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 1,
+                "title": "King Movie Release LIVE Updates: Shah Rukh Khan Is ‘Terrific’, Aryan Khan's Cameo Stuns Fans; 'Biggest Twist' Leaked? - News18",
+                "url": "https://www.news18.com/movies/bollywood/king-movie-review-release-live-updates-shah-rukh-khan-suhana-khan-abhishek-bachchan-rating-imdb-box-office-collection-day-1-public-review-reactions-liveblog-10480869.html",
+                "matched_publisher": "news18-showsha",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 2,
+                "title": "King X Review: Fans Call Shah Rukh Khan's Film A 'Blockbuster' And 'Cinematic Spectacle'",
+                "url": "https://www.ndtv.com/entertainment/king-x-review-fans-call-shah-rukh-khans-film-a-blockbuster-and-cinematic-spectacle-12507858",
+                "matched_publisher": "ndtv",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 3,
+                "title": "King Early X Reviews: 'Shah Rukh Khan's Film Is Better Than Pathaan And Jawan, Suhana's Acting Looks Forced,' Per Internet",
+                "url": "https://www.ndtv.com/entertainment/king-early-x-reviews-shah-rukh-khans-film-is-better-than-pathaan-and-jawan-suhanas-acting-looks-forced-per-internet-12506618",
+                "matched_publisher": "ndtv",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 4,
+                "title": "King Movie Review and Rating: | Movie-review News - The Indian Express",
+                "url": "https://indianexpress.com/article/entertainment/movie-review/king-movie-review-shah-rukh-khan-suhana-khan-gets-in-the-way-siddharth-anand-11019169",
+                "matched_publisher": "the-indian-express",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 5,
+                "title": "‘King’: Where is the Shah Rukh Khan we love? - The Hindu",
+                "url": "https://www.thehindu.com/entertainment/movies/king-where-is-the-shah-rukh-khan-we-love-deepika-padukone-anil-kapoor-suhana-khan/article71852045.ece",
+                "matched_publisher": "the-hindu",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 6,
+                "title": "Shah Rukh Khan's King Faces Legal Notice Over Fight Scene Featuring Women Dressed As Goddess Durga",
+                "url": "https://www.ndtv.com/entertainment/shah-rukh-khans-king-faces-legal-notice-over-fight-scene-featuring-women-dressed-as-goddess-durga-12513948/amp/1",
+                "matched_publisher": "ndtv",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 7,
+                "title": "Aryan Khan's Cameo Confirms King 2; King Post-Credit Scene Hints At Face Off Against Shah Rukh Khan | Bollywood News - News18",
+                "url": "https://www.news18.com/movies/bollywood/aryan-khans-cameo-confirms-king-2-king-post-credit-scene-hints-at-face-off-against-shah-rukh-khan-ws-l-10481146.html",
+                "matched_publisher": "news18-showsha",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 8,
+                "title": "King Cast: Meet Shah Rukh Khan, Suhana Khan, Deepika Padukone And All The Stars In Siddharth Anand's Film | Bollywood News - News18",
+                "url": "https://www.news18.com/movies/bollywood/king-cast-meet-shah-rukh-khan-suhana-khan-deepika-padukone-and-all-the-stars-in-siddharth-anands-film-ws-l-10468595.html",
+                "matched_publisher": "news18-showsha",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 9,
+                "title": "King Movie Release Date: Shah Rukh Khan Film’s Cast, Ticket Prices and Advance Booking | Bollywood News - The Indian Express",
+                "url": "https://indianexpress.com/article/entertainment/bollywood/king-movie-release-date-shah-rukh-khan-cast-ticket-price-advance-booking-11017893",
+                "matched_publisher": "the-indian-express",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 10,
+                "title": "‘King’ trailer: A ruthless Shah Rukh Khan in Siddharth Anand’s action thriller - The Hindu",
+                "url": "https://www.thehindu.com/entertainment/movies/king-trailer-shah-rukh-khan-king-srk-suhana-khan-deepika-padukone-siddharth-anand-anil-kapoor/article71816912.ece",
+                "matched_publisher": "the-hindu",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 11,
+                "title": "King Box Office Collection Day 1 LIVE Updates: Shah Rukh Khan and Suhana Khan’s Film Earns Rs 99 Crore | Bollywood News - The Indian Express",
+                "url": "https://indianexpress.com/article/entertainment/bollywood/king-box-office-collection-day-1-shah-rukh-khan-suhana-khan-live-updates-11020053",
+                "matched_publisher": "the-indian-express",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 12,
+                "title": "'Deliberate Attempt To Pull Down': Trade Expert Warns Against Fake Reviews Targeting Shah Rukh Khan's King Ahead Of Release",
+                "url": "https://www.ndtv.com/entertainment/deliberate-attempt-to-pull-down-trade-expert-warns-against-fake-reviews-targeting-shah-rukh-khans-king-ahead-of-release-12504283",
+                "matched_publisher": "ndtv",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 13,
+                "title": "‘King’ movie review: Shah Rukh Khan dazzles in a bloated action juggernaut - The Hindu",
+                "url": "https://www.thehindu.com/entertainment/movies/king-movie-shah-rukh-khan-deepika-padukone-anil-kapoor-suhana-khan-abhishek-bachchan-siddharth-anand/article71852724.ece",
+                "matched_publisher": "the-hindu",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 14,
+                "title": "'Bald Is Beautiful': Shah Rukh Khan Has The Sweetest Compliment For Anil Kapoor's King Look",
+                "url": "https://www.ndtv.com/entertainment/bald-is-beautiful-shah-rukh-khan-has-the-sweetest-compliment-for-anil-kapoors-king-look-12482827",
+                "matched_publisher": "ndtv",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 15,
+                "title": "King X Review: Shah Rukh Khan Film Has 'Tedious' Screenplay, Suhana Is Good But Training Scenes 'Test Patience' | Bollywood News - News18",
+                "url": "https://www.news18.com/movies/bollywood/king-x-review-shah-rukh-khan-suhana-khan-abhishek-bachchan-movie-twitter-reactions-tedious-screenplay-entry-scene-ws-l-10481064.html",
+                "matched_publisher": "news18-showsha",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 16,
+                "title": "King Movie Review and Release LIVE: Shah Rukh Khan, Suhana Khan, Deepika Padukone, Audience Reactions and Day 1 Box Office Collection | Bollywood News - The Indian Express",
+                "url": "https://indianexpress.com/article/entertainment/bollywood/king-movie-review-release-live-updates-shah-rukh-khan-suhana-khan-deepika-padukone-11018041",
+                "matched_publisher": "the-indian-express",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 17,
+                "title": "King Movie Release LIVE: Shah Rukh Khan, SRK Film Review, Box Office Updates",
+                "url": "https://www.ndtv.com/entertainment/king-movie-release-live-shah-rukh-khan-srk-film-review-box-office-updates-12504823",
+                "matched_publisher": "ndtv",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 18,
+                "title": "Shah Rukh Khan’s King gets U/A 16+ certificate; CBFC flags religious reference, violent scenes | Bollywood News - The Indian Express",
+                "url": "https://indianexpress.com/article/entertainment/bollywood/shah-rukh-khan-king-gets-u-a-16-certificate-cbfc-flags-religious-reference-violent-scenes-11010811",
+                "matched_publisher": "the-indian-express",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 19,
+                "title": "‘King’: Shah Rukh Khan exudes intensity in new poster from actioner - The Hindu",
+                "url": "https://www.thehindu.com/entertainment/movies/king-shah-rukh-khan-exudes-intensity-in-new-poster-from-actioner/article71629923.ece",
+                "matched_publisher": "the-hindu",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 20,
+                "title": "King Trailer Review: Shah Rukh Khan, Suhana Khan Star in Siddharth Anand's Action Film - Rediff.com movies",
+                "url": "https://www.rediff.com/movies/report/king-trailer-review-shah-rukh-khan-suhana-khan-star-in-siddharth-anands-action-film/20261215.htm",
+                "matched_publisher": "rediff",
+                "action": "ADDED"
+            }
+        ],
+        "publisher_details": {
+            "aaj-tak": {
+                "status": "SUCCESS",
+                "prior_results": 9,
+                "new_tavily_added": 1,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 10
+            },
+            "abp": {
+                "status": "SUCCESS",
+                "prior_results": 12,
+                "new_tavily_added": 2,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 14
+            },
+            "amar-ujala": {
+                "status": "SUCCESS",
+                "prior_results": 12,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 12
+            },
+            "bollywood-hungama": {
+                "status": "SUCCESS",
+                "prior_results": 8,
+                "new_tavily_added": 4,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 12
+            },
+            "bollyspice": {
+                "status": "SUCCESS",
+                "prior_results": 12,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 12
+            },
+            "business-standard": {
+                "status": "SUCCESS",
+                "prior_results": 13,
+                "new_tavily_added": 1,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 14
+            },
+            "cinema-express": {
+                "status": "SUCCESS",
+                "prior_results": 14,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 14
+            },
+            "cinetales": {
+                "status": "SUCCESS",
+                "prior_results": 12,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 12
+            },
+            "dainik-bhaskar": {
+                "status": "SUCCESS",
+                "prior_results": 4,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 4
+            },
+            "dainik-jagran": {
+                "status": "SUCCESS",
+                "prior_results": 14,
+                "new_tavily_added": 1,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 15
+            },
+            "deccan-chronicle": {
+                "status": "SUCCESS",
+                "prior_results": 15,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 15
+            },
+            "deccan-herald": {
+                "status": "SUCCESS",
+                "prior_results": 7,
+                "new_tavily_added": 2,
+                "duplicate_tavily_skipped": 2,
+                "total_results": 9
+            },
+            "filmfare": {
+                "status": "SUCCESS",
+                "prior_results": 9,
+                "new_tavily_added": 1,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 10
+            },
+            "firstpost": {
+                "status": "SUCCESS",
+                "prior_results": 11,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 11
+            },
+            "free-press-journal": {
+                "status": "SUCCESS",
+                "prior_results": 12,
+                "new_tavily_added": 1,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 13
+            },
+            "hindustan": {
+                "status": "SUCCESS",
+                "prior_results": 13,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 13
+            },
+            "hindustan-times": {
+                "status": "SUCCESS",
+                "prior_results": 10,
+                "new_tavily_added": 2,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 12
+            },
+            "ians-live": {
+                "status": "SUCCESS",
+                "prior_results": 11,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 11
+            },
+            "india-today": {
+                "status": "SUCCESS",
+                "prior_results": 10,
+                "new_tavily_added": 5,
+                "duplicate_tavily_skipped": 3,
+                "total_results": 15
+            },
+            "koimoi": {
+                "status": "SUCCESS",
+                "prior_results": 10,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 2,
+                "total_results": 10
+            },
+            "lensmen-reviews": {
+                "status": "SUCCESS",
+                "prior_results": 12,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 12
+            },
+            "lokmat": {
+                "status": "SUCCESS",
+                "prior_results": 13,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 13
+            },
+            "mid-day": {
+                "status": "SUCCESS",
+                "prior_results": 11,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 11
+            },
+            "mint": {
+                "status": "SUCCESS",
+                "prior_results": 11,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 11
+            },
+            "moneycontrol": {
+                "status": "SUCCESS",
+                "prior_results": 12,
+                "new_tavily_added": 3,
+                "duplicate_tavily_skipped": 2,
+                "total_results": 15
+            },
+            "movie-talkies": {
+                "status": "SUCCESS",
+                "prior_results": 11,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 11
+            },
+            "navbharat-times": {
+                "status": "SUCCESS",
+                "prior_results": 8,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 8
+            },
+            "ndtv": {
+                "status": "SUCCESS",
+                "prior_results": 10,
+                "new_tavily_added": 4,
+                "duplicate_tavily_skipped": 2,
+                "total_results": 14
+            },
+            "news18-showsha": {
+                "status": "SUCCESS",
+                "prior_results": 9,
+                "new_tavily_added": 3,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 12
+            },
+            "outlook": {
+                "status": "SUCCESS",
+                "prior_results": 12,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 12
+            },
+            "peepingmoon": {
+                "status": "SUCCESS",
+                "prior_results": 10,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 10
+            },
+            "rediff": {
+                "status": "SUCCESS",
+                "prior_results": 5,
+                "new_tavily_added": 1,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 6
+            },
+            "scroll-in": {
+                "status": "SUCCESS",
+                "prior_results": 10,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 10
+            },
+            "south-asian-herald": {
+                "status": "SUCCESS",
+                "prior_results": 8,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 8
+            },
+            "the-economic-times": {
+                "status": "SUCCESS",
+                "prior_results": 11,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 11
+            },
+            "the-federal": {
+                "status": "SUCCESS",
+                "prior_results": 13,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 13
+            },
+            "the-hindu": {
+                "status": "SUCCESS",
+                "prior_results": 7,
+                "new_tavily_added": 4,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 11
+            },
+            "the-indian-express": {
+                "status": "SUCCESS",
+                "prior_results": 14,
+                "new_tavily_added": 3,
+                "duplicate_tavily_skipped": 2,
+                "total_results": 17
+            },
+            "the-quint": {
+                "status": "SUCCESS",
+                "prior_results": 13,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 13
+            },
+            "the-telegraph": {
+                "status": "SUCCESS",
+                "prior_results": 12,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 12
+            },
+            "the-times-of-india": {
+                "status": "SUCCESS",
+                "prior_results": 11,
+                "new_tavily_added": 2,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 13
+            },
+            "the-tribune": {
+                "status": "SUCCESS",
+                "prior_results": 14,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 14
+            }
+        }
     }
 }
