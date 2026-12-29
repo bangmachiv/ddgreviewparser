@@ -299,5 +299,89 @@
                 "total_results": 5
             }
         }
+    },
+    "2026-12-29T15:10:54.663484+00:00": {
+        "publishers_attempted": 11,
+        "publishers_succeeded": 11,
+        "publishers_failed": 0,
+        "publisher_details": {
+            "bollyspice": {
+                "status": "SUCCESS",
+                "prior_results": 7,
+                "new_specific_added": 2,
+                "new_generic_added": 1,
+                "total_results": 10
+            },
+            "business-standard": {
+                "status": "SUCCESS",
+                "prior_results": 6,
+                "new_specific_added": 2,
+                "new_generic_added": 0,
+                "total_results": 8
+            },
+            "firstpost": {
+                "status": "SUCCESS",
+                "prior_results": 2,
+                "new_specific_added": 6,
+                "new_generic_added": 2,
+                "total_results": 10
+            },
+            "lokmat": {
+                "status": "SUCCESS",
+                "prior_results": 10,
+                "new_specific_added": 0,
+                "new_generic_added": 2,
+                "total_results": 12
+            },
+            "mid-day": {
+                "status": "SUCCESS",
+                "prior_results": 8,
+                "new_specific_added": 5,
+                "new_generic_added": 0,
+                "total_results": 13
+            },
+            "moneycontrol": {
+                "status": "SUCCESS",
+                "prior_results": 9,
+                "new_specific_added": 4,
+                "new_generic_added": 1,
+                "total_results": 14
+            },
+            "navbharat-times": {
+                "status": "SUCCESS",
+                "prior_results": 7,
+                "new_specific_added": 4,
+                "new_generic_added": 1,
+                "total_results": 12
+            },
+            "south-asian-herald": {
+                "status": "SUCCESS",
+                "prior_results": 6,
+                "new_specific_added": 1,
+                "new_generic_added": 0,
+                "total_results": 7
+            },
+            "the-economic-times": {
+                "status": "SUCCESS",
+                "prior_results": 10,
+                "new_specific_added": 1,
+                "new_generic_added": 0,
+                "total_results": 11
+            },
+            "the-federal": {
+                "status": "SUCCESS",
+                "prior_results": 4,
+                "new_specific_added": 2,
+                "new_generic_added": 0,
+                "total_results": 6
+            },
+            "the-tribune": {
+                "status": "SUCCESS",
+                "prior_results": 5,
+                "new_specific_added": 7,
+                "new_generic_added": 4,
+                "total_results": 16
+            }
+        }
     }
 }

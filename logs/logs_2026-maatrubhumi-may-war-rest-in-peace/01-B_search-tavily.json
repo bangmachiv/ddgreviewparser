@@ -784,5 +784,574 @@
                 "total_results": 5
             }
         }
+    },
+    "2026-12-29T15:10:58.643563+00:00": {
+        "publishers_attempted": 11,
+        "publishers_succeeded": 11,
+        "publishers_failed": 0,
+        "chunks_executed": 3,
+        "raw_results_count": 60,
+        "chunk_errors": [],
+        "raw_results": [
+            {
+                "chunk": 1,
+                "rank": 1,
+                "title": "Maatrubhumi Box Office Day 6: Salman Khan film earns only Rs 1.75 crore | Entertainment News - Business Standard",
+                "url": "https://www.business-standard.com/entertainment/maatrubhumi-box-office-day-6-salman-khan-film-earns-only-rs-1-75-crore-nc-126121000707_1.html",
+                "matched_publisher": "business-standard",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 2,
+                "title": "Eetha Vs Maatrubhumi advance booking: Which film is leading ahead of Dec 4 Box Office Day 1? | Entertainment News - Business Standard",
+                "url": "https://www.business-standard.com/entertainment/eetha-vs-maatrubhumi-advance-booking-which-film-is-leading-ahead-of-dec-4-nc-126120300666_1.html",
+                "matched_publisher": "business-standard",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 3,
+                "title": "'Salman Khan is crystal clear right from the early meetings that Maatrubhumi was never meant to be a conventional war film': Source",
+                "url": "https://www.firstpost.com/entertainment/salman-khan-is-crystal-clear-right-from-the-early-meetings-that-maatrubhumi-was-never-meant-to-be-a-conventional-war-film-source-13998256.html",
+                "matched_publisher": "firstpost",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 4,
+                "title": "Salman Khan's Maatrubhumi box office collection day 3 sees weekend growth | Entertainment News - Business Standard",
+                "url": "https://www.business-standard.com/entertainment/maatrubhumi-box-office-collection-day-3-sees-weekend-growth-nc-126120700234_1.html",
+                "matched_publisher": "business-standard",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 5,
+                "title": "Maatrubhumi box office collection Day 4: Salman Khan's film sees a drop | Entertainment News - Business Standard",
+                "url": "https://www.business-standard.com/entertainment/maatrubhumi-box-office-collection-day-4-salman-khan-s-film-sees-a-drop-nc-126120800853_1.html",
+                "matched_publisher": "business-standard",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 6,
+                "title": "'Salman Khan is crystal clear right from the early meetings that Maatrubhumi was never meant to be a conventional war film': Source",
+                "url": "https://www.firstpost.com/entertainment/salman-khan-is-crystal-clear-right-from-the-early-meetings-that-maatrubhumi-was-never-meant-to-be-a-conventional-war-film-source-13998256.html/amp",
+                "matched_publisher": "firstpost",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 7,
+                "title": "Salman Khan's 'Main Hoon' reprise version from 'Maatrubhumi' out now, essays his aching chemistry with Chitrangda Singh: WATCH",
+                "url": "https://www.firstpost.com/entertainment/salman-khans-main-hoon-reprise-version-from-maatrubhumi-out-now-essays-his-aching-chemistry-with-chitrangda-singh-watch-14016830.html/amp",
+                "matched_publisher": "firstpost",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 8,
+                "title": "Maatrubhumi: May War Rest in Peace, starring Salman Khan & Chitrangda Singh, releasing December 4th Worldwide - BollySpice.com",
+                "url": "https://bollyspice.com/maatrubhumi-may-war-rest-in-peace-starring-salman-khan-chitrangda-singh-releasing-december-4th-worldwide",
+                "matched_publisher": "bollyspice",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 9,
+                "title": "Salman Khan's Battle of Galwan gets a new title 'Maatrubhumi', know why | Entertainment News - Business Standard",
+                "url": "https://www.business-standard.com/entertainment/salman-khan-s-battle-of-galwan-gets-a-new-title-maatrubhumi-know-why-nc-126031600953_1.html",
+                "matched_publisher": "business-standard",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 10,
+                "title": "Maatrubhumi box office report Day 1: Salman Khan film sees modest opening | Entertainment News - Business Standard",
+                "url": "https://www.business-standard.com/entertainment/maatrubhumi-box-office-report-day-1-salman-khan-film-sees-modest-opening-nc-126120400821_1.html",
+                "matched_publisher": "business-standard",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 11,
+                "title": "Salman Khan's 'Main Hoon' reprise version from 'Maatrubhumi' out now, essays his aching chemistry with Chitrangda Singh: WATCH – Firstpost",
+                "url": "https://firstpost.com/entertainment/salman-khans-main-hoon-reprise-version-from-maatrubhumi-out-now-essays-his-aching-chemistry-with-chitrangda-singh-watch-14016830.html",
+                "matched_publisher": "firstpost",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 12,
+                "title": "New movie release this week: Maatrubhumi, Eetha and more in cinemas | Entertainment News - Business Standard",
+                "url": "https://www.business-standard.com/entertainment/theatrical-releases-this-week-list-of-films-to-watch-last-month-s-week-nc-126120200772_1.html",
+                "matched_publisher": "business-standard",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 13,
+                "title": "Shraddha Kapoor's Eetha box office collection day 5 jumps 16%, crosses Rs 40 cr | Entertainment News - Business Standard",
+                "url": "https://www.business-standard.com/entertainment/shraddha-kapoor-s-eetha-box-office-collection-day-5-jumps-16-crosses-rs-40-cr-nc-126120900456_1.html",
+                "matched_publisher": "business-standard",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 14,
+                "title": "Indian film industry : Latest News Headlines, Videos and Photo Galleries on Indian film industry | Business Standard",
+                "url": "https://www.business-standard.com/topic/indian-film-industry",
+                "matched_publisher": "business-standard",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 15,
+                "title": "Maatrubhumi box office report Day 1: Salman Khan film sees modest opening | Entertainment News - Business Standard",
+                "url": "https://www.business-standard.com/amp/entertainment/maatrubhumi-box-office-report-day-1-salman-khan-film-sees-modest-opening-nc-126120400821_1.html",
+                "matched_publisher": "business-standard",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 16,
+                "title": "No mention of China- Salman Khan's war-drama 'Maatrubhumi' undergoes major changes: 'The director reshot nearly 40% of the film as...'",
+                "url": "https://www.firstpost.com/entertainment/no-mention-of-china-salman-khans-war-drama-maatrubhumi-undergoes-major-changes-the-director-reshot-nearly-40-of-the-film-as-13999177.html/amp",
+                "matched_publisher": "firstpost",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 17,
+                "title": "Salman Khan attends the Mumbai trailer launch of Maatrubhumi: May War Rest in Peace | BollySpice.com – The latest movies, interviews in Bollywood",
+                "url": "https://bollyspice.com/salman-khan-attends-the-mumbai-trailer-launch-of-maatrubhumi-may-war-rest-in-peace",
+                "matched_publisher": "bollyspice",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 18,
+                "title": "Salman Khan, Dil Raju, and Nayanthara's film goes on floors, actor blocks EID 2027 with grand announcement: WATCH – Firstpost",
+                "url": "https://www.firstpost.com/entertainment/salman-khan-dil-raju-and-nayantharas-film-goes-on-floors-actor-blocks-eid-2027-with-grand-announcement-watch-14003900.html/amp",
+                "matched_publisher": "firstpost",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 1,
+                "rank": 19,
+                "title": "No mention of China- Salman Khan's war-drama 'Maatrubhumi' undergoes major changes: 'The director reshot nearly 40% of the film as...' – Firstpost",
+                "url": "https://firstpost.com/entertainment/no-mention-of-china-salman-khans-war-drama-maatrubhumi-undergoes-major-changes-the-director-reshot-nearly-40-of-the-film-as-13999177.html",
+                "matched_publisher": "firstpost",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 1,
+                "rank": 20,
+                "title": "Eetha box office collection day 4: Shraddha's film outshines Maatrubhumi | Entertainment News - Business Standard",
+                "url": "https://www.business-standard.com/entertainment/eetha-box-office-collection-day-4-shraddha-s-film-outshines-maatrubhumi-nc-126120800847_1.html",
+                "matched_publisher": "business-standard",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 1,
+                "title": "Salman Khan's Maatrubhumi trailer gets 50 million views; Shaurya Chakra, Army veterans praise war drama: 'These stories need to be told'",
+                "url": "https://www.moneycontrol.com/entertainment/salman-khan-s-maatrubhumi-trailer-gets-50-million-views-shaurya-chakra-army-veterans-praise-war-drama-these-stories-need-to-be-told-article-14078580.html",
+                "matched_publisher": "moneycontrol",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 2,
+                "title": "दिसंबर 2026 मूवी रिलीज: 'मातृभूमि', 'ईठा', Doomsday, 'ड्यून 3' से 'किंग' तक, स‍िनेमाघरों में 11 हिंदी फिल्‍में - december 2026 movie releases in theaters watch maatrubhumi eetha avengers doomsday dune 3 to king 12 films in hindi - Navbharat Times",
+                "url": "https://navbharattimes.indiatimes.com/entertainment/news-from-bollywood/december-2026-movie-releases-in-theaters-watch-maatrubhumi-eetha-avengers-doomsday-dune-3-to-king-12-films-in-hindi/articleshow/136331097.cms",
+                "matched_publisher": "navbharat-times",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 3,
+                "title": "Maatrubhumi: Why Salman Khan's film couldn't name enemy country",
+                "url": "https://www.mid-day.com//entertainment/bollywood-news/article/maatrubhumi-director-explains-hurdles-in-making-film-amid-negative-reviews-23663030",
+                "matched_publisher": "mid-day",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 4,
+                "title": "After Salman Khan, Chitrangda Singh admits Maatrubhumi failed at Box Office, says 'some people expected more of drama and entertainment'",
+                "url": "https://www.moneycontrol.com/news/wockhardt/results-W05-3months-2.html",
+                "matched_publisher": "moneycontrol",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 5,
+                "title": "Maatrubhumi's climax and Salman Khan's character arc changed ahead of CBFC approval",
+                "url": "https://www.mid-day.com/entertainment/bollywood-news/article/maatrubhumi-climax-and-salman-khan-character-arc-changed-23653540",
+                "matched_publisher": "mid-day",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 6,
+                "title": "Maatrubhumi BO: Salman Khan’s war drama earns half of Kisi Ka Bhai Kisi Jaan",
+                "url": "https://www.mid-day.com/entertainment/bollywood-news/article/maatrubhumi-box-office-collection-day-1-salman-khan-film-struggles-with-rs-6-crore-opening-23662756",
+                "matched_publisher": "mid-day",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 7,
+                "title": "Salman Khan's Maatrubhumi: May War Rest in Peace to face further delay in release as CBFC submission still pending",
+                "url": "https://www.moneycontrol.com/entertainment/salman-khan-s-maatrubhumi-may-war-rest-in-peace-to-face-further-delay-in-release-as-cbfc-submission-still-pending-article-13889434.html",
+                "matched_publisher": "moneycontrol",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 8,
+                "title": "Salman Khan starrer Maatrubhumi's release postponed ahead of December 4 release? Report",
+                "url": "https://www.moneycontrol.com/entertainment/salman-khan-starrer-maatrubhumi-s-release-postponed-ahead-of-december-4-release-report-article-14095394.html",
+                "matched_publisher": "moneycontrol",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 9,
+                "title": "Maatrubhumi: Salman Khan`s song Chand Dekh Lena captures love and longing",
+                "url": "https://www.mid-day.com/amp/entertainment/bollywood-news/article/maatrubhumi-salman-khans-song-chand-dekh-lena-captures-love-and-longing--23621577",
+                "matched_publisher": "mid-day",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 10,
+                "title": "Exclusive: Actress Heera Sohal calls working with Salman Khan in Maatrubhumi a ‘full circle moment’; describes him as humble: 'He was taking care of everyone’",
+                "url": "https://www.moneycontrol.com/entertainment/exclusive-actress-heera-sohal-calls-working-with-salman-khan-in-maatrubhumi-a-full-circle-moment-describes-him-as-humble-he-was-taking-care-of-everyone-article-14093879.html",
+                "matched_publisher": "moneycontrol",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 11,
+                "title": "Maatrubhumi Trailer: Salman Khan's film blends patriotism with family drama",
+                "url": "https://www.mid-day.com/entertainment/bollywood-news/article/maatrubhumi-trailer-salman-khan-film-explores-patriotism-sacrifice-and-family-bonds-23659384",
+                "matched_publisher": "mid-day",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 12,
+                "title": "Theatrical releases this week: From Maatrubhumi to Eetha, list of latest movies to release in theatres this week",
+                "url": "https://www.moneycontrol.com/entertainment/theatrical-releases-this-week-from-maatrubhumi-to-eetha-list-of-latest-movies-to-release-in-theatres-this-week-article-14092829.html/amp",
+                "matched_publisher": "moneycontrol",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 13,
+                "title": "Salman Khan confirms Maatrubhumi release date, trailer to drop today",
+                "url": "https://www.moneycontrol.com/entertainment/salman-khan-confirms-maatrubhumi-release-date-trailer-to-drop-today-article-14076303.html",
+                "matched_publisher": "moneycontrol",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 14,
+                "title": "Salman Khan’s Maatrubhumi to skip Republic Day and Independence Day release windows? Report",
+                "url": "https://www.moneycontrol.com/entertainment/bollywood/salman-khan-s-maatrubhumi-to-skip-republic-day-and-independence-day-release-windows-report-article-14057544.html",
+                "matched_publisher": "moneycontrol",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 15,
+                "title": "Salman Khan breaks silence on Maatrubhumi trolling, claims people are paid to post negative reviews: 'Stay within your limits'",
+                "url": "https://www.moneycontrol.com/entertainment/salman-khan-breaks-silence-on-maatrubhumi-trolling-claims-people-are-paid-to-post-negative-reviews-stay-within-your-limits-article-14099837.html",
+                "matched_publisher": "moneycontrol",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 16,
+                "title": "Salman Khan never wanted Maatrubhumi to be a conventional war film, says source",
+                "url": "https://www.mid-day.com/amp/entertainment/bollywood-news/article/not-a-conventional-war-film-salman-khan-maatrubhumi-to-spotlight-a-soldier-emotional-duality-23624751",
+                "matched_publisher": "mid-day",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 17,
+                "title": "Maatrubhumi director Apoorva Lakhia hopes Salman Khan's film gets a second chance on OTT",
+                "url": "https://www.mid-day.com/entertainment/bollywood-news/article/maatrubhumi-director-apoorva-lakhia-takes-responsibility-for-film-box-office-failure-its-a-lesson-one-learns-to-live-with-23665888",
+                "matched_publisher": "mid-day",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 18,
+                "title": "Maatrubhumi trailer: Salman Khan's powerful soldier avatar takes centre stage in war drama with glimpses of sacrifice and emotions",
+                "url": "https://www.moneycontrol.com/entertainment/maatrubhumi-trailer-salman-khan-s-powerful-soldier-avatar-takes-centre-stage-in-war-drama-with-glimpses-of-sacrifice-and-emotions-article-14076720.html",
+                "matched_publisher": "moneycontrol",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 2,
+                "rank": 19,
+                "title": "Made in Korea movie review: Priyanka Arul Mohan starrer is a warm, feel-good Netflix debut",
+                "url": "https://www.moneycontrol.com/shorts/entertainment/made-in-korea-movie-review-priyanka-arul-mohan-starrer-is-a-warm-feel-good-netflix-debut",
+                "matched_publisher": "moneycontrol",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 2,
+                "rank": 20,
+                "title": "Salman Khan wishes Shraddha Kapoor's Eetha team ahead of December 4 box office clash with Maatrubhumi",
+                "url": "https://www.moneycontrol.com/entertainment/salman-khan-wishes-shraddha-kapoor-s-eetha-team-ahead-of-december-4-box-office-clash-with-maatrubhumi-article-14078554.html/amp",
+                "matched_publisher": "moneycontrol",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 1,
+                "title": "Salman Khan reveals shooting Maatrubhumi while father Salim Khan was on oxygen support: 'I'd come back and see him wearing an oxygen mask' - The Economic Times",
+                "url": "https://economictimes.indiatimes.com/entertainment/bollywood/salman-khan-reveals-shooting-maatrubhumi-while-father-salim-khan-was-on-oxygen-support-id-come-back-and-see-him-wearing-an-oxygen-mask/articleshow/136323827.cms",
+                "matched_publisher": "the-economic-times",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 2,
+                "title": "maatrubhumi may war rest in peace: Latest News & Videos, Photos about maatrubhumi may war rest in peace | The Economic Times - Page 1",
+                "url": "https://economictimes.indiatimes.com/topic/maatrubhumi-may-war-rest-in-peace",
+                "matched_publisher": "the-economic-times",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 3,
+                "title": "maatrubhumi may war rest in peace News and Updates from The Economic Times - Page 1",
+                "url": "https://economictimes.indiatimes.com/topic/maatrubhumi-may-war-rest-in-peace/news",
+                "matched_publisher": "the-economic-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 4,
+                "title": "maatrubhumi movie: Latest News & Videos, Photos about maatrubhumi movie | The Economic Times - Page 1",
+                "url": "https://economictimes.indiatimes.com/topic/maatrubhumi-movie",
+                "matched_publisher": "the-economic-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 5,
+                "title": "bollywood ditzy translator movie review News and Updates from The Economic Times - Page 1",
+                "url": "https://economictimes.indiatimes.com/topic/bollywood-ditzy-translator-movie-review/news",
+                "matched_publisher": "the-economic-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 6,
+                "title": "who decides nobel peace prize: Latest News & Videos, Photos about who decides nobel peace prize | The Economic Times - Page 1",
+                "url": "https://economictimes.indiatimes.com/topic/who-decides-nobel-peace-prize",
+                "matched_publisher": "the-economic-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 7,
+                "title": "Maatrubhumi and the new economics of the forgettable Hindi film",
+                "url": "https://thefederal.com/films/maatrubhumi-salman-khan-controversy-galwan-india-china-madirapan-drinking-song-punjab-and-haryana-high-court-supreme-court-265129",
+                "matched_publisher": "the-federal",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 8,
+                "title": "Maatrubhumi trailer out: Salman Khan's intense action Galwan-based story promises a fierce war drama - The Economic Times",
+                "url": "https://economictimes.indiatimes.com/panache/maatrubhumi-trailer-release-salman-khan-promises-a-fierce-war-drama-unleashes-his-army-avatar/articleshow/135717413.cms",
+                "matched_publisher": "the-economic-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 9,
+                "title": "Maatrubhumi box office collection day 5: Salman Khan's film trails Shraddha Kapoor's Eetha. Fails to cross Rs 50 crore mark - The Economic Times",
+                "url": "https://economictimes.indiatimes.com/entertainment/bollywood/maatrubhumi-box-office-collection-day-5-salman-khans-film-trails-shraddha-kapoors-eetha-fails-to-cross-rs-50-crore-mark/articleshow/136579267.cms?from=mdr",
+                "matched_publisher": "the-economic-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 10,
+                "title": "salman khan maatrubhumi News and Updates from The Economic Times - Page 1",
+                "url": "https://economictimes.indiatimes.com/topic/salman-khan-maatrubhumi/news",
+                "matched_publisher": "the-economic-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 11,
+                "title": "psychology of going to movies alone: Latest News & Videos, Photos about psychology of going to movies alone | The Economic Times - Page 1",
+                "url": "https://economictimes.indiatimes.com/topic/psychology-of-going-to-movies-alone",
+                "matched_publisher": "the-economic-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 12,
+                "title": "maatrubhumi: Salman Khan breaks silence on Maatrubhumi's underwhelming performance. Actor admits 'picture appreciate nahi hui' - The Economic Times",
+                "url": "https://economictimes.indiatimes.com/entertainment/bollywood/salman-khan-breaks-silence-on-maatrubhumis-underwhelming-performance-actor-admits-picture-appreciate-nahi-hui/articleshow/136692652.cms",
+                "matched_publisher": "the-economic-times",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 13,
+                "title": "Being alone vs feeling lonely: At 60, Salman Khan shares one life lesson - 'Alone is by choice and lonely...' - The Economic Times",
+                "url": "https://economictimes.indiatimes.com/magazines/panache/being-alone-vs-feeling-lonely-at-60-salman-khan-shares-one-life-lesson-alone-is-by-choice-and-lonely-/articleshow/131165453.cms",
+                "matched_publisher": "the-economic-times",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 14,
+                "title": "maatrubhumi trailer: Latest News & Videos, Photos about maatrubhumi trailer | The Economic Times - Page 1",
+                "url": "https://economictimes.indiatimes.com/topic/maatrubhumi-trailer",
+                "matched_publisher": "the-economic-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 15,
+                "title": "Censor clearance pending for Salman Khan’s ‘Maatrubhumi’, process under way - The Tribune",
+                "url": "https://www.tribuneindia.com/news/entertainment/censor-clearance-pending-for-salman-khans-maatrubhumi-process-under-way",
+                "matched_publisher": "the-tribune",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 16,
+                "title": "postponed films 2026: Latest News & Videos, Photos about postponed films 2026 | The Economic Times - Page 1",
+                "url": "https://economictimes.indiatimes.com/topic/postponed-films-2026",
+                "matched_publisher": "the-economic-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 17,
+                "title": "Salman Khan’s Galwan film renamed as ‘Maatrubhumi’: Release date and title controversy explained - The Economic Times",
+                "url": "https://economictimes.indiatimes.com/news/new-updates/salman-khans-galwan-film-renamed-as-maatrubhumi-release-date-and-title-controversy-explained/articleshow/129604389.cms",
+                "matched_publisher": "the-economic-times",
+                "action": "DUPLICATE"
+            },
+            {
+                "chunk": 3,
+                "rank": 18,
+                "title": "maatrubhumi movie cast: Latest News & Videos, Photos about maatrubhumi movie cast | The Economic Times - Page 1",
+                "url": "https://economictimes.indiatimes.com/topic/maatrubhumi-movie-cast",
+                "matched_publisher": "the-economic-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 19,
+                "title": "'I'd clash with Avengers, never with Shah Rukh Khan': Salman Khan explains the reason behind it. He also apologises to Shraddha Kapoor over Maatrubhumi-Eetha clash - The Economic Times",
+                "url": "https://economictimes.indiatimes.com/panache/id-clash-with-avengers-never-with-shah-rukh-khan-salman-khan-explains-the-reason-behind-it-he-also-apologises-to-shraddha-kapoor-over-maatrubhumi-eetha-clash/articleshow/136048500.cms",
+                "matched_publisher": "the-economic-times",
+                "action": "ADDED"
+            },
+            {
+                "chunk": 3,
+                "rank": 20,
+                "title": "Maatrubhumi not releasing tomorrow? Salman Khan shares key update amid postponement report - The Economic Times",
+                "url": "https://economictimes.indiatimes.com/news/new-updates/maatrubhumi-not-releasing-tomorrow-salman-khan-shares-key-update-amid-postponement-report/articleshow/136430196.cms",
+                "matched_publisher": "the-economic-times",
+                "action": "ADDED"
+            }
+        ],
+        "publisher_details": {
+            "bollyspice": {
+                "status": "SUCCESS",
+                "prior_results": 10,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 2,
+                "total_results": 10
+            },
+            "business-standard": {
+                "status": "SUCCESS",
+                "prior_results": 8,
+                "new_tavily_added": 3,
+                "duplicate_tavily_skipped": 8,
+                "total_results": 11
+            },
+            "firstpost": {
+                "status": "SUCCESS",
+                "prior_results": 10,
+                "new_tavily_added": 4,
+                "duplicate_tavily_skipped": 3,
+                "total_results": 14
+            },
+            "lokmat": {
+                "status": "SUCCESS",
+                "prior_results": 12,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 12
+            },
+            "mid-day": {
+                "status": "SUCCESS",
+                "prior_results": 13,
+                "new_tavily_added": 5,
+                "duplicate_tavily_skipped": 2,
+                "total_results": 18
+            },
+            "moneycontrol": {
+                "status": "SUCCESS",
+                "prior_results": 14,
+                "new_tavily_added": 8,
+                "duplicate_tavily_skipped": 4,
+                "total_results": 22
+            },
+            "navbharat-times": {
+                "status": "SUCCESS",
+                "prior_results": 12,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 12
+            },
+            "south-asian-herald": {
+                "status": "SUCCESS",
+                "prior_results": 7,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 7
+            },
+            "the-economic-times": {
+                "status": "SUCCESS",
+                "prior_results": 11,
+                "new_tavily_added": 13,
+                "duplicate_tavily_skipped": 5,
+                "total_results": 24
+            },
+            "the-federal": {
+                "status": "SUCCESS",
+                "prior_results": 6,
+                "new_tavily_added": 0,
+                "duplicate_tavily_skipped": 1,
+                "total_results": 6
+            },
+            "the-tribune": {
+                "status": "SUCCESS",
+                "prior_results": 16,
+                "new_tavily_added": 1,
+                "duplicate_tavily_skipped": 0,
+                "total_results": 17
+            }
+        }
     }
 }

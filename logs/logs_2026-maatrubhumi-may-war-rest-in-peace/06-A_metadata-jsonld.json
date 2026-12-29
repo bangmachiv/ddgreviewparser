@@ -1,1 +1,217 @@
-{}
+{
+    "2026-12-29T15:34:59.657000+00:00": {
+        "earlier_completed": 0,
+        "earlier_pending": 34,
+        "processed": 34,
+        "success": 34,
+        "failure": 0,
+        "new_completed": 34,
+        "new_pending": 0,
+        "publisher_details": {
+            "aaj-tak": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "both data found",
+                "jsonld_critic_name": "पर्व जैन",
+                "jsonld_star_rating": "3"
+            },
+            "abp": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "both data found",
+                "jsonld_critic_name": "Arfa Javaid",
+                "jsonld_star_rating": "2"
+            },
+            "amar-ujala": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "both data found",
+                "jsonld_critic_name": "सिराजुद्दीन ",
+                "jsonld_star_rating": "2.5"
+            },
+            "bollywood-hungama": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "both data found",
+                "jsonld_critic_name": "Bollywood Hungama News Network",
+                "jsonld_star_rating": "3.0"
+            },
+            "cinema-express": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "one data found (critic name)",
+                "jsonld_critic_name": "Kartik Bhardwaj",
+                "jsonld_star_rating": "FAILED"
+            },
+            "cinetales": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "both data found",
+                "jsonld_critic_name": "Praneet Samaiya",
+                "jsonld_star_rating": "3"
+            },
+            "dainik-bhaskar": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "one data found (critic name)",
+                "jsonld_critic_name": "आशीष तिवारी",
+                "jsonld_star_rating": "FAILED"
+            },
+            "dainik-jagran": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "both data found",
+                "jsonld_critic_name": "Digital Desk",
+                "jsonld_star_rating": "3"
+            },
+            "deccan-chronicle": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "one data found (critic name)",
+                "jsonld_critic_name": "DC Correspondent",
+                "jsonld_star_rating": "FAILED"
+            },
+            "deccan-herald": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "one data found (critic name)",
+                "jsonld_critic_name": "Arathi Kannan",
+                "jsonld_star_rating": "FAILED"
+            },
+            "filmfare": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "both data found",
+                "jsonld_critic_name": "Devesh Sharma",
+                "jsonld_star_rating": "3.0"
+            },
+            "free-press-journal": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "one data found (critic name)",
+                "jsonld_critic_name": "Murtuza Iqbal",
+                "jsonld_star_rating": "FAILED"
+            },
+            "hindustan": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "one data found (critic name)",
+                "jsonld_critic_name": "Vartika Tolani",
+                "jsonld_star_rating": "FAILED"
+            },
+            "hindustan-times": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "one data found (critic name)",
+                "jsonld_critic_name": "Rishabh Suri",
+                "jsonld_star_rating": "FAILED"
+            },
+            "ians-live": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "no data found",
+                "jsonld_critic_name": "FAILED",
+                "jsonld_star_rating": "FAILED"
+            },
+            "india-today": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "both data found",
+                "jsonld_critic_name": "Sana Farzeen",
+                "jsonld_star_rating": "2"
+            },
+            "koimoi": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "both data found",
+                "jsonld_critic_name": "Athulya Nambiar",
+                "jsonld_star_rating": "1.5"
+            },
+            "lensmen-reviews": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "one data found (critic name)",
+                "jsonld_critic_name": "Aswin Bharadwaj",
+                "jsonld_star_rating": "FAILED"
+            },
+            "mid-day": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "one data found (critic name)",
+                "jsonld_critic_name": "Mayank Shekhar",
+                "jsonld_star_rating": "FAILED"
+            },
+            "mint": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "one data found (critic name)",
+                "jsonld_critic_name": "Uday Bhatia",
+                "jsonld_star_rating": "FAILED"
+            },
+            "moneycontrol": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "one data found (critic name)",
+                "jsonld_critic_name": "Manushri Bajpai",
+                "jsonld_star_rating": "FAILED"
+            },
+            "movie-talkies": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "one data found (critic name)",
+                "jsonld_critic_name": "Rajesh Upadhyay",
+                "jsonld_star_rating": "FAILED"
+            },
+            "navbharat-times": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "no data found",
+                "jsonld_critic_name": "FAILED",
+                "jsonld_star_rating": "FAILED"
+            },
+            "ndtv": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "both data found",
+                "jsonld_critic_name": "Saibal Chatterjee",
+                "jsonld_star_rating": "2"
+            },
+            "news18-showsha": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "both data found",
+                "jsonld_critic_name": "Kashvi Raj Singh",
+                "jsonld_star_rating": "2"
+            },
+            "outlook": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "both data found",
+                "jsonld_critic_name": "Aishani Biswas",
+                "jsonld_star_rating": "1"
+            },
+            "peepingmoon": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "no data found",
+                "jsonld_critic_name": "FAILED",
+                "jsonld_star_rating": "FAILED"
+            },
+            "rediff": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "both data found",
+                "jsonld_critic_name": "SREEJU SUDHAKARAN",
+                "jsonld_star_rating": "1"
+            },
+            "scroll-in": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "one data found (critic name)",
+                "jsonld_critic_name": "Nandini Ramnath",
+                "jsonld_star_rating": "FAILED"
+            },
+            "the-hindu": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "one data found (critic name)",
+                "jsonld_critic_name": "Anuj Kumar",
+                "jsonld_star_rating": "FAILED"
+            },
+            "the-indian-express": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "both data found",
+                "jsonld_critic_name": "Shubhra Gupta",
+                "jsonld_star_rating": "1.5"
+            },
+            "the-quint": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "both data found",
+                "jsonld_critic_name": "Sahir Avik D’souza",
+                "jsonld_star_rating": "1"
+            },
+            "the-telegraph": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "one data found (critic name)",
+                "jsonld_critic_name": "Agnivo Niyogi",
+                "jsonld_star_rating": "FAILED"
+            },
+            "the-times-of-india": {
+                "status": "SUCCESS",
+                "json_ld_extraction_status": "both data found",
+                "jsonld_critic_name": "Archika Khurana",
+                "jsonld_star_rating": "2.5"
+            }
+        }
+    }
+}

@@ -195,5 +195,34 @@
                 "bytes": 470698
             }
         }
+    },
+    "2026-12-29T15:11:50.687215+00:00": {
+        "earlier_completed": 31,
+        "earlier_pending": 3,
+        "processed": 3,
+        "success": 3,
+        "failure": 0,
+        "new_completed": 34,
+        "new_pending": 0,
+        "publisher_details": {
+            "mid-day": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_mid-day_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 230053
+            },
+            "moneycontrol": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_moneycontrol_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 384321
+            },
+            "navbharat-times": {
+                "status": "SUCCESS",
+                "tier": "Tier 1 (Playwright Stealth)",
+                "file": "webpage_navbharat-times_2026-maatrubhumi-may-war-rest-in-peace.html",
+                "bytes": 1261139
+            }
+        }
     }
 }

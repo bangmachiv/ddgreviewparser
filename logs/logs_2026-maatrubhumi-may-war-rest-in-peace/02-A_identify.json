@@ -177,5 +177,60 @@
                 "reason": "No deterministic title match"
             }
         }
+    },
+    "2026-12-29T15:10:58.739093+00:00": {
+        "earlier_completed": 31,
+        "earlier_pending": 11,
+        "processed": 11,
+        "success": 3,
+        "failure": 8,
+        "new_completed": 34,
+        "new_pending": 8,
+        "publisher_details": {
+            "bollyspice": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "business-standard": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "firstpost": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "lokmat": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "mid-day": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_1"
+            },
+            "moneycontrol": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_3"
+            },
+            "navbharat-times": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_1"
+            },
+            "south-asian-herald": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "the-economic-times": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "the-federal": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "the-tribune": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            }
+        }
     }
 }

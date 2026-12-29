@@ -1,1 +1,149 @@
-{}
+{
+    "2026-12-29T15:11:51.617783+00:00": {
+        "earlier_completed": 0,
+        "earlier_pending": 34,
+        "processed": 34,
+        "success": 34,
+        "failure": 0,
+        "new_completed": 34,
+        "new_pending": 0,
+        "publisher_details": {
+            "aaj-tak": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi Movie Review: जंग नहीं, इंसानियत और जवानों के दर्द को दिखाती है मातृभूमि, सोचने पर मजबूर करेगी सलमान की फिल्म - salman khan maatrubhumi movie review chitrangda singh apoorva lakhia tmovj - AajTak"
+            },
+            "abp": {
+                "status": "SUCCESS",
+                "article_title": "‘Maatrubhumi’ Review: Salman Khan's War Drama Is High On Patriotism, But Does It Hit The Mark?"
+            },
+            "amar-ujala": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi May War Rest In Peace Movie Review In Hindi Starring Salman Khan And Chitrangada Singh - Entertainment News: Amar Ujala - मातृभूमि मूवी रिव्यू:एक्शन अवतार में छाए सलमान खान, अभिनय और कहानी भी है दमदार; फिर कहां चूकती है फिल्म?"
+            },
+            "bollywood-hungama": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi Movie Review: MAATRUBHUMI is a film with commendable intentions."
+            },
+            "cinema-express": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi Movie Review: Salman Khan fist-bumps for peace in tropey, exhausting war-drama"
+            },
+            "cinetales": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi Movie Review: Salman Khan Delivers A Restrained Performance In This War Drama About Peace And Humanity"
+            },
+            "dainik-bhaskar": {
+                "status": "SUCCESS",
+                "article_title": "मूवी रिव्यू- मातृभूमिः मे वॉर रेस्ट इन पीस: सरहद पर जंग, दिलों में शांति, सलमान खान ने फिर दिखाया बजरंगी भाईजान वाला अंदाज - Matrubhumi Movie Review | Salman Khan Starrer War Drama Film"
+            },
+            "dainik-jagran": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi Review: जंग का अनदेखा पहलू दिखाती है 'मातृभूमि', देशभक्ति में डूबे Salman ने किया इमोशनल; पढ़ें रिव्यू - maatrubhumi may war rest in peace review salman khan starrer war drama movie worth to watch or not"
+            },
+            "deccan-chronicle": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi: May War Rest in Peace Works Where It Matters Most"
+            },
+            "deccan-herald": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi movie review: Apoorva Lakhia film trades war for Salman Khan aura"
+            },
+            "filmfare": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi: May War Rest In Peace Review | Filmfare.com"
+            },
+            "free-press-journal": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi Review: Salman Khan Urges For Peace Throughout, But Clash Sequences Are Highlight Of The Movie"
+            },
+            "hindustan": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi Review: सलमान खान की मातृभूमि कैसी है? पढ़ें रिव्यू, Film-Review Hindi News - हिन्दुस्तान"
+            },
+            "hindustan-times": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi review: Salman Khan's war drama has a moving climax but getting there is an exhausting battle | Bollywood"
+            },
+            "ians-live": {
+                "status": "SUCCESS",
+                "article_title": "‘Maatrubhumi: May War Rest in Peace’ review: Salman Khan delivers an emotionally charged stellar performance"
+            },
+            "india-today": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi review Salman Khan war film has the right message, but very little to fight for - India Today"
+            },
+            "koimoi": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi Movie Review Ft. Salman Khan: Too Much Bhai, Too Many Songs &amp; Too Little Emotion!"
+            },
+            "lensmen-reviews": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi Review | Chinese Army Joins the Elite List of Entities Saved by Salman Khan"
+            },
+            "mid-day": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi movie review: Salman Khan's war drama is an exhausting mix of action and unintended humour"
+            },
+            "mint": {
+                "status": "SUCCESS",
+                "article_title": "‘Maatrubhumi’ review: Indo-China border conflict film is strangely gunshy | Mint"
+            },
+            "moneycontrol": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi Movie Review: कर्नल के किरदार में 'दंबग' के पांडे जी आए नजर, उम्मीदों पर पानी फेरती सलमान खान की 'मातृभूमि' | Moneycontrol Hindi"
+            },
+            "movie-talkies": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi Review: Salman Khan's peaceful war flick has heart &amp; emotions but falls short in execution –"
+            },
+            "navbharat-times": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi Review: भाई का स्‍वैग शानदार, जंग रोकने की अच्छी नीयत वाली फिल्म में सलमान दमदार, पर गहराई की कमी - maatrubhumi may war rest in peace movie review in hindi starring salman khan chitrangda singh directed by apoorva lakhia - Navbharat Times"
+            },
+            "ndtv": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi Review: Salman Khan Does The Heavy Lifting In An Exhausting War Drama - 2 Stars"
+            },
+            "news18-showsha": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi Movie Review: Salman Khan Gave Up A Long Time Ago, Galwan Valley Film Is Cringy At Best | Reviews News - News18"
+            },
+            "outlook": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi Review: Salman Khan’s War Drama Fails To Make A Case For Peace | Outlook India"
+            },
+            "peepingmoon": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi: May War Rest in Peace Review: Salman Khan rediscovers his Bajrangi Bhaijaan and Sultan side"
+            },
+            "rediff": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi Movie Review: Salman Khan's War Drama Is Absurd - Rediff.com movies"
+            },
+            "scroll-in": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi: May War Rest In Peace review: Salman Khan brings an ‘It’s done, bro’ vibe to conflict"
+            },
+            "the-hindu": {
+                "status": "SUCCESS",
+                "article_title": "‘Maatrubhumi’ movie review: A leaner Salman Khan makes a fervent plea for peace - The Hindu"
+            },
+            "the-indian-express": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi Movie Review and Rating: Salman Khan makes love, not war, in the watered down film | Movie-review News - The Indian Express"
+            },
+            "the-quint": {
+                "status": "SUCCESS",
+                "article_title": "'Maatrubhumi' Review : Salman Khan’s War Film Is a Boring, Old-Fashioned"
+            },
+            "the-telegraph": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi review | ‘Maatrubhumi’ review - Salman Khan’s peace mission is one long battle with logic - Telegraph India"
+            },
+            "the-times-of-india": {
+                "status": "SUCCESS",
+                "article_title": "Maatrubhumi: May War Rest In Peace Movie Review: Salman Khan's war film preaches peace but lacks punch"
+            }
+        }
+    }
+}

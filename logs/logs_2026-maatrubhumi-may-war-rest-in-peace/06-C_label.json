@@ -1,1 +1,54 @@
-{}
+{
+    "2026-12-29T15:59:53.397374+00:00": {
+        "earlier_completed": 0,
+        "earlier_pending": 7,
+        "processed": 7,
+        "success": 6,
+        "failure": 1,
+        "new_completed": 6,
+        "new_pending": 1,
+        "publisher_details": {
+            "deccan-chronicle": {
+                "status": "Processed",
+                "result": "failure",
+                "reason": "API exhausted or failed validation"
+            },
+            "lensmen-reviews": {
+                "status": "Processed",
+                "result": "full success",
+                "model": "openai/gpt-oss-120b",
+                "ai_sentiment_category": "GOOD"
+            },
+            "mid-day": {
+                "status": "Processed",
+                "result": "full success",
+                "model": "openai/gpt-oss-120b",
+                "ai_sentiment_category": "BAD"
+            },
+            "mint": {
+                "status": "Processed",
+                "result": "full success",
+                "model": "openai/gpt-oss-120b",
+                "ai_sentiment_category": "BAD"
+            },
+            "scroll-in": {
+                "status": "Processed",
+                "result": "full success",
+                "model": "openai/gpt-oss-120b",
+                "ai_sentiment_category": "BAD"
+            },
+            "the-hindu": {
+                "status": "Processed",
+                "result": "full success",
+                "model": "openai/gpt-oss-20b",
+                "ai_sentiment_category": "NEUTRAL"
+            },
+            "the-telegraph": {
+                "status": "Processed",
+                "result": "full success",
+                "model": "openai/gpt-oss-120b",
+                "ai_sentiment_category": "BAD"
+            }
+        }
+    }
+}

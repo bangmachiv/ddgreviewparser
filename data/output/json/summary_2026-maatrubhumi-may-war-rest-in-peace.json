@@ -1,5 +1,270 @@
 {
     "movie_name": "Maatrubhumi: May war rest in peace",
     "release_date": "2026-12-04",
-    "publishers": []
+    "publishers": [
+        {
+            "Name": "Aaj Tak",
+            "Review": "जंग नहीं, इंसानियत और जवानों के दर्द को दिखाती है मातृभूमि, सोचने पर मजबूर करेगी सलमान की फिल्म",
+            "Rating": 3.0,
+            "Critic": "पर्व जैन",
+            "URL": "https://www.aajtak.in/entertainment/film-review/story/salman-khan-maatrubhumi-movie-review-chitrangda-singh-apoorva-lakhia-tmovj-dskc-2713921-2026-12-04",
+            "Rating_Source": "JSONLD"
+        },
+        {
+            "Name": "ABP",
+            "Review": "Salman Khan's War Drama Is High On Patriotism, But Does It Hit The Mark?",
+            "Rating": 2.0,
+            "Critic": "Arfa Javaid",
+            "URL": "https://news.abplive.com/movie-review/entertainment/movie-review-maatrubhumi-review-salman-khan-s-war-drama-is-high-on-patriotism-but-does-it-hit-the-mark-1878689",
+            "Rating_Source": "JSONLD"
+        },
+        {
+            "Name": "Amar Ujala",
+            "Review": "एक्शन अवतार में छाए सलमान खान, अभिनय और कहानी भी है दमदार; फिर कहां चूकती है फिल्म?",
+            "Rating": 2.5,
+            "Critic": "सिराजुद्दीन",
+            "URL": "https://www.amarujala.com/entertainment/movie-review/maatrubhumi-may-war-rest-in-peace-movie-review-in-hindi-starring-salman-khan-and-chitrangada-singh-2026-12-04",
+            "Rating_Source": "JSONLD"
+        },
+        {
+            "Name": "Bollywood Hungama",
+            "Review": "MAATRUBHUMI is a film with commendable intentions.",
+            "Rating": 3.0,
+            "Critic": "Bollywood Hungama News Network",
+            "URL": "https://www.bollywoodhungama.com/movie/maatrubhumi/critic-review/maatrubhumi-movie-review/maatrubhumi-is-a-film-with-commendable-intentions/",
+            "Rating_Source": "JSONLD"
+        },
+        {
+            "Name": "Cinema Express",
+            "Review": "Salman Khan fist-bumps for peace in tropey, exhausting war-drama",
+            "Rating": 1.5,
+            "Critic": "Kartik Bhardwaj",
+            "URL": "https://www.cinemaexpress.com/hindi/review/2026/Dec/04/maatrubhumi-movie-review-salman-khan-fist-bumps-for-peace-in-tropey-exhausting-war-drama",
+            "Rating_Source": "AI_HTML"
+        },
+        {
+            "Name": "Cinetales",
+            "Review": "Salman Khan Delivers A Restrained Performance In This War Drama About Peace And Humanity",
+            "Rating": 3.0,
+            "Critic": "Praneet Samaiya",
+            "URL": "https://www.cine-tales.com/maatrubhumi-movie-review-salman-khan-chitrangda/",
+            "Rating_Source": "JSONLD"
+        },
+        {
+            "Name": "Dainik Bhaskar",
+            "Review": "मातृभूमिः मे वॉर रेस्ट इन पीस: सरहद पर जंग, दिलों में शांति, सलमान खान ने फिर दिखाया बजरंगी भाईजान वाला अंदाज",
+            "Rating": 3.5,
+            "Critic": "आशीष तिवारी",
+            "URL": "https://www.bhaskar.com/g/entertainment/bollywood/news/matrubhumi-movie-review-salman-khan-apoorva-lakhia-war-film-139882467.html",
+            "Rating_Source": "AI_HTML"
+        },
+        {
+            "Name": "Dainik Jagran",
+            "Review": "जंग का अनदेखा पहलू दिखाती है 'मातृभूमि', देशभक्ति में डूबे Salman ने किया इमोशनल",
+            "Rating": 3.0,
+            "Critic": "Digital Desk",
+            "URL": "https://www.jagran.com/entertainment/reviews-maatrubhumi-may-war-rest-in-peace-review-salman-khan-starrer-war-drama-movie-worth-to-watch-or-not-40457523.html",
+            "Rating_Source": "JSONLD"
+        },
+        {
+            "Name": "Deccan Herald",
+            "Review": "Apoorva Lakhia film trades war for Salman Khan aura",
+            "Rating": 1.0,
+            "Critic": "Arathi Kannan",
+            "URL": "https://www.deccanherald.com/entertainment/maatrubhumi-may-war-rest-in-peace-movie-review-may-the-screenplay-rest-in-peace-4242418",
+            "Rating_Source": "AI_HTML"
+        },
+        {
+            "Name": "Filmfare",
+            "Review": "May War Rest In Peace",
+            "Rating": 3.0,
+            "Critic": "Devesh Sharma",
+            "URL": "https://www.filmfare.com/reviews/bollywood-movies/maatrubhumi-may-war-rest-in-peace-review-87548.html",
+            "Rating_Source": "JSONLD"
+        },
+        {
+            "Name": "Free Press Journal",
+            "Review": "Salman Khan Urges For Peace Throughout, But Clash Sequences Are Highlight Of The Movie",
+            "Rating": 2.5,
+            "Critic": "Murtuza Iqbal",
+            "URL": "https://www.freepressjournal.in/entertainment/maatrubhumi-review-salman-khan-urges-for-peace-throughout-but-clash-sequences-are-highlight-of-the-movie",
+            "Rating_Source": "AI_HTML"
+        },
+        {
+            "Name": "Hindustan",
+            "Review": "सलमान खान की मातृभूमि कैसी है? पढ़ें रिव्यू",
+            "Rating": 2.5,
+            "Critic": "Vartika Tolani",
+            "URL": "https://www.livehindustan.com/entertainment/film-review/maatrubhumi-review-in-hindi-know-about-salman-khan-new-movie-201796379300027.html",
+            "Rating_Source": "AI_HTML"
+        },
+        {
+            "Name": "Hindustan Times",
+            "Review": "Salman Khan's war drama has a moving climax but getting there is an exhausting battle",
+            "Rating": 2.5,
+            "Critic": "Rishabh Suri",
+            "URL": "https://www.hindustantimes.com/entertainment/bollywood/maatrubhumi-review-salman-khans-war-drama-has-a-moving-climax-but-getting-there-is-an-exhausting-battle-101796373200906.html",
+            "Rating_Source": "AI_HTML"
+        },
+        {
+            "Name": "IANS Live",
+            "Review": "Salman Khan delivers an emotionally charged stellar performance",
+            "Rating": 4.0,
+            "Critic": "IANS",
+            "URL": "https://ianslive.in/maatrubhumi-may-war-rest-in-peace-review-salman-khan-delivers-an-emotionally-charged-stellar-performance--20261204142105",
+            "Rating_Source": "AI_HTML"
+        },
+        {
+            "Name": "India Today",
+            "Review": "Salman Khan war film has the right message, but very little to fight for",
+            "Rating": 2.0,
+            "Critic": "Sana Farzeen",
+            "URL": "https://www.indiatoday.in/movies/reviews/story/maatrubhumi-review-salman-khan-war-film-has-the-right-message-but-very-little-to-fight-for-3053669-2026-12-04",
+            "Rating_Source": "JSONLD"
+        },
+        {
+            "Name": "Koimoi",
+            "Review": "Too Much Bhai, Too Many Songs & Too Little Emotion!",
+            "Rating": 1.5,
+            "Critic": "Athulya Nambiar",
+            "URL": "https://www.koimoi.com/bollywood-movies/movie-reviews/maatrubhumi-movie-review-ft-salman-khan-too-much-bhai-too-many-songs-too-little-emotion/",
+            "Rating_Source": "JSONLD"
+        },
+        {
+            "Name": "Lensmen Reviews",
+            "Review": "Chinese Army Joins the Elite List of Entities Saved by Salman Khan",
+            "Rating": "GOOD",
+            "Critic": "Aswin Bharadwaj",
+            "URL": "https://lensmenreviews.com/maatrubhumi-may-war-rest-in-peace-hindi-movie-review-2026/",
+            "Rating_Source": "AI_LABEL"
+        },
+        {
+            "Name": "Mid-Day",
+            "Review": "Salman Khan's war drama is an exhausting mix of action and unintended humour",
+            "Rating": "BAD",
+            "Critic": "Mayank Shekhar",
+            "URL": "https://www.mid-day.com/entertainment/bollywood-news/article/maatrubhumi-movie-review-salman-khan-chitrangada-singh-apoorva-lakhia-23662701",
+            "Rating_Source": "AI_LABEL"
+        },
+        {
+            "Name": "Mint",
+            "Review": "Indo-China border conflict film is strangely gunshy",
+            "Rating": "BAD",
+            "Critic": "Uday Bhatia",
+            "URL": "https://www.livemint.com/mint-lounge/art-and-culture/maatrubhumi-film-review-salman-khan-india-china-conflict-galwan-11796379720495.html",
+            "Rating_Source": "AI_LABEL"
+        },
+        {
+            "Name": "Moneycontrol",
+            "Review": "कर्नल के किरदार में 'दंबग' के पांडे जी आए नजर, उम्मीदों पर पानी फेरती सलमान खान की 'मातृभूमि'",
+            "Rating": 2.0,
+            "Critic": "Manushri Bajpai",
+            "URL": "https://hindi.moneycontrol.com/entertainment/maatrubhumi-movie-review-in-hindi-salman-khan-film-release-in-cinemas-on-december-4-article-2480931.html",
+            "Rating_Source": "AI_HTML"
+        },
+        {
+            "Name": "Movie Talkies",
+            "Review": "Salman Khan's peaceful war flick has heart & emotions but falls short in execution",
+            "Rating": 2.5,
+            "Critic": "Rajesh Upadhyay",
+            "URL": "https://www.movietalkies.com/reviews/maatrubhumi-review-salman-khan-peaceful-war-flick-heart-emotions-falls-short-in-execution-12863642",
+            "Rating_Source": "AI_HTML"
+        },
+        {
+            "Name": "Navbharat Times",
+            "Review": "भाई का स्‍वैग शानदार, जंग रोकने की अच्छी नीयत वाली फिल्म में सलमान दमदार, पर गहराई की कमी",
+            "Rating": 2.5,
+            "Critic": "रेखा खान",
+            "URL": "https://navbharattimes.indiatimes.com/entertainment/movie-review/maatrubhumi-may-war-rest-in-peace-movie-review-in-hindi-starring-salman-khan-chitrangda-singh-directed-by-apoorva-lakhia/moviereview/136447671.cms",
+            "Rating_Source": "AI_HTML"
+        },
+        {
+            "Name": "NDTV",
+            "Review": "Salman Khan Does The Heavy Lifting In An Exhausting War Drama",
+            "Rating": 2.0,
+            "Critic": "Saibal Chatterjee",
+            "URL": "https://www.ndtv.com/entertainment/maatrubhumi-review-salman-khan-does-the-heavy-lifting-in-an-exhausting-war-drama-2-stars-12416923",
+            "Rating_Source": "JSONLD"
+        },
+        {
+            "Name": "News18 Showsha",
+            "Review": "Salman Khan Gave Up A Long Time Ago, Galwan Valley Film Is Cringy At Best",
+            "Rating": 2.0,
+            "Critic": "Kashvi Raj Singh",
+            "URL": "https://www.news18.com/movies/reviews/maatrubhumi-movie-review-salman-khan-galwan-war-drama-may-war-rest-in-peace-movie-review-rating-ws-bkl-10452620.html",
+            "Rating_Source": "JSONLD"
+        },
+        {
+            "Name": "Outlook",
+            "Review": "Salman Khan’s War Drama Fails To Make A Case For Peace",
+            "Rating": 1.0,
+            "Critic": "Aishani Biswas",
+            "URL": "https://www.outlookindia.com/art-entertainment/movie-review/maatrubhumi-review-salman-khans-war-drama-loses-its-way-in-a-battle-for-peace",
+            "Rating_Source": "JSONLD"
+        },
+        {
+            "Name": "PeepingMoon",
+            "Review": "Salman Khan rediscovers his Bajrangi Bhaijaan and Sultan side",
+            "Rating": 4.0,
+            "Critic": "Team Peeping Moon",
+            "URL": "https://www.peepingmoon.com/reviews/news/82715/Maatrubhumi-May-War-Rest-in-Peace-Review-Salman-Khan-rediscovers-his-Bajrangi-Bhaijaan-and-Sultan-side.html",
+            "Rating_Source": "AI_HTML"
+        },
+        {
+            "Name": "Rediff.com",
+            "Review": "Salman Khan's War Drama Is Absurd",
+            "Rating": 1.0,
+            "Critic": "SREEJU SUDHAKARAN",
+            "URL": "https://www.rediff.com/movies/review/maatrubhumi-movie-review-salman-khans-war-drama-is-absurd/20261204.htm",
+            "Rating_Source": "JSONLD"
+        },
+        {
+            "Name": "Scroll.in",
+            "Review": "Salman Khan brings an ‘It’s done, bro’ vibe to conflict",
+            "Rating": "BAD",
+            "Critic": "Nandini Ramnath",
+            "URL": "https://scroll.in/reel/1097401/maatrubhumi-may-war-rest-in-peace-review-salman-khan-brings-an-its-done-bro-vibe-to-conflict",
+            "Rating_Source": "AI_LABEL"
+        },
+        {
+            "Name": "The Hindu",
+            "Review": "A leaner Salman Khan makes a fervent plea for peace",
+            "Rating": "NEUTRAL",
+            "Critic": "Anuj Kumar",
+            "URL": "https://www.thehindu.com/entertainment/movies/maatrubhumi-movie-review-a-leaner-salman-khan-makes-a-fervent-plea-for-peace/article71777118.ece",
+            "Rating_Source": "AI_LABEL"
+        },
+        {
+            "Name": "The Indian Express",
+            "Review": "Salman Khan makes love, not war, in the watered down film",
+            "Rating": 1.5,
+            "Critic": "Shubhra Gupta",
+            "URL": "https://indianexpress.com/article/entertainment/movie-review/maatrubhumi-movie-review-rating-salman-khan-chitrangada-singh-10991261/",
+            "Rating_Source": "JSONLD"
+        },
+        {
+            "Name": "The Quint",
+            "Review": "Salman Khan’s War Film Is a Boring, Old-Fashioned",
+            "Rating": 1.0,
+            "Critic": "Sahir Avik D’souza",
+            "URL": "https://www.thequint.com/entertainment/movie-reviews/maatrubhumi-review-salman-khan",
+            "Rating_Source": "JSONLD"
+        },
+        {
+            "Name": "The Telegraph",
+            "Review": "Salman Khan’s peace mission is one long battle with logic",
+            "Rating": "BAD",
+            "Critic": "Agnivo Niyogi",
+            "URL": "https://www.telegraphindia.com/entertainment/maatrubhumi-review-salman-khans-peace-mission-is-one-long-battle-with-logic/cid/2193009",
+            "Rating_Source": "AI_LABEL"
+        },
+        {
+            "Name": "The Times of India",
+            "Review": "Salman Khan's war film preaches peace but lacks punch",
+            "Rating": 2.5,
+            "Critic": "Archika Khurana",
+            "URL": "https://timesofindia.indiatimes.com/entertainment/hindi/movie-reviews/maatrubhumi-may-war-rest-in-peace/movie-review/136445655.cms",
+            "Rating_Source": "JSONLD"
+        }
+    ]
 }

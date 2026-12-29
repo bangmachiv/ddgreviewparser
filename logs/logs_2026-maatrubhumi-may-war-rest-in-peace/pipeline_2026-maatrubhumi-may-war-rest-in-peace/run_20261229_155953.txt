@@ -1,0 +1,49 @@
+=============================================
+ SUMMARY: 2026-maatrubhumi-may-war-rest-in-peace
+=============================================
+Script No & Name
+HTD | PRO | FAI | SUC
+---------------------------------------------
+01. 01-A_search-ddgs
+11 | 11 | 00 | 11
+02. 01-B_search-travily
+11 | 11 | 00 | 11
+03. 02-A_identify-deterministic
+11 | 11 | 08 | 03
+04. 02-B_identify-ai
+01 | 01 | 01 | 00
+05. 03_download
+03 | 03 | 00 | 03
+06. 04-A_content
+00 | 00 | 00 | 00
+07. 04-B_adjudicate
+00 | 00 | 00 | 00
+08. 05-A_titles
+34 | 34 | 00 | 34
+09. 05-B_clean
+34 | 34 | 00 | 34
+10. 05-C_highlight
+34 | 34 | 07 | 27
+11. 06-A_metadata-jsonld
+34 | 34 | 00 | 34
+12. 06-B_metadata-ai
+18 | 18 | 07 | 11
+13. 06-C_label
+07 | 07 | 01 | 06
+14. 07-A_wsap
+42 | 42 | 09 | 33
+15. 07-B_summary
+42 | 42 | 09 | 33
+
+=============================================
+ FINAL NEWS STATUS
+=============================================
+Urls identified       : 34
+Html Downloaded       : 34
+Extracted titles      : 34
+Cleaned titles        : 34
+Highlight titles      : 27
+Jsonld rated          : 16
+Ai rated              : 11
+Ai labeled            : 06
+=============================================

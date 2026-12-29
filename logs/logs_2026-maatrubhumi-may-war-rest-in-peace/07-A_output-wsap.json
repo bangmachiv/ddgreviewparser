@@ -1,0 +1,23 @@
+{
+    "2026-12-29T15:59:53.469985+00:00": {
+        "movie_slug": "2026-maatrubhumi-may-war-rest-in-peace",
+        "total_reviews_formatted": 33,
+        "unrated_ai_slotted_publishers": [
+            "Lensmen Reviews -> Slotted as GOOD",
+            "Mid-Day -> Slotted as BAD",
+            "Mint -> Slotted as BAD",
+            "Scroll -> Slotted as BAD",
+            "The Hindu -> Slotted as NEUTRAL",
+            "The Telegraph -> Slotted as BAD"
+        ],
+        "missing_highlight_publishers": [
+            "Deccan Chronicle",
+            "Filmfare",
+            "Hindustan",
+            "India Today",
+            "Lensmen Reviews",
+            "Outlook",
+            "Scroll"
+        ]
+    }
+}

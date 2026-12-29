@@ -1,1 +1,176 @@
-{}
+{
+    "2026-12-29T15:34:50.897070+00:00": {
+        "earlier_completed": 0,
+        "earlier_pending": 34,
+        "processed": 34,
+        "success": 27,
+        "failure": 7,
+        "new_completed": 27,
+        "new_pending": 7,
+        "publisher_details": {
+            "aaj-tak": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "जंग नहीं, इंसानियत और जवानों के *दर्द* को दिखाती है मातृभूमि, सोचने पर मजबूर करेगी सलमान की फिल्म"
+            },
+            "abp": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "Salman Khan's War Drama Is *High On Patriotism*, But Does It Hit The Mark?"
+            },
+            "amar-ujala": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "एक्शन अवतार में छाए सलमान खान, अभिनय और कहानी भी है *दमदार*; फिर कहां चूकती है फिल्म?"
+            },
+            "bollywood-hungama": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "MAATRUBHUMI is a film with *commendable intentions*."
+            },
+            "cinema-express": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "Salman Khan fist-bumps for peace in *tropey, exhausting* war-drama"
+            },
+            "cinetales": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "Salman Khan Delivers A *Restrained Performance* In This War Drama About Peace And Humanity"
+            },
+            "dainik-bhaskar": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "highlighted_title": "मातृभूमिः मे वॉर रेस्ट इन पीस: *सरहद पर जंग*, दिलों में शांति, सलमान खान ने फिर दिखाया बजरंगी भाईजान वाला अंदाज"
+            },
+            "dainik-jagran": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "जंग का अनदेखा पहलू दिखाती है 'मातृभूमि', देशभक्ति में डूबे Salman ने किया *इमोशनल*"
+            },
+            "deccan-chronicle": {
+                "status": "FAILED",
+                "reason": "Validation failed or API error"
+            },
+            "deccan-herald": {
+                "status": "SUCCESS",
+                "model": "gemini-3.1-flash-lite",
+                "highlighted_title": "Apoorva Lakhia film trades war for *Salman Khan aura*"
+            },
+            "filmfare": {
+                "status": "FAILED",
+                "reason": "Validation failed or API error"
+            },
+            "free-press-journal": {
+                "status": "SUCCESS",
+                "model": "gemini-3.1-flash-lite",
+                "highlighted_title": "Salman Khan Urges For Peace Throughout, But *Clash Sequences* Are Highlight Of The Movie"
+            },
+            "hindustan": {
+                "status": "FAILED",
+                "reason": "Validation failed or API error"
+            },
+            "hindustan-times": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "Salman Khan's war drama has a moving climax but getting there is an *exhausting battle*"
+            },
+            "ians-live": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "Salman Khan delivers an emotionally charged *stellar performance*"
+            },
+            "india-today": {
+                "status": "FAILED",
+                "reason": "Validation failed or API error"
+            },
+            "koimoi": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "Too Much Bhai, Too Many Songs & *Too Little Emotion*!"
+            },
+            "lensmen-reviews": {
+                "status": "FAILED",
+                "reason": "Validation failed or API error"
+            },
+            "mid-day": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "Salman Khan's war drama is an *exhausting mix* of action and unintended humour"
+            },
+            "mint": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "Indo-China border conflict film is *strangely gunshy*"
+            },
+            "moneycontrol": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "कर्नल के किरदार में 'दंबग' के पांडे जी आए नजर, उम्मीदों पर *पानी फेरती* सलमान खान की 'मातृभूमि'"
+            },
+            "movie-talkies": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "Salman Khan's peaceful war flick has heart & emotions but *falls short* in execution"
+            },
+            "navbharat-times": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "भाई का स्‍वैग शानदार, जंग रोकने की अच्छी नीयत वाली फिल्म में सलमान दमदार, पर *गहराई की कमी*"
+            },
+            "ndtv": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "Salman Khan Does The Heavy Lifting In An *Exhausting* War Drama"
+            },
+            "news18-showsha": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "Salman Khan Gave Up A Long Time Ago, Galwan Valley Film Is *Cringy At Best*"
+            },
+            "outlook": {
+                "status": "FAILED",
+                "reason": "Validation failed or API error"
+            },
+            "peepingmoon": {
+                "status": "SUCCESS",
+                "model": "gemini-3.1-flash-lite",
+                "highlighted_title": "Salman Khan *rediscovers* his Bajrangi Bhaijaan and Sultan side"
+            },
+            "rediff": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "Salman Khan's War Drama Is *Absurd*"
+            },
+            "scroll-in": {
+                "status": "FAILED",
+                "reason": "Validation failed or API error"
+            },
+            "the-hindu": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "A leaner Salman Khan makes a *fervent plea* for peace"
+            },
+            "the-indian-express": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "Salman Khan makes love, not war, in the *watered down* film"
+            },
+            "the-quint": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "Salman Khan’s War Film Is a *Boring*, Old-Fashioned"
+            },
+            "the-telegraph": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "Salman Khan’s peace mission is *one long battle* with logic"
+            },
+            "the-times-of-india": {
+                "status": "SUCCESS",
+                "model": "qwen/qwen3.8-27b",
+                "highlighted_title": "Salman Khan's war film preaches peace but *lacks punch*"
+            }
+        }
+    }
+}

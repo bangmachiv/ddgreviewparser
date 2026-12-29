@@ -1,1 +1,183 @@
-{}
+{
+    "2026-12-29T15:19:33.208951+00:00": {
+        "earlier_completed": 0,
+        "earlier_pending": 34,
+        "processed": 34,
+        "success": 34,
+        "failure": 0,
+        "new_completed": 34,
+        "new_pending": 0,
+        "publisher_details": {
+            "aaj-tak": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "जंग नहीं, इंसानियत और जवानों के दर्द को दिखाती है मातृभूमि, सोचने पर मजबूर करेगी सलमान की फिल्म"
+            },
+            "abp": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Salman Khan's War Drama Is High On Patriotism, But Does It Hit The Mark?"
+            },
+            "amar-ujala": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "एक्शन अवतार में छाए सलमान खान, अभिनय और कहानी भी है दमदार; फिर कहां चूकती है फिल्म?"
+            },
+            "bollywood-hungama": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "MAATRUBHUMI is a film with commendable intentions."
+            },
+            "cinema-express": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Salman Khan fist-bumps for peace in tropey, exhausting war-drama"
+            },
+            "cinetales": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Salman Khan Delivers A Restrained Performance In This War Drama About Peace And Humanity"
+            },
+            "dainik-bhaskar": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "मातृभूमिः मे वॉर रेस्ट इन पीस: सरहद पर जंग, दिलों में शांति, सलमान खान ने फिर दिखाया बजरंगी भाईजान वाला अंदाज"
+            },
+            "dainik-jagran": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "जंग का अनदेखा पहलू दिखाती है 'मातृभूमि', देशभक्ति में डूबे Salman ने किया इमोशनल"
+            },
+            "deccan-chronicle": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "May War Rest in Peace Works Where It Matters Most"
+            },
+            "deccan-herald": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Apoorva Lakhia film trades war for Salman Khan aura"
+            },
+            "filmfare": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "May War Rest In Peace"
+            },
+            "free-press-journal": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Salman Khan Urges For Peace Throughout, But Clash Sequences Are Highlight Of The Movie"
+            },
+            "hindustan": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "सलमान खान की मातृभूमि कैसी है? पढ़ें रिव्यू"
+            },
+            "hindustan-times": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Salman Khan's war drama has a moving climax but getting there is an exhausting battle"
+            },
+            "ians-live": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Salman Khan delivers an emotionally charged stellar performance"
+            },
+            "india-today": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Salman Khan war film has the right message, but very little to fight for"
+            },
+            "koimoi": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Too Much Bhai, Too Many Songs & Too Little Emotion!"
+            },
+            "lensmen-reviews": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Chinese Army Joins the Elite List of Entities Saved by Salman Khan"
+            },
+            "mid-day": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Salman Khan's war drama is an exhausting mix of action and unintended humour"
+            },
+            "mint": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Indo-China border conflict film is strangely gunshy"
+            },
+            "moneycontrol": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "कर्नल के किरदार में 'दंबग' के पांडे जी आए नजर, उम्मीदों पर पानी फेरती सलमान खान की 'मातृभूमि'"
+            },
+            "movie-talkies": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Salman Khan's peaceful war flick has heart & emotions but falls short in execution"
+            },
+            "navbharat-times": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "भाई का स्‍वैग शानदार, जंग रोकने की अच्छी नीयत वाली फिल्म में सलमान दमदार, पर गहराई की कमी"
+            },
+            "ndtv": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Salman Khan Does The Heavy Lifting In An Exhausting War Drama"
+            },
+            "news18-showsha": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Salman Khan Gave Up A Long Time Ago, Galwan Valley Film Is Cringy At Best"
+            },
+            "outlook": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Salman Khan’s War Drama Fails To Make A Case For Peace"
+            },
+            "peepingmoon": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Salman Khan rediscovers his Bajrangi Bhaijaan and Sultan side"
+            },
+            "rediff": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Salman Khan's War Drama Is Absurd"
+            },
+            "scroll-in": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Salman Khan brings an ‘It’s done, bro’ vibe to conflict"
+            },
+            "the-hindu": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "A leaner Salman Khan makes a fervent plea for peace"
+            },
+            "the-indian-express": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Salman Khan makes love, not war, in the watered down film"
+            },
+            "the-quint": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Salman Khan’s War Film Is a Boring, Old-Fashioned"
+            },
+            "the-telegraph": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Salman Khan’s peace mission is one long battle with logic"
+            },
+            "the-times-of-india": {
+                "status": "SUCCESS",
+                "model": "gemini-3.5-flash-lite",
+                "clean_title": "Salman Khan's war film preaches peace but lacks punch"
+            }
+        }
+    }
+}
