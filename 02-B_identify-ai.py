@@ -4,9 +4,9 @@
 Semantic evaluation script utilizing Google Gemini text models.
 Reads search candidates (is_review == 'TBD') from Step 1 (DDGS / Tavily),
 filters out previously rejected titles/URLs, evaluates fresh candidates
-semantically to identify official editorial reviews, applies a deterministic
-post-check blocklist on AI matches, deprioritizes AMP URLs whenever a canonical
-non-AMP match is available, enforces the 2-state is_review invariant
+(title + URL) semantically to identify official editorial reviews,
+deprioritizes AMP URLs whenever a canonical non-AMP match is available,
+enforces the 2-state is_review invariant
 ('Y-AI' / 'Y-DETERMINISTIC' + all others 'N', or all 'N') in searches_<slug>.json,
 and updates reviews_<slug>.json.
 """
@@ -59,22 +59,6 @@ client = genai.Client(api_key=GEMINI_API_KEY)
 MODEL_CONFIG = [
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite"
-]
-
-# Deterministic post-check blocklist to veto non-editorial AI false positives
-POST_CHECK_BLOCKLIST = [
-    "twitter review", "x review", "x reacts",
-    "public review", "audience review", "user review", "user reviews",
-    "public reaction", "audience reaction", "fans react",
-    "early reactions", "first reactions",
-    "पब्लिक रिव्यू", "ट्विटर रिव्यू",
-    "trailer review", "teaser review", "music review", "album review",
-    "first look", "फर्स्ट लुक",
-    "ending explained", "plot explained",
-    "live updates", "live blog",
-    "release date", "ott release", "where to watch", "showtimes",
-    "रिलीज डेट", "ओटीटी",
-    "exclusive interview"
 ]
 
 # Load threshold from central config (supports new 02-B key with 02-C fallback)
@@ -148,15 +132,6 @@ def is_amp_url(url: str) -> bool:
         return True
 
     return False
-
-def get_blocked_reason(title: str, url: str):
-    """Returns the matched blocklist phrase if the candidate is a known non-editorial false positive."""
-    combined = f"{title} {url}".lower()
-    padded = f" {re.sub(r'[^\w\s]', ' ', combined)} "
-    for phrase in POST_CHECK_BLOCKLIST:
-        if f" {phrase} " in padded:
-            return phrase
-    return None
 
 def reconcile_publisher_bucket(candidates, confirmed_url, marker):
     """
@@ -375,9 +350,10 @@ def main():
                         "match_type": str(c.get("match_type") or "gemini_semantic").strip(),
                         "raw_ref": c
                     })
-                    numbered_candidate_lines.append(f"{idx}. {title}")
+                    numbered_candidate_lines.append(f"{idx}. Title: {title}\n   URL: {url}")
 
                     print(f"[{get_ordinal(idx)} Title] {title}")
+                    print(f"[{get_ordinal(idx)} URL]   {url}")
                     idx += 1
 
                 if filtered_out_count > 0:
@@ -475,56 +451,41 @@ def main():
 
                             if admissible_matches:
                                 admissible_matches.sort(key=lambda x: x["confidence"], reverse=True)
-                                eligible_matches = []
+                                eligible_matches = [
+                                    (m["serial_number"], m["confidence"], compact_candidates[m["serial_number"] - 1])
+                                    for m in admissible_matches
+                                ]
 
-                                for cand_match in admissible_matches:
-                                    cand_sn = cand_match["serial_number"]
-                                    cand_conf = cand_match["confidence"]
-                                    cand_item = compact_candidates[cand_sn - 1]
-                                    blocked_reason = get_blocked_reason(cand_item["title"], cand_item["url"])
-                                    if blocked_reason:
-                                        print(f"     [POST-CHECK BLOCKED] Serial #{cand_sn} ({cand_conf}%) rejected due to '{blocked_reason}': {cand_item['title']}")
-                                        continue
-                                    eligible_matches.append((cand_sn, cand_conf, cand_item))
+                                # Deprioritize AMP URLs when a canonical non-AMP match is present
+                                non_amp_eligible = [m for m in eligible_matches if not is_amp_url(m[2]["url"])]
+                                chosen_match = non_amp_eligible[0] if non_amp_eligible else eligible_matches[0]
 
-                                chosen_match = None
-                                if eligible_matches:
-                                    # Deprioritize AMP URLs when a canonical non-AMP match is present
-                                    non_amp_eligible = [m for m in eligible_matches if not is_amp_url(m[2]["url"])]
-                                    chosen_match = non_amp_eligible[0] if non_amp_eligible else eligible_matches[0]
+                                best_sn, best_conf, matched_item = chosen_match
+                                matched_url = matched_item["url"]
+                                matched_title = matched_item["title"]
+                                matched_source = matched_item["match_type"]
 
-                                if chosen_match:
-                                    best_sn, best_conf, matched_item = chosen_match
-                                    matched_url = matched_item["url"]
-                                    matched_title = matched_item["title"]
-                                    matched_source = matched_item["match_type"]
+                                print(f"     [SUCCESS] Admissible match (Confidence: {best_conf}% >= {MIN_CONFIDENCE_THRESHOLD}%): Serial #{best_sn}")
+                                print(f"     [URL]: {matched_url}")
 
-                                    print(f"     [SUCCESS] Admissible match (Confidence: {best_conf}% >= {MIN_CONFIDENCE_THRESHOLD}%): Serial #{best_sn}")
-                                    print(f"     [URL]: {matched_url}")
+                                pub["review_url"] = matched_url
+                                pub["search_status"] = "SUCCESS"
+                                pub["review_source"] = matched_source
+                                pub["review_title"] = matched_title
+                                pub["classified_by"] = "AI"
 
-                                    pub["review_url"] = matched_url
-                                    pub["search_status"] = "SUCCESS"
-                                    pub["review_source"] = matched_source
-                                    pub["review_title"] = matched_title
-                                    pub["classified_by"] = "AI"
+                                # Unlock Step 3/4 content extraction & adjudication for AI-classified reviews
+                                if pub.get("webpage_content_extraction") in [None, "", "NOT_NEEDED"]:
+                                    pub["webpage_content_extraction"] = "PENDING"
+                                if pub.get("webpage_content_adjudication") in [None, "", "NOT_NEEDED"]:
+                                    pub["webpage_content_adjudication"] = "PENDING"
 
-                                    # Unlock Step 3/4 content extraction & adjudication for AI-classified reviews
-                                    if pub.get("webpage_content_extraction") in [None, "", "NOT_NEEDED"]:
-                                        pub["webpage_content_extraction"] = "PENDING"
-                                    if pub.get("webpage_content_adjudication") in [None, "", "NOT_NEEDED"]:
-                                        pub["webpage_content_adjudication"] = "PENDING"
+                                # Enforce 1 'Y-AI' + all others 'N' across the entire publisher bucket
+                                if reconcile_publisher_bucket(candidates, matched_url, "Y-AI"):
+                                    searches_changed = True
 
-                                    # Enforce 1 'Y-AI' + all others 'N' across the entire publisher bucket
-                                    if reconcile_publisher_bucket(candidates, matched_url, "Y-AI"):
-                                        searches_changed = True
-
-                                    data_changed = True
-                                    movie_stats["found"] += 1
-                                else:
-                                    print(f"     [NOT ADMISSIBLE] All AI matches were blocked by deterministic post-check. Remaining PENDING.")
-                                    if reconcile_publisher_bucket(candidates, None, "N"):
-                                        searches_changed = True
-                                    movie_stats["not_found"] += 1
+                                data_changed = True
+                                movie_stats["found"] += 1
                             else:
                                 print(f"     [NOT ADMISSIBLE] No candidate met confidence threshold >= {MIN_CONFIDENCE_THRESHOLD}% (or returned empty). Remaining PENDING.")
                                 if reconcile_publisher_bucket(candidates, None, "N"):
