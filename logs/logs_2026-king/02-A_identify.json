@@ -177,5 +177,184 @@
                 "reason": "No deterministic title match"
             }
         }
+    },
+    "2026-12-29T12:33:07.433061+00:00": {
+        "earlier_completed": 0,
+        "earlier_pending": 42,
+        "processed": 42,
+        "success": 35,
+        "failure": 7,
+        "new_completed": 35,
+        "new_pending": 7,
+        "publisher_details": {
+            "aaj-tak": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-generic_6"
+            },
+            "abp": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-generic_5"
+            },
+            "amar-ujala": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-generic_3"
+            },
+            "bollyspice": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "bollywood-hungama": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_1"
+            },
+            "business-standard": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "cinema-express": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-generic_7"
+            },
+            "cinetales": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_5"
+            },
+            "dainik-bhaskar": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "dainik-jagran": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-generic_6"
+            },
+            "deccan-chronicle": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-generic_6"
+            },
+            "deccan-herald": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_1"
+            },
+            "filmfare": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-generic_6"
+            },
+            "firstpost": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_5"
+            },
+            "free-press-journal": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_4"
+            },
+            "hindustan": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-generic_5"
+            },
+            "hindustan-times": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-generic_7"
+            },
+            "ians-live": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "india-today": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-generic_7"
+            },
+            "koimoi": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_1"
+            },
+            "lensmen-reviews": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_1"
+            },
+            "lokmat": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-generic_4"
+            },
+            "mid-day": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_6"
+            },
+            "mint": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_1"
+            },
+            "moneycontrol": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_1"
+            },
+            "movie-talkies": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-generic_5"
+            },
+            "navbharat-times": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_6"
+            },
+            "ndtv": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-generic_7"
+            },
+            "news18-showsha": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_8"
+            },
+            "outlook": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-generic_4"
+            },
+            "peepingmoon": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-generic_6"
+            },
+            "rediff": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "scroll-in": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_1"
+            },
+            "south-asian-herald": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_5"
+            },
+            "the-economic-times": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            },
+            "the-federal": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_2"
+            },
+            "the-hindu": {
+                "status": "SUCCESS",
+                "source_rank": "tavily_13"
+            },
+            "the-indian-express": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-generic_4"
+            },
+            "the-quint": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_6"
+            },
+            "the-telegraph": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_3"
+            },
+            "the-times-of-india": {
+                "status": "SUCCESS",
+                "source_rank": "ddgs-specific_1"
+            },
+            "the-tribune": {
+                "status": "FAILED",
+                "reason": "No deterministic title match"
+            }
+        }
     }
 }
