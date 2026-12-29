@@ -24,5 +24,31 @@
         "new_completed": 1,
         "new_pending": 0,
         "publisher_details": {}
+    },
+    "2026-12-29T13:42:39.300904+00:00": {
+        "earlier_completed": 0,
+        "earlier_pending": 3,
+        "processed": 3,
+        "success": 3,
+        "failure": 0,
+        "new_completed": 3,
+        "new_pending": 0,
+        "publisher_details": {
+            "bollyspice": {
+                "status": "SUCCESS",
+                "file": "content_bollyspice_2026-king.txt",
+                "characters": 7045
+            },
+            "rediff": {
+                "status": "SUCCESS",
+                "file": "content_rediff_2026-king.txt",
+                "characters": 4705
+            },
+            "the-tribune": {
+                "status": "SUCCESS",
+                "file": "content_the-tribune_2026-king.txt",
+                "characters": 10020
+            }
+        }
     }
 }
