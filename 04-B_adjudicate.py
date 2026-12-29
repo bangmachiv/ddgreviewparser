@@ -3,12 +3,21 @@
 04-B_adjudicate.py
 Semantically evaluates extracted article text via the Google Gemini API
 to verify if the content is a genuine movie review.
-Updates the publisher block with a YES 'webpage_content_adjudication' flag and
-preserves 'is_review': 'Y-AI' in searches_<slug>.json, or performs a precise
-rollback, flips 'is_review' to 'N', and deletes the bad HTML/TXT files on a NO.
+Before invoking Gemini (and before the TPM cooldown), extracts the <title> tag
+on the fly from data/webpages/<slug>/webpage_<pub_id>_<slug>.html and checks it
+against 02-A's exact NEGATIVE_PHRASES list.
+- On YES: updates 'webpage_content_adjudication' to 'YES', marks the confirmed
+  URL as 'Y', and closes out all other URLs (including TBD runner-ups) as 'N'
+  in searches_<slug>.json.
+- On NO (either deterministic <title> rejection or Gemini NO): runs a unified
+  rollback that flips ONLY the rejected URL to 'N' (preserving TBD runner-ups),
+  resets publisher fields in reviews_<slug>.json, and deletes the bad HTML/TXT.
 """
 
+import builtins
+import html
 import os
+import re
 import json
 import glob
 import time
@@ -23,6 +32,13 @@ try:
 except ImportError:
     print("[FATAL ERROR] google-genai package is missing. Run: pip install google-genai")
     sys.exit(1)
+
+# ---------------------------------------------------------------------------
+# Global Print Override for Real-Time CI/CD Streaming
+# ---------------------------------------------------------------------------
+def print(*args, **kwargs):
+    kwargs['flush'] = True
+    builtins.print(*args, **kwargs)
 
 # -----------------------------------------------------------------------------
 # Configuration
@@ -48,6 +64,28 @@ MODEL_CONFIG = [
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite"
 ]
+
+# Exact NEGATIVE_PHRASES list copied from 02-A_identify-deterministic.py
+NEGATIVE_PHRASES = [
+    "compilation", "roundup", "video", "podcast", "twitter", "reddit",
+    "explained", "ending explained", "ending", "analysis", "breakdown",
+    "box office", "collection", "trailer", "teaser", "cast", "songs",
+    "soundtrack", "ott", "streaming", "preview", "first look", "featurette",
+    "reaction", "reactions", "live updates", "release highlights",
+    "release date", "review and"
+]
+
+# Enforced Structured Output Schema for Gemini 3.x Flash-Lite
+RESPONSE_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "is_movie_review": {
+            "type": "STRING",
+            "enum": ["YES", "NO"]
+        }
+    },
+    "required": ["is_movie_review"]
+}
 
 TPM_COOLDOWN_SECONDS = 60
 
@@ -112,15 +150,50 @@ def save_json_atomic(file_path: str, payload: dict, label: str):
             except OSError:
                 pass
 
+def extract_html_title(html_file: str) -> str:
+    """Extracts and cleans the <title> tag on the fly from a saved webpage HTML file."""
+    if not html_file or not os.path.exists(html_file):
+        return ""
+    try:
+        with open(html_file, "r", encoding="utf-8", errors="ignore") as f:
+            raw_html = f.read()
+        match = re.search(r'<title\b[^>]*>(.*?)</title>', raw_html, flags=re.IGNORECASE | re.DOTALL)
+        if not match:
+            return ""
+        decoded = html.unescape(match.group(1))
+        return " ".join(decoded.split()).strip()
+    except Exception as e:
+        print(f"      [WARNING] Could not extract <title> from {os.path.basename(html_file)}: {e}")
+        return ""
+
+def find_negative_phrase(raw_title: str):
+    """
+    Mirrors 02-A's exact negative phrase check (allowing 'review and rating').
+    Returns the matched phrase or None.
+    """
+    if not raw_title:
+        return None
+    title_lower = raw_title.lower()
+    normalized_title = " ".join(re.sub(r'[^a-z0-9\s]', ' ', title_lower).split())
+    padded_title = f" {normalized_title} "
+    for neg in NEGATIVE_PHRASES:
+        if neg == "review and":
+            if re.search(r' review and (?!rating )', padded_title):
+                return neg
+            continue
+        if f" {neg} " in padded_title:
+            return neg
+    return None
+
 def call_gemini_api(model_name, prompt):
-    """Executes a single text generation call to the specified Gemini model."""
+    """Executes a single structured JSON text generation call to the specified Gemini model."""
     try:
         response = client.models.generate_content(
             model=model_name,
             contents=prompt,
             config=types.GenerateContentConfig(
-                temperature=0.1,
-                response_mime_type="application/json"
+                response_mime_type="application/json",
+                response_schema=RESPONSE_SCHEMA
             )
         )
 
@@ -159,6 +232,83 @@ def update_search_is_review(searches_data: dict, pub_id: str, target_url: str, n
             break
     return modified
 
+def close_publisher_bucket_on_yes(searches_data: dict, pub_id: str, confirmed_url: str) -> bool:
+    """
+    On YES adjudication: marks the confirmed URL as 'Y' and closes out
+    ALL other URLs in that publisher's bucket (including TBD runner-ups) as 'N'.
+    """
+    if not confirmed_url or confirmed_url in ["PENDING", "NA", ""]:
+        return False
+    target_clean = str(confirmed_url).strip()
+    modified = False
+    for spub in searches_data.get("publishers", []):
+        if spub.get("publisher_id") == pub_id:
+            for res in spub.get("results", []):
+                res_url = str(res.get("url", "")).strip()
+                desired_state = "Y" if res_url == target_clean else "N"
+                if res.get("is_review") != desired_state:
+                    res["is_review"] = desired_state
+                    modified = True
+            break
+    return modified
+
+def rollback_rejected_publisher(
+    pub: dict,
+    data: dict,
+    json_path: str,
+    searches_data: dict,
+    searches_path: str,
+    pub_id: str,
+    movie_slug: str,
+    content_file: str,
+    html_file: str
+):
+    """
+    Unified rollback for both deterministic <title> rejections and Gemini NO verdicts:
+    1. Flips ONLY the rejected URL to 'N' in searches_<slug>.json (preserving TBD runner-ups).
+    2. Resets publisher fields in reviews_<slug>.json and flushes to disk.
+    3. Deletes physical HTML and TXT files after state is safely persisted.
+    """
+    current_url = pub.get("review_url")
+
+    # 1. FLIP ONLY THE REJECTED URL TO 'N' IN SEARCHES LEDGER
+    if update_search_is_review(searches_data, pub_id, current_url, "N"):
+        save_json_atomic(searches_path, searches_data, "searches ledger")
+        print(f"      [SEARCH CACHE] Flipped rejected URL to 'N' in searches_{movie_slug}.json (TBD runner-ups preserved)")
+
+    # 2. PRECISE ROLLBACK OF STATE MACHINE (Flush BEFORE deleting files)
+    pub["review_url"] = "PENDING"
+    pub["review_title"] = "PENDING"
+    pub["review_source"] = "PENDING"
+    pub["classified_by"] = "PENDING"
+
+    pub["webpage_download"] = "PENDING"
+    pub["webpage_content_extraction"] = "PENDING"
+    pub["webpage_content_adjudication"] = "NOT_NEEDED"
+    pub.pop("webpage_extraction_successful", None)
+    pub.pop("content_adjudication", None)
+
+    pub["article_title"] = "PENDING"
+    pub["clean_title"] = "PENDING"
+    pub["highlighted_title"] = "PENDING"
+    pub["jsonld_critic_name"] = "PENDING"
+    pub["jsonld_star_rating"] = "PENDING"
+    pub["ai_metadata_parsing_attempts"] = 0
+    pub["ai_critic_name"] = "NOT_NEEDED"
+    pub["ai_star_rating"] = "NOT_NEEDED"
+    pub["ai_sentiment_category"] = "NOT_NEEDED"
+
+    save_json_atomic(json_path, data, "reviews file")
+
+    # 3. DELETE PHYSICAL FILES AFTER STATE IS SAFELY PERSISTED
+    if os.path.exists(content_file):
+        os.remove(content_file)
+        print(f"      [FILE SYSTEM] Deleted bad text file: {os.path.basename(content_file)}")
+
+    if os.path.exists(html_file):
+        os.remove(html_file)
+        print(f"      [FILE SYSTEM] Deleted bad HTML file: {os.path.basename(html_file)}")
+
 def process_single_movie(json_path: str, prompt_template: str, rate_limit_state: dict):
     """Processes adjudication for a single movie's JSON file."""
     print("\n" + "=" * 80)
@@ -185,7 +335,7 @@ def process_single_movie(json_path: str, prompt_template: str, rate_limit_state:
     os.makedirs(movie_logs_dir, exist_ok=True)
 
     # -------------------------------------------------------------------------
-    # Load Main Searches Ledger (To maintain 'Y-AI' / 'N' state machine)
+    # Load Main Searches Ledger (To maintain pure 'TBD' / 'Y' / 'N' states)
     # -------------------------------------------------------------------------
     searches_path = os.path.join(SEARCHES_DIR, f"searches_{movie_slug}.json")
     searches_data = {}
@@ -246,6 +396,44 @@ def process_single_movie(json_path: str, prompt_template: str, rate_limit_state:
             save_json_atomic(json_path, data, "reviews file")
             continue
 
+        print(f"\n--- Adjudicating {pub_name} ---")
+        movie_log_entry["processed"] += 1
+
+        # ---------------------------------------------------------------------
+        # Pre-LLM Deterministic Check: HTML <title> vs 02-A NEGATIVE_PHRASES
+        # Runs BEFORE TPM cooldown so flagged non-reviews cost 0s and 0 tokens.
+        # ---------------------------------------------------------------------
+        html_title = extract_html_title(html_file)
+        if html_title:
+            matched_neg = find_negative_phrase(html_title)
+            if matched_neg:
+                print(f"  [DETERMINISTIC REJECT] HTML <title> matched negative phrase '{matched_neg}': {html_title}")
+                print(f"  [SKIPPING LLM] Initiating unified rollback without Gemini call.")
+
+                rollback_rejected_publisher(
+                    pub=pub,
+                    data=data,
+                    json_path=json_path,
+                    searches_data=searches_data,
+                    searches_path=searches_path,
+                    pub_id=pub_id,
+                    movie_slug=movie_slug,
+                    content_file=content_file,
+                    html_file=html_file
+                )
+
+                tracker.add_success()
+                movie_log_entry["success"] += 1
+                movie_log_entry["publisher_details"][pub_id] = {
+                    "status": "SUCCESS",
+                    "adjudication": "NO",
+                    "model": "DETERMINISTIC_HTML_TITLE",
+                    "matched_phrase": matched_neg,
+                    "html_title": html_title,
+                    "action": "Rollback, Flipped to N, Files Deleted"
+                }
+                continue
+
         # Enforce TPM cool-off BEFORE the next API call (avoids trailing sleep after final publisher)
         last_success = rate_limit_state.get("last_success_time")
         if last_success is not None:
@@ -254,9 +442,6 @@ def process_single_movie(json_path: str, prompt_template: str, rate_limit_state:
             if remaining > 0:
                 print(f"      [RATE LIMIT] Sleeping {remaining:.1f}s to respect {TPM_COOLDOWN_SECONDS}s TPM buffer...")
                 time.sleep(remaining)
-
-        print(f"\n--- Adjudicating {pub_name} ---")
-        movie_log_entry["processed"] += 1
 
         try:
             with open(content_file, "r", encoding="utf-8") as f:
@@ -314,10 +499,10 @@ def process_single_movie(json_path: str, prompt_template: str, rate_limit_state:
 
                         save_json_atomic(json_path, data, "reviews file")
 
-                        # Preserve 'Y-AI' marker across all matching entries in searches_<slug>.json
-                        if update_search_is_review(searches_data, pub_id, current_url, "Y-AI"):
+                        # Mark confirmed URL as 'Y' and close out all other URLs (including TBD runner-ups) as 'N'
+                        if close_publisher_bucket_on_yes(searches_data, pub_id, current_url):
                             save_json_atomic(searches_path, searches_data, "searches ledger")
-                            print(f"      [SEARCH CACHE] Confirmed URL as 'Y-AI' in searches_{movie_slug}.json")
+                            print(f"      [SEARCH CACHE] Confirmed URL as 'Y' and closed all other URLs as 'N' in searches_{movie_slug}.json")
 
                         tracker.add_success()
                         movie_log_entry["success"] += 1
@@ -330,43 +515,17 @@ def process_single_movie(json_path: str, prompt_template: str, rate_limit_state:
                     elif is_review == "NO":
                         print(f"  [SUCCESS] Adjudicated via {used_model}: NO (Not a review. Rollback initiated.)")
 
-                        # 1. FLIP ALL MATCHING URL ENTRIES TO 'N' IN SEARCHES LEDGER
-                        if update_search_is_review(searches_data, pub_id, current_url, "N"):
-                            save_json_atomic(searches_path, searches_data, "searches ledger")
-                            print(f"      [SEARCH CACHE] Flipped rejected URL to 'N' in searches_{movie_slug}.json")
-
-                        # 2. PRECISE ROLLBACK OF STATE MACHINE (Flush BEFORE deleting files)
-                        pub["review_url"] = "PENDING"
-                        pub["review_title"] = "PENDING"
-                        pub["review_source"] = "PENDING"
-                        pub["classified_by"] = "PENDING"
-
-                        pub["webpage_download"] = "PENDING"
-                        pub["webpage_content_extraction"] = "PENDING"
-                        pub["webpage_content_adjudication"] = "NOT_NEEDED"
-                        pub.pop("webpage_extraction_successful", None)
-                        pub.pop("content_adjudication", None)
-
-                        pub["article_title"] = "PENDING"
-                        pub["clean_title"] = "PENDING"
-                        pub["highlighted_title"] = "PENDING"
-                        pub["jsonld_critic_name"] = "PENDING"
-                        pub["jsonld_star_rating"] = "PENDING"
-                        pub["ai_metadata_parsing_attempts"] = 0
-                        pub["ai_critic_name"] = "NOT_NEEDED"
-                        pub["ai_star_rating"] = "NOT_NEEDED"
-                        pub["ai_sentiment_category"] = "NOT_NEEDED"
-
-                        save_json_atomic(json_path, data, "reviews file")
-
-                        # 3. DELETE PHYSICAL FILES AFTER STATE IS SAFELY PERSISTED
-                        if os.path.exists(content_file):
-                            os.remove(content_file)
-                            print(f"      [FILE SYSTEM] Deleted bad text file: {os.path.basename(content_file)}")
-
-                        if os.path.exists(html_file):
-                            os.remove(html_file)
-                            print(f"      [FILE SYSTEM] Deleted bad HTML file: {os.path.basename(html_file)}")
+                        rollback_rejected_publisher(
+                            pub=pub,
+                            data=data,
+                            json_path=json_path,
+                            searches_data=searches_data,
+                            searches_path=searches_path,
+                            pub_id=pub_id,
+                            movie_slug=movie_slug,
+                            content_file=content_file,
+                            html_file=html_file
+                        )
 
                         tracker.add_success()
                         movie_log_entry["success"] += 1
