@@ -4,13 +4,15 @@
   "movie_count": 1,
   "movies": [
     {
-      "name": "King",
+      "name": "Maatrubhumi: May war rest in peace",
       "search_titles": [
-        "King",
-        "किंग"
+        "Maatrubhumi",
+        "मातृभूमि",
+        "Maatrubhumi: May war rest in peace",
+        "मातृभूमि: मे वॉर रेस्ट इन पीस"
       ],
-      "slug": "2026-king",
-      "date": "2026-12-24"
+      "slug": "2026-maatrubhumi-may-war-rest-in-peace",
+      "date": "2026-12-04"
     }
   ]
 }
