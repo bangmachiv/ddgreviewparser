@@ -29,7 +29,8 @@ NEGATIVE_PHRASES = [
     "explained", "ending explained", "ending", "analysis", "breakdown",
     "box office", "collection", "trailer", "teaser", "cast", "songs",
     "soundtrack", "ott", "streaming", "preview", "first look", "featurette",
-    "reaction", "reactions", "live updates"
+    "reaction", "reactions", "live updates", "release highlights",
+    "release date", "review and"
 ]
 
 # -----------------------------------------------------------------------------
@@ -133,8 +134,14 @@ def check_if_review(raw_title: str, raw_url: str, search_titles_array: list) -> 
 
     # 2. Negative Phrase Check
     title_lower = raw_title.lower()
-    padded_title = f" {re.sub(r'[^a-z0-9\s]', ' ', title_lower)} "
+    normalized_title = " ".join(re.sub(r'[^a-z0-9\s]', ' ', title_lower).split())
+    padded_title = f" {normalized_title} "
     for neg in NEGATIVE_PHRASES:
+        if neg == "review and":
+            # Allow "review and rating" (not a negative signal)
+            if re.search(r' review and (?!rating )', padded_title):
+                return False
+            continue
         if f" {neg} " in padded_title:
             return False
 
