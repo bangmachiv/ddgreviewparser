@@ -4,7 +4,8 @@
 Semantic evaluation script utilizing Google Gemini text models.
 Reads search candidates (is_review == 'TBD') from Step 1 (DDGS / Tavily),
 filters out previously rejected titles/URLs, evaluates fresh candidates
-(title + URL) semantically to identify official editorial reviews,
+(structured JSON with title + URL) semantically to identify probable official
+editorial reviews via system_instruction and Structured Outputs,
 deprioritizes AMP URLs whenever a canonical non-AMP match is available,
 enforces the 2-state is_review invariant
 ('Y-AI' / 'Y-DETERMINISTIC' + all others 'N', or all 'N') in searches_<slug>.json,
@@ -60,6 +61,19 @@ MODEL_CONFIG = [
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite"
 ]
+
+# Enforced Structured Output Schema matching prompts/identify_article_title.txt
+RESPONSE_SCHEMA = {
+    "type": "ARRAY",
+    "items": {
+        "type": "OBJECT",
+        "properties": {
+            "serial_number": {"type": "INTEGER"},
+            "confidence": {"type": "INTEGER"}
+        },
+        "required": ["serial_number", "confidence"]
+    }
+}
 
 # Load threshold from central config (supports new 02-B key with 02-C fallback)
 MIN_CONFIDENCE_THRESHOLD = 95
@@ -152,8 +166,8 @@ def reconcile_publisher_bucket(candidates, confirmed_url, marker):
             changed = True
     return changed
 
-def run_gemini_evaluation(client, prompt):
-    """Executes text generation call with fallback cascade and 5 RPM timegaps."""
+def run_gemini_evaluation(client, system_prompt, user_payload):
+    """Executes structured JSON text generation call with fallback cascade and 5 RPM timegaps."""
     for model_name in MODEL_CONFIG:
         print(f"      [RATE LIMIT] Sleeping 13 seconds to respect 5 RPM limit...")
         time.sleep(13)
@@ -162,8 +176,12 @@ def run_gemini_evaluation(client, prompt):
         try:
             response = client.models.generate_content(
                 model=model_name,
-                contents=prompt,
-                config=types.GenerateContentConfig(temperature=0.1)
+                contents=user_payload,
+                config=types.GenerateContentConfig(
+                    system_instruction=system_prompt,
+                    response_mime_type="application/json",
+                    response_schema=RESPONSE_SCHEMA
+                )
             )
 
             if not getattr(response, "candidates", None) or not response.candidates:
@@ -209,7 +227,7 @@ def main():
         sys.exit(1)
 
     with open(PROMPT_FILE, "r", encoding="utf-8") as f:
-        prompt_template = f.read()
+        system_prompt = f.read().strip()
 
     if not os.path.exists(MOVIES_FILE):
         print(f"[FATAL ERROR] {MOVIES_FILE} not found.")
@@ -304,7 +322,7 @@ def main():
                 rejected_titles = set(negative_data["publishers"].get(pub_id, []))
 
                 compact_candidates = []
-                numbered_candidate_lines = []
+                payload_candidates = []
                 idx = 1
                 filtered_out_count = 0
 
@@ -344,13 +362,19 @@ def main():
 
                         continue
 
+                    clean_title_for_llm = " ".join(title.split())
+
                     compact_candidates.append({
                         "title": title,
                         "url": url,
                         "match_type": str(c.get("match_type") or "gemini_semantic").strip(),
                         "raw_ref": c
                     })
-                    numbered_candidate_lines.append(f"{idx}. Title: {title}\n   URL: {url}")
+                    payload_candidates.append({
+                        "serial_number": idx,
+                        "title": clean_title_for_llm,
+                        "url": url
+                    })
 
                     print(f"[{get_ordinal(idx)} Title] {title}")
                     print(f"[{get_ordinal(idx)} URL]   {url}")
@@ -366,15 +390,20 @@ def main():
                 print(f"\n  -> [GEMINI EVAL] Analyzing {len(compact_candidates)} fresh search candidates...")
                 movie_stats["evaluated"] += 1
 
-                numbered_list_str = "\n".join(numbered_candidate_lines)
-                prompt = prompt_template.replace("{MOVIE_TITLE}", movie_name)\
-                                        .replace("{NUMBERED_CANDIDATE_TITLES_LIST}", numbered_list_str)
+                user_payload = json.dumps(
+                    {
+                        "target_movie": movie_name,
+                        "candidates": payload_candidates
+                    },
+                    ensure_ascii=False,
+                    indent=2
+                )
 
                 raw_response = None
                 MAX_RETRIES = 2
 
                 for attempt in range(1, MAX_RETRIES + 1):
-                    raw_response = run_gemini_evaluation(client, prompt)
+                    raw_response = run_gemini_evaluation(client, system_prompt, user_payload)
 
                     if raw_response:
                         break
@@ -393,7 +422,7 @@ def main():
                         parsed_payload = json.loads(raw_json)
 
                         is_valid_response = False
-                        valid_parsed_candidates = []
+                        valid_by_sn = {}
 
                         if isinstance(parsed_payload, list):
                             if len(parsed_payload) == 0:
@@ -406,35 +435,19 @@ def main():
                                         try:
                                             sn_int = int(sn)
                                             conf_int = int(conf)
-                                            if 1 <= sn_int <= len(compact_candidates):
-                                                valid_parsed_candidates.append({
-                                                    "serial_number": sn_int,
-                                                    "confidence": conf_int
-                                                })
+                                            if 1 <= sn_int <= len(compact_candidates) and 0 <= conf_int <= 100:
+                                                if sn_int not in valid_by_sn or conf_int > valid_by_sn[sn_int]:
+                                                    valid_by_sn[sn_int] = conf_int
                                         except (ValueError, TypeError):
                                             continue
 
-                                if len(valid_parsed_candidates) > 0:
+                                if len(valid_by_sn) > 0:
                                     is_valid_response = True
 
-                        elif isinstance(parsed_payload, dict):
-                            status = str(parsed_payload.get("status", "")).strip().upper()
-                            if status in ["NOT_FOUND", "NO"]:
-                                is_valid_response = True
-                            else:
-                                sn = parsed_payload.get("serial_number")
-                                conf = parsed_payload.get("confidence")
-                                try:
-                                    sn_int = int(sn)
-                                    conf_int = int(conf)
-                                    if 1 <= sn_int <= len(compact_candidates):
-                                        valid_parsed_candidates.append({
-                                            "serial_number": sn_int,
-                                            "confidence": conf_int
-                                        })
-                                        is_valid_response = True
-                                except (ValueError, TypeError):
-                                    pass
+                        valid_parsed_candidates = [
+                            {"serial_number": sn, "confidence": conf}
+                            for sn, conf in valid_by_sn.items()
+                        ]
 
                         if is_valid_response:
                             current_iso_time = datetime.now().astimezone().isoformat()
@@ -511,7 +524,7 @@ def main():
                                 print(f"     [NEGATIVE CACHE] Appended {len(newly_rejected_titles)} rejected title(s) to negative_searches_{slug}.json")
 
                         else:
-                            print(f"     [INVALID OUTPUT] Model output did not contain a valid serial number or NOT_FOUND indicator. Timestamp NOT recorded.")
+                            print(f"     [INVALID OUTPUT] Model output was not a valid candidate array. Timestamp NOT recorded.")
 
                     except Exception as e:
                         print(f"     [JSON ERROR] Failed to parse output as valid JSON: {str(e)}")
