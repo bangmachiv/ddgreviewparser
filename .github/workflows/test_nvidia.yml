@@ -1,32 +1,48 @@
-name: Test NVIDIA NIM Clean Titles (Parallel)
+name: Test NVIDIA NIM Burst (English-Only, 20/Model Waves)
 
 on:
   workflow_dispatch:
     inputs:
-      max_tokens:
-        description: "max_tokens to send (10L = 1000000)"
+      burst_per_model:
+        description: "Max simultaneous English items per model per wave (20 => 40 total across Ultra+VL)"
+        required: true
+        default: "20"
+      wave_delay_s:
+        description: "Seconds from previous wave trigger before next burst (used when English items > 20)"
+        required: true
+        default: "65"
+      vl_max_tokens:
+        description: "VL max_tokens (10 lakh = 1000000)"
         required: true
         default: "1000000"
-      rpm_limit:
-        description: "NIM RPM budget (free tier = 40)"
+      vl_reasoning_budget:
+        description: "VL max thinking tokens (1 lakh = 100000)"
         required: true
-        default: "40"
-      max_workers:
-        description: "Parallel worker threads"
+        default: "100000"
+      ultra_max_tokens:
+        description: "Ultra max_tokens (10 lakh = 1000000)"
         required: true
-        default: "4"
+        default: "1000000"
+      ultra_reasoning_budget:
+        description: "Ultra max thinking tokens (30k = 30000)"
+        required: true
+        default: "30000"
       timeout_s:
         description: "Per-request timeout in seconds"
         required: true
         default: "180"
       heartbeat_s:
-        description: "Stream heartbeat interval in seconds"
+        description: "Live stream heartbeat interval in seconds"
         required: true
         default: "3"
-      retries:
-        description: "Explicit retries on transient 429/5xx errors"
+      retries_5xx:
+        description: "Explicit retries on transient 5xx (500/502/503/504) errors; 429 is never retried"
         required: true
-        default: "2"
+        default: "1"
+      strict_exit:
+        description: "Fail GitHub step if any request fails (true/false)"
+        required: true
+        default: "false"
 
 jobs:
   test-nvidia:
@@ -44,7 +60,7 @@ jobs:
       - name: Install OpenAI SDK
         run: pip install --upgrade openai
 
-      - name: Run parallel Nemotron clean_titles test
+      - name: Run English-only parallel burst test (streaming logs)
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           PYTHONUNBUFFERED: "1"
@@ -52,14 +68,13 @@ jobs:
           echo "[$(date -u '+%Y-%m-%d %H:%M:%S.%3NZ')] STEP-START test_nvidia.py"
           t0=$(date +%s)
 
+          ARGS="--burst-per-model ${{ inputs.burst_per_model }} --wave-delay-s ${{ inputs.wave_delay_s }} --vl-max-tokens ${{ inputs.vl_max_tokens }} --vl-reasoning-budget ${{ inputs.vl_reasoning_budget }} --ultra-max-tokens ${{ inputs.ultra_max_tokens }} --ultra-reasoning-budget ${{ inputs.ultra_reasoning_budget }} --timeout-s ${{ inputs.timeout_s }} --heartbeat-s ${{ inputs.heartbeat_s }} --retries-5xx ${{ inputs.retries_5xx }}"
+          if [ "${{ inputs.strict_exit }}" = "true" ]; then
+            ARGS="$ARGS --strict-exit"
+          fi
+
           set +e
-          python -u test_nvidia.py \
-            --max-tokens "${{ inputs.max_tokens }}" \
-            --rpm-limit "${{ inputs.rpm_limit }}" \
-            --max-workers "${{ inputs.max_workers }}" \
-            --timeout-s "${{ inputs.timeout_s }}" \
-            --heartbeat-s "${{ inputs.heartbeat_s }}" \
-            --retries "${{ inputs.retries }}"
+          python -u test_nvidia.py $ARGS
           rc=$?
           set -e
 
@@ -67,10 +82,10 @@ jobs:
           echo "[$(date -u '+%Y-%m-%d %H:%M:%S.%3NZ')] STEP-END exit_code=$rc elapsed=$((t1 - t0))s"
           exit $rc
 
-      - name: Upload clean_titles JSON report
+      - name: Upload burst test JSON report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-nvidia-cleantitles-${{ github.run_id }}
+          name: test-nvidia-burst-${{ github.run_id }}
           path: logs/*.json
           if-no-files-found: ignore
