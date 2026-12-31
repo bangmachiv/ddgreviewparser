@@ -3,18 +3,26 @@ name: Test NVIDIA NIM Models (Parallel)
 on:
   workflow_dispatch:
     inputs:
-      vl_effort:
-        description: "Nemotron 3.5 Super VL reasoning_effort (none/low/high)"
+      perm_max_tokens:
+        description: "max_tokens for reasoning permutations"
         required: true
-        default: "none"
-      kimi_effort:
-        description: "Kimi K3.1 Pro reasoning_effort (low/high/max)"
+        default: "2048"
+      include_thinking_flags:
+        description: "Test chat_template_kwargs enable_thinking permutations (true/false)"
         required: true
-        default: "low"
-      ultra_effort:
-        description: "Nemotron 3 Ultra reasoning_effort (none/medium/high)"
+        default: "true"
+      skip_perms:
+        description: "Skip reasoning permutation phase (true/false)"
         required: true
-        default: "none"
+        default: "false"
+      skip_maxtok_probe:
+        description: "Skip max_tokens acceptance probe (true/false)"
+        required: true
+        default: "false"
+      maxtok_candidates:
+        description: "Comma-separated max_tokens values to probe"
+        required: true
+        default: "1024,4096,16384,32768,65536,131072,262144,1048576"
       rpm_limit:
         description: "NIM RPM budget (free tier = 40)"
         required: true
@@ -26,22 +34,14 @@ on:
       timeout_s:
         description: "Per-request timeout in seconds"
         required: true
-        default: "60"
+        default: "45"
       heartbeat_s:
         description: "Stream heartbeat interval in seconds"
         required: true
         default: "2"
-      probe_kimi:
-        description: "Probe Kimi max_tokens ceiling (true/false)"
-        required: true
-        default: "true"
-      probe_values:
-        description: "Comma-separated max_tokens values to probe on Kimi"
-        required: true
-        default: "16384,32768,65536,131072,262144,1048576"
 
 jobs:
-  sanity-test-parallel:
+  test-nvidia:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -56,29 +56,39 @@ jobs:
       - name: Install OpenAI SDK
         run: pip install --upgrade openai
 
-      - name: Run parallel NVIDIA NIM sanity check and Kimi probe
+      - name: Run test_nvidia.py (parallel + streaming + extreme logs)
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           PYTHONUNBUFFERED: "1"
         run: |
-          echo "[$(date -u '+%Y-%m-%d %H:%M:%S.%3NZ')] STEP-START test_nvidia.py (parallel)"
+          echo "[$(date -u '+%Y-%m-%d %H:%M:%S.%3NZ')] STEP-START test_nvidia.py"
           t0=$(date +%s)
-          ARGS="--vl-effort ${{ inputs.vl_effort }} --kimi-effort ${{ inputs.kimi_effort }} --ultra-effort ${{ inputs.ultra_effort }} --rpm-limit ${{ inputs.rpm_limit }} --max-workers ${{ inputs.max_workers }} --timeout-s ${{ inputs.timeout_s }} --heartbeat-s ${{ inputs.heartbeat_s }} --probe-values ${{ inputs.probe_values }}"
-          if [ "${{ inputs.probe_kimi }}" = "true" ]; then
-            ARGS="$ARGS --probe-kimi"
+
+          ARGS="--perm-max-tokens ${{ inputs.perm_max_tokens }} --rpm-limit ${{ inputs.rpm_limit }} --max-workers ${{ inputs.max_workers }} --timeout-s ${{ inputs.timeout_s }} --heartbeat-s ${{ inputs.heartbeat_s }} --maxtok-candidates ${{ inputs.maxtok_candidates }}"
+
+          if [ "${{ inputs.include_thinking_flags }}" = "true" ]; then
+            ARGS="$ARGS --include-thinking-flags"
           fi
+          if [ "${{ inputs.skip_perms }}" = "true" ]; then
+            ARGS="$ARGS --skip-perms"
+          fi
+          if [ "${{ inputs.skip_maxtok_probe }}" = "true" ]; then
+            ARGS="$ARGS --skip-maxtok_probe"
+          fi
+
           set +e
           python -u test_nvidia.py $ARGS
           rc=$?
           set -e
+
           t1=$(date +%s)
           echo "[$(date -u '+%Y-%m-%d %H:%M:%S.%3NZ')] STEP-END exit_code=$rc elapsed=$((t1 - t0))s"
           exit $rc
 
-      - name: Upload timestamped NIM logs
+      - name: Upload test_nvidia JSON report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: nvidia-nim-logs-${{ github.run_id }}
+          name: test-nvidia-logs-${{ github.run_id }}
           path: logs/*.json
           if-no-files-found: ignore
