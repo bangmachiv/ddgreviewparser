@@ -16,5 +16,24 @@
             "AI_HTML": 11,
             "AI_LABEL": 6
         }
+    },
+    "2026-12-31T09:16:35.291200+00:00": {
+        "movie_slug": "2026-maatrubhumi-may-war-rest-in-peace",
+        "total_publishers": 33,
+        "rating_sources": {
+            "JSONLD": 16,
+            "AI_HTML": 11,
+            "AI_LABEL": 6
+        },
+        "excluded_missing_rating_and_label_count": 1,
+        "excluded_missing_rating_and_label": [
+            {
+                "publisher_id": "deccan-chronicle",
+                "publisher_name": "Deccan Chronicle",
+                "jsonld_star_rating": "FAILED",
+                "ai_star_rating": "PENDING",
+                "ai_sentiment_category": "FAILED"
+            }
+        ]
     }
 }

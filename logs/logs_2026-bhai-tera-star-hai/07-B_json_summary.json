@@ -25,5 +25,16 @@
             "AI_HTML": 6,
             "AI_LABEL": 4
         }
+    },
+    "2026-12-31T09:16:35.291927+00:00": {
+        "movie_slug": "2026-bhai-tera-star-hai",
+        "total_publishers": 22,
+        "rating_sources": {
+            "JSONLD": 12,
+            "AI_HTML": 6,
+            "AI_LABEL": 4
+        },
+        "excluded_missing_rating_and_label_count": 0,
+        "excluded_missing_rating_and_label": []
     }
 }
