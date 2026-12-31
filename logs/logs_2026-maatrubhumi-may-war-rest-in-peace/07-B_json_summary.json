@@ -7,5 +7,14 @@
             "AI_HTML": 11,
             "AI_LABEL": 6
         }
+    },
+    "2026-12-31T07:37:52.219557+00:00": {
+        "movie_slug": "2026-maatrubhumi-may-war-rest-in-peace",
+        "total_publishers": 33,
+        "rating_sources": {
+            "JSONLD": 16,
+            "AI_HTML": 11,
+            "AI_LABEL": 6
+        }
     }
 }
