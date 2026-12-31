@@ -1,7 +1,7 @@
 {
   "date": "2026-12-28",
   "generated_at": "2026-12-28T17:24:00Z",
-  "movie_count": 1,
+  "movie_count": 2,
   "movies": [
     {
       "name": "Maatrubhumi: May war rest in peace",
@@ -13,6 +13,15 @@
       ],
       "slug": "2026-maatrubhumi-may-war-rest-in-peace",
       "date": "2026-12-04"
+    },
+    {
+      "name": "Bhai Tera Star Hai",
+      "search_titles": [
+        "Bhai Tera Star Hai",
+        "भाई तेरा स्टार है"
+      ],
+      "slug": "2026-bhai-tera-star-hai",
+      "date": "2026-07-30"
     }
   ]
 }
