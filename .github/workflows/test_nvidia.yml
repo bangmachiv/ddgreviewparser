@@ -57,8 +57,8 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install OpenAI SDK
-        run: pip install --upgrade openai
+      - name: Install OpenAI SDK and httpx
+        run: python -m pip install --upgrade openai httpx
 
       - name: Run English-only parallel burst test (streaming logs)
         env:
