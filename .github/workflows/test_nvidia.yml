@@ -1,20 +1,36 @@
-name: Test NVIDIA NIM Models
+name: Test NVIDIA NIM Models (Parallel)
 
 on:
   workflow_dispatch:
     inputs:
       vl_effort:
-        description: "Nemotron 3.5 Super VL reasoning_effort"
+        description: "Nemotron 3.5 Super VL reasoning_effort (none/low/high)"
         required: true
-        default: "high"
+        default: "none"
       kimi_effort:
-        description: "Kimi K3.1 Pro reasoning_effort"
+        description: "Kimi K3.1 Pro reasoning_effort (low/high/max)"
         required: true
         default: "low"
       ultra_effort:
-        description: "Nemotron 3 Ultra reasoning_effort"
+        description: "Nemotron 3 Ultra reasoning_effort (none/medium/high)"
         required: true
         default: "none"
+      rpm_limit:
+        description: "NIM RPM budget (free tier = 40)"
+        required: true
+        default: "40"
+      max_workers:
+        description: "Parallel worker threads"
+        required: true
+        default: "6"
+      timeout_s:
+        description: "Per-request timeout in seconds"
+        required: true
+        default: "60"
+      heartbeat_s:
+        description: "Stream heartbeat interval in seconds"
+        required: true
+        default: "2"
       probe_kimi:
         description: "Probe Kimi max_tokens ceiling (true/false)"
         required: true
@@ -25,9 +41,9 @@ on:
         default: "16384,32768,65536,131072,262144,1048576"
 
 jobs:
-  sanity-test:
+  sanity-test-parallel:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 8
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -40,12 +56,29 @@ jobs:
       - name: Install OpenAI SDK
         run: pip install --upgrade openai
 
-      - name: Run NVIDIA NIM sanity check and Kimi probe
+      - name: Run parallel NVIDIA NIM sanity check and Kimi probe
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          PYTHONUNBUFFERED: "1"
         run: |
-          ARGS="--vl-effort ${{ inputs.vl_effort }} --kimi-effort ${{ inputs.kimi_effort }} --ultra-effort ${{ inputs.ultra_effort }} --probe-values ${{ inputs.probe_values }}"
+          echo "[$(date -u '+%Y-%m-%d %H:%M:%S.%3NZ')] STEP-START test_nvidia.py (parallel)"
+          t0=$(date +%s)
+          ARGS="--vl-effort ${{ inputs.vl_effort }} --kimi-effort ${{ inputs.kimi_effort }} --ultra-effort ${{ inputs.ultra_effort }} --rpm-limit ${{ inputs.rpm_limit }} --max-workers ${{ inputs.max_workers }} --timeout-s ${{ inputs.timeout_s }} --heartbeat-s ${{ inputs.heartbeat_s }} --probe-values ${{ inputs.probe_values }}"
           if [ "${{ inputs.probe_kimi }}" = "true" ]; then
             ARGS="$ARGS --probe-kimi"
           fi
-          python test_nvidia.py $ARGS
+          set +e
+          python -u test_nvidia.py $ARGS
+          rc=$?
+          set -e
+          t1=$(date +%s)
+          echo "[$(date -u '+%Y-%m-%d %H:%M:%S.%3NZ')] STEP-END exit_code=$rc elapsed=$((t1 - t0))s"
+          exit $rc
+
+      - name: Upload timestamped NIM logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nvidia-nim-logs-${{ github.run_id }}
+          path: logs/*.json
+          if-no-files-found: ignore
