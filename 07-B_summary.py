@@ -3,7 +3,7 @@
 07-B_json_summary.py
 Extracts a clean, finalized JSON summary for each active movie.
 Enforces the Execution Gate, filters out pending/failed publishers, and
-cascades ratings and critic names.
+cascades ratings, critic names, and review titles (including highlighted titles).
 Outputs to: data/output/json/summary_<slug>.json
 Logs to: logs/logs_<slug>/07-B_json_summary.json
 """
@@ -59,7 +59,7 @@ def parse_rating(val):
     except ValueError:
         return None
 
-def parse_critic(val):
+def parse_text(val):
     if val is None:
         return ""
     val_str = str(val).strip()
@@ -135,21 +135,19 @@ def process_movie_summary(slug):
         source_counts[rating_source] += 1
 
         # 4. Cascade Critic
-        ld_critic = parse_critic(pub.get("jsonld_critic_name"))
-        ai_critic = parse_critic(pub.get("ai_critic_name"))
+        ld_critic = parse_text(pub.get("jsonld_critic_name"))
+        ai_critic = parse_text(pub.get("ai_critic_name"))
         final_critic = ld_critic if ld_critic else ai_critic
 
-        # 5. Get Best Available Review Title
-        review_title = str(pub.get("clean_title", "")).strip()
-        if review_title.upper() in BAD_VALUES:
-            review_title = str(pub.get("article_title", "")).strip()
-            if review_title.upper() in BAD_VALUES:
-                review_title = ""
+        # 5. Get Best Available Review Title & Highlighted Title
+        review_title = parse_text(pub.get("clean_title")) or parse_text(pub.get("article_title"))
+        highlighted_title = parse_text(pub.get("highlighted_title"))
 
         # 6. Append to Summary
         summary_data["publishers"].append({
             "Name": str(pub.get("publisher_name", "")).strip(),
             "Review": review_title,
+            "Highlighted_Review": highlighted_title,
             "Rating": final_rating,
             "Critic": final_critic,
             "URL": str(pub.get("review_url", "")).strip(),
