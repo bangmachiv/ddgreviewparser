@@ -186,5 +186,15 @@
         "new_completed": 1,
         "new_pending": 0,
         "publisher_details": {}
+    },
+    "2026-12-31T23:12:43.760776+00:00": {
+        "earlier_completed": 1,
+        "earlier_pending": 0,
+        "processed": 0,
+        "success": 0,
+        "failure": 0,
+        "new_completed": 1,
+        "new_pending": 0,
+        "publisher_details": {}
     }
 }
