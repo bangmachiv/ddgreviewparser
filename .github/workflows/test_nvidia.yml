@@ -1,28 +1,12 @@
-name: Test NVIDIA NIM Models (Parallel)
+name: Test NVIDIA NIM Clean Titles (Parallel)
 
 on:
   workflow_dispatch:
     inputs:
-      perm_max_tokens:
-        description: "max_tokens for reasoning permutations"
+      max_tokens:
+        description: "max_tokens to send (10L = 1000000)"
         required: true
-        default: "2048"
-      include_thinking_flags:
-        description: "Test chat_template_kwargs enable_thinking permutations (true/false)"
-        required: true
-        default: "true"
-      skip_perms:
-        description: "Skip reasoning permutation phase (true/false)"
-        required: true
-        default: "false"
-      skip_maxtok_probe:
-        description: "Skip max_tokens acceptance probe (true/false)"
-        required: true
-        default: "false"
-      maxtok_candidates:
-        description: "Comma-separated max_tokens values to probe"
-        required: true
-        default: "1024,4096,16384,32768,65536,131072,262144,1048576"
+        default: "1000000"
       rpm_limit:
         description: "NIM RPM budget (free tier = 40)"
         required: true
@@ -30,20 +14,24 @@ on:
       max_workers:
         description: "Parallel worker threads"
         required: true
-        default: "6"
+        default: "4"
       timeout_s:
         description: "Per-request timeout in seconds"
         required: true
-        default: "45"
+        default: "180"
       heartbeat_s:
         description: "Stream heartbeat interval in seconds"
+        required: true
+        default: "3"
+      retries:
+        description: "Explicit retries on transient 429/5xx errors"
         required: true
         default: "2"
 
 jobs:
   test-nvidia:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -56,7 +44,7 @@ jobs:
       - name: Install OpenAI SDK
         run: pip install --upgrade openai
 
-      - name: Run test_nvidia.py (parallel + streaming + extreme logs)
+      - name: Run parallel Nemotron clean_titles test
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           PYTHONUNBUFFERED: "1"
@@ -64,20 +52,14 @@ jobs:
           echo "[$(date -u '+%Y-%m-%d %H:%M:%S.%3NZ')] STEP-START test_nvidia.py"
           t0=$(date +%s)
 
-          ARGS="--perm-max-tokens ${{ inputs.perm_max_tokens }} --rpm-limit ${{ inputs.rpm_limit }} --max-workers ${{ inputs.max_workers }} --timeout-s ${{ inputs.timeout_s }} --heartbeat-s ${{ inputs.heartbeat_s }} --maxtok-candidates ${{ inputs.maxtok_candidates }}"
-
-          if [ "${{ inputs.include_thinking_flags }}" = "true" ]; then
-            ARGS="$ARGS --include-thinking-flags"
-          fi
-          if [ "${{ inputs.skip_perms }}" = "true" ]; then
-            ARGS="$ARGS --skip-perms"
-          fi
-          if [ "${{ inputs.skip_maxtok_probe }}" = "true" ]; then
-            ARGS="$ARGS --skip-maxtok_probe"
-          fi
-
           set +e
-          python -u test_nvidia.py $ARGS
+          python -u test_nvidia.py \
+            --max-tokens "${{ inputs.max_tokens }}" \
+            --rpm-limit "${{ inputs.rpm_limit }}" \
+            --max-workers "${{ inputs.max_workers }}" \
+            --timeout-s "${{ inputs.timeout_s }}" \
+            --heartbeat-s "${{ inputs.heartbeat_s }}" \
+            --retries "${{ inputs.retries }}"
           rc=$?
           set -e
 
@@ -85,10 +67,10 @@ jobs:
           echo "[$(date -u '+%Y-%m-%d %H:%M:%S.%3NZ')] STEP-END exit_code=$rc elapsed=$((t1 - t0))s"
           exit $rc
 
-      - name: Upload test_nvidia JSON report
+      - name: Upload clean_titles JSON report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-nvidia-logs-${{ github.run_id }}
+          name: test-nvidia-cleantitles-${{ github.run_id }}
           path: logs/*.json
           if-no-files-found: ignore
