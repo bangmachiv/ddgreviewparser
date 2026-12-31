@@ -2,16 +2,18 @@
 """
 07-B_json_summary.py
 Extracts a clean, finalized JSON summary for each active movie.
-Enforces the Execution Gate, filters out pending/failed publishers, and
-cascades ratings, critic names, and review titles (including highlighted titles).
+Enforces the Execution Gate, strictly excludes eligible publishers missing
+both a valid star rating and a valid sentiment label (logging them as errors),
+and cascades ratings, critic names, and review titles (including highlighted titles).
 Outputs to: data/output/json/summary_<slug>.json
 Logs to: logs/logs_<slug>/07-B_json_summary.json
 """
 
 import builtins
-import json
-import os
 import glob
+import json
+import math
+import os
 from datetime import datetime
 
 # -----------------------------------------------------------------------------
@@ -37,12 +39,14 @@ BAD_VALUES = {"", "NA", "NULL", "NONE", "FAILED", "PENDING", "NOT_NEEDED"}
 # Eligibility & Helper Functions
 # -----------------------------------------------------------------------------
 def is_publisher_eligible(pub):
-    review_url = pub.get("review_url", "PENDING")
-    download_status = pub.get("webpage_download", pub.get("webpage_extraction_successful", "PENDING"))
-    classified_by = pub.get("classified_by", "PENDING")
-    adjudication_status = pub.get("webpage_content_adjudication", "PENDING")
+    review_url = str(pub.get("review_url") or "").strip()
+    download_status = str(
+        pub.get("webpage_download", pub.get("webpage_extraction_successful", "PENDING")) or ""
+    ).strip().upper()
+    classified_by = str(pub.get("classified_by") or "").strip().upper()
+    adjudication_status = str(pub.get("webpage_content_adjudication") or "").strip().upper()
 
-    if download_status != "SUCCESS" or review_url in ["PENDING", "NA", "", None]:
+    if download_status != "SUCCESS" or review_url.upper() in BAD_VALUES:
         return False
     if classified_by != "AI":
         return True
@@ -55,7 +59,8 @@ def parse_rating(val):
     if val_str.upper() in BAD_VALUES or "could not find" in val_str.lower():
         return None
     try:
-        return float(val_str)
+        rating_val = float(val_str)
+        return rating_val if math.isfinite(rating_val) else None
     except ValueError:
         return None
 
@@ -106,19 +111,41 @@ def process_movie_summary(slug):
     }
 
     source_counts = {"JSONLD": 0, "AI_HTML": 0, "AI_LABEL": 0}
+    missing_rating_errors = []
 
     for pub in rdata.get("publishers", []):
         if not is_publisher_eligible(pub):
             continue
 
-        # 1. Parse Potential Rating Data
-        ld_rating = parse_rating(pub.get("jsonld_star_rating"))
-        ai_rating = parse_rating(pub.get("ai_star_rating"))
-        ai_cat = str(pub.get("ai_sentiment_category", "")).strip().upper()
-        valid_cat = ai_cat in VALID_CATEGORIES
+        pub_name = str(pub.get("publisher_name", "")).strip() or str(pub.get("publisher_id", "Unknown")).strip()
 
-        # 2. Skip if absolutely no rating data exists
-        if ld_rating is None and ai_rating is None and not valid_cat:
+        # 1. Parse Potential Rating & Label Data
+        raw_ld_rating = pub.get("jsonld_star_rating")
+        raw_ai_rating = pub.get("ai_star_rating")
+        raw_ai_cat = pub.get("ai_sentiment_category")
+
+        ld_rating = parse_rating(raw_ld_rating)
+        ai_rating = parse_rating(raw_ai_rating)
+        ai_cat = str(raw_ai_cat or "").strip().upper()
+
+        has_star_rating = (ld_rating is not None) or (ai_rating is not None)
+        has_label = ai_cat in VALID_CATEGORIES
+
+        # 2. Strict Gate: Exclude publisher & log ERROR if BOTH star rating and label are missing
+        if not has_star_rating and not has_label:
+            error_entry = {
+                "publisher_id": str(pub.get("publisher_id", "")).strip(),
+                "publisher_name": pub_name,
+                "jsonld_star_rating": raw_ld_rating,
+                "ai_star_rating": raw_ai_rating,
+                "ai_sentiment_category": raw_ai_cat
+            }
+            missing_rating_errors.append(error_entry)
+            print(
+                f"[ERROR] [{slug}] Excluded publisher '{pub_name}' from summary JSON: "
+                f"missing both star rating (jsonld={raw_ld_rating!r}, ai={raw_ai_rating!r}) "
+                f"and valid sentiment label (ai_sentiment_category={raw_ai_cat!r})."
+            )
             continue
 
         # 3. Cascade Rating & Source
@@ -145,7 +172,7 @@ def process_movie_summary(slug):
 
         # 6. Append to Summary
         summary_data["publishers"].append({
-            "Name": str(pub.get("publisher_name", "")).strip(),
+            "Name": pub_name,
             "Review": review_title,
             "Highlighted_Review": highlighted_title,
             "Rating": final_rating,
@@ -163,7 +190,8 @@ def process_movie_summary(slug):
 
     print(
         f"[SUCCESS] Saved JSON summary for {slug} with {len(summary_data['publishers'])} valid publishers "
-        f"(JSONLD: {source_counts['JSONLD']}, AI_HTML: {source_counts['AI_HTML']}, AI_LABEL: {source_counts['AI_LABEL']})."
+        f"(JSONLD: {source_counts['JSONLD']}, AI_HTML: {source_counts['AI_HTML']}, AI_LABEL: {source_counts['AI_LABEL']}; "
+        f"Excluded/Errors: {len(missing_rating_errors)})."
     )
 
     # 8. Append Run Metrics to Structured Log
@@ -182,7 +210,9 @@ def process_movie_summary(slug):
     script_log_data[datetime.now().astimezone().isoformat()] = {
         "movie_slug": slug,
         "total_publishers": len(summary_data["publishers"]),
-        "rating_sources": source_counts
+        "rating_sources": source_counts,
+        "excluded_missing_rating_and_label_count": len(missing_rating_errors),
+        "excluded_missing_rating_and_label": missing_rating_errors
     }
 
     try:
