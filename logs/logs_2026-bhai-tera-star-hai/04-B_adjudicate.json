@@ -207,5 +207,15 @@
         "new_completed": 1,
         "new_pending": 0,
         "publisher_details": {}
+    },
+    "2027-01-01T14:14:13.625735+00:00": {
+        "earlier_completed": 1,
+        "earlier_pending": 0,
+        "processed": 0,
+        "success": 0,
+        "failure": 0,
+        "new_completed": 1,
+        "new_pending": 0,
+        "publisher_details": {}
     }
 }
