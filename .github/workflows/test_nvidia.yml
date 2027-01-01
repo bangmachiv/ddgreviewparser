@@ -1,14 +1,18 @@
-name: Test NVIDIA NIM Burst (English-Only, 20/Model Waves)
+name: Test NVIDIA NIM Queue (40-RPM Blockade, VL->Ultra->VL)
 
 on:
   workflow_dispatch:
     inputs:
-      burst_per_model:
-        description: "Max simultaneous English items per model per wave (20 => 40 total across Ultra+VL)"
+      repeat_movies:
+        description: "Sequential movies to run (1 = 18 calls; 3 = 54 calls to test 40-RPM blockade)"
         required: true
-        default: "20"
-      wave_delay_s:
-        description: "Seconds from previous wave trigger before next burst (used when English items > 20)"
+        default: "1"
+      rpm_limit:
+        description: "Max requests allowed in rolling window before blockade pauses hitqueue"
+        required: true
+        default: "40"
+      window_s:
+        description: "Rolling window length in seconds (65s = 60s + 5s buffer)"
         required: true
         default: "65"
       vl_max_tokens:
@@ -28,26 +32,26 @@ on:
         required: true
         default: "30000"
       timeout_s:
-        description: "Per-request timeout in seconds"
+        description: "Hard per-request wall-clock timeout in seconds"
         required: true
-        default: "180"
+        default: "60"
       heartbeat_s:
         description: "Live stream heartbeat interval in seconds"
         required: true
-        default: "3"
-      retries_5xx:
-        description: "Explicit retries on transient 5xx (500/502/503/504) errors; 429 is never retried"
+        default: "5"
+      loop_char_limit:
+        description: "Abort stream if reasoning chars exceed this with 0 content chunks"
         required: true
-        default: "1"
+        default: "15000"
       strict_exit:
-        description: "Fail GitHub step if any request fails (true/false)"
+        description: "Fail GitHub step if any publisher exhausts VL->Ultra->VL (true/false)"
         required: true
         default: "false"
 
 jobs:
   test-nvidia:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -60,7 +64,7 @@ jobs:
       - name: Install OpenAI SDK and httpx
         run: python -m pip install --upgrade openai httpx
 
-      - name: Run English-only parallel burst test (streaming logs)
+      - name: Run queue-driven movie normalizer (streaming logs)
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           PYTHONUNBUFFERED: "1"
@@ -68,7 +72,7 @@ jobs:
           echo "[$(date -u '+%Y-%m-%d %H:%M:%S.%3NZ')] STEP-START test_nvidia.py"
           t0=$(date +%s)
 
-          ARGS="--burst-per-model ${{ inputs.burst_per_model }} --wave-delay-s ${{ inputs.wave_delay_s }} --vl-max-tokens ${{ inputs.vl_max_tokens }} --vl-reasoning-budget ${{ inputs.vl_reasoning_budget }} --ultra-max-tokens ${{ inputs.ultra_max_tokens }} --ultra-reasoning-budget ${{ inputs.ultra_reasoning_budget }} --timeout-s ${{ inputs.timeout_s }} --heartbeat-s ${{ inputs.heartbeat_s }} --retries-5xx ${{ inputs.retries_5xx }}"
+          ARGS="--repeat-movies ${{ inputs.repeat_movies }} --rpm-limit ${{ inputs.rpm_limit }} --window-s ${{ inputs.window_s }} --vl-max-tokens ${{ inputs.vl_max_tokens }} --vl-reasoning-budget ${{ inputs.vl_reasoning_budget }} --ultra-max-tokens ${{ inputs.ultra_max_tokens }} --ultra-reasoning-budget ${{ inputs.ultra_reasoning_budget }} --timeout-s ${{ inputs.timeout_s }} --heartbeat-s ${{ inputs.heartbeat_s }} --loop-char-limit ${{ inputs.loop_char_limit }}"
           if [ "${{ inputs.strict_exit }}" = "true" ]; then
             ARGS="$ARGS --strict-exit"
           fi
@@ -82,10 +86,10 @@ jobs:
           echo "[$(date -u '+%Y-%m-%d %H:%M:%S.%3NZ')] STEP-END exit_code=$rc elapsed=$((t1 - t0))s"
           exit $rc
 
-      - name: Upload burst test JSON report
+      - name: Upload queue test JSON report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-nvidia-burst-${{ github.run_id }}
+          name: test-nvidia-queue-${{ github.run_id }}
           path: logs/*.json
           if-no-files-found: ignore
